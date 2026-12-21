@@ -960,3 +960,34 @@ img, video { max-width: 100%; }
   .adm-content { padding: 0; }
   .guided-layout { grid-template-columns: 1fr; }
 }
+
+/* VTpass e-PIN sandbox */
+.epin-panel { margin-top: 28px; padding: 20px; border: 1px solid #b9cdbd; border-radius: 17px; background: #f4f9f1; }
+.epin-panel-heading { display: flex; align-items: center; gap: 12px; }
+.epin-panel-heading h3 { margin: 0 0 7px; }
+.epin-panel-icon { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: var(--adm-forest); color: var(--adm-lime); }
+.epin-panel-icon svg { width: 21px; }
+.epin-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.epin-options button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 13px 15px; border: 1px solid var(--adm-border); border-radius: 13px; background: white; color: var(--adm-text); text-align: left; transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+.epin-options button:active { transform: scale(.98); }
+.epin-options button.selected { border-color: var(--adm-forest); background: var(--adm-lime-soft); box-shadow: inset 0 0 0 1px var(--adm-forest); }
+.epin-options span { font-size: 14px; font-weight: 650; }
+.epin-options strong { font-size: 16px; white-space: nowrap; }
+.epin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.epin-form-grid label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 700; }
+.epin-form-grid input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #cbd5c8; border-radius: 12px; background: white; color: var(--adm-text); font-size: 16px; outline: 0; }
+.epin-form-grid input:focus { border-color: #4d7656; box-shadow: 0 0 0 3px rgba(77,118,86,.14); }
+.epin-verified, .epin-order-status { display: flex; align-items: center; gap: 11px; margin-top: 14px; padding: 13px 15px; border-radius: 12px; background: white; }
+.epin-verified svg { width: 20px; color: #2d6838; }
+.epin-verified span, .epin-order-status { flex-direction: column; align-items: flex-start; }
+.epin-verified span { display: flex; }
+.epin-verified small, .epin-order-status small { color: var(--adm-muted); font-size: 13px; }
+.epin-order-status.delivered { background: #e8f4e6; color: #2d6838; }
+.epin-order-status.pending, .epin-order-status.initiated { background: var(--adm-warning-bg); color: var(--adm-warning); }
+.epin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.epin-actions .adm-button { flex: 1 1 190px; }
+
+@media (max-width: 640px) {
+  .epin-options, .epin-form-grid { grid-template-columns: 1fr; }
+  .epin-actions .adm-button { flex-basis: 100%; }
+}

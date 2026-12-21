@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, Check, Circle, ExternalLink, FileCheck2, Printer, ShieldCheck, UploadCloud } from 'lucide-react'
 import Toast from '@/components/Toast'
+import EpinPurchasePanel from '@/components/dashboard/EpinPurchasePanel'
 import { guidedStages } from '@/lib/guided-journey'
 
 type ProofDocument = { id: string; documentType: string; originalName: string; status: string }
@@ -82,6 +83,14 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
     if (nextCompleted.has(activeStage.id) && activeIndex < guidedStages.length - 1) setActiveId(guidedStages[activeIndex + 1].id)
   }
 
+  function markStageDone(stageId: string) {
+    if (completed.has(stageId)) return
+    const nextCompleted = new Set(completed)
+    nextCompleted.add(stageId)
+    setCompleted(nextCompleted)
+    void persist(stageId, nextCompleted, checked)
+  }
+
   async function uploadProof(file: File | null) {
     if (!file) return
     setBusyStage(activeStage.id)
@@ -158,6 +167,8 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
               )
             })}
           </div>
+
+          {activeStage.id === 'epin' ? <EpinPurchasePanel onDelivered={() => markStageDone('epin')} /> : null}
 
           <h3>Official step</h3>
           {activeStage.external ? (

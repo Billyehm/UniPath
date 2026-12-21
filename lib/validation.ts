@@ -65,6 +65,19 @@ export const guidedProgressSchema = z.object({
   checkedItems: z.array(z.string().trim().min(1).max(160)).max(20).default([]),
 })
 
+export const epinVerifySchema = z.object({
+  profileCode: z.string().trim().regex(/^\d{10}$/, 'Enter the 10-digit JAMB profile code.'),
+  variationCode: z.enum(['utme-no-mock', 'utme-mock']),
+})
+
+export const epinPurchaseSchema = epinVerifySchema.extend({
+  phone: z.string().trim().regex(/^(?:0|234)[789]\d{9}$/, 'Enter a valid Nigerian phone number.'),
+})
+
+export const epinStatusSchema = z.object({
+  requestId: z.string().trim().min(12).max(80),
+})
+
 export function zodErrorMessage(error: z.ZodError) {
   return error.issues.map((issue) => issue.message).join(', ')
 }

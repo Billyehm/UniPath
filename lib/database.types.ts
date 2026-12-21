@@ -152,6 +152,12 @@ export interface Database {
         Update: { completed?: boolean; checked_items?: Json; updated_at?: string }
         Relationships: Relationship[]
       }
+      epin_orders: {
+        Row: { id: string; user_id: string; request_id: string; variation_code: string; amount_kobo: number; profile_code_hash: string; profile_code_last4: string; phone_last4: string; status: string; provider_transaction_id: string | null; environment: string; provider_response: Json; created_at: string; updated_at: string }
+        Insert: { id?: string; user_id: string; request_id: string; variation_code: string; amount_kobo: number; profile_code_hash: string; profile_code_last4: string; phone_last4: string; status?: string; provider_transaction_id?: string | null; environment?: string; provider_response?: Json; created_at?: string; updated_at?: string }
+        Update: { status?: string; provider_transaction_id?: string | null; provider_response?: Json; updated_at?: string }
+        Relationships: Relationship[]
+      }
     }
     Views: Record<string, never>
     Functions: {
