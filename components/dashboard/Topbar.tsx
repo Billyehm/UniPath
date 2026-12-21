@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Bell, Menu, Search } from 'lucide-react'
 
 const titles: Record<string, string> = {
-  '/dashboard': 'Overview', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
+  '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
   '/dashboard/my-institutions': 'My Institutions', '/dashboard/updates': 'News', '/dashboard/messages': 'Support Messages',
   '/dashboard/notifications': 'Notifications', '/dashboard/profile': 'Student Profile', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment',
 }

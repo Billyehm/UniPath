@@ -146,6 +146,12 @@ export interface Database {
         Update: never
         Relationships: Relationship[]
       }
+      guided_step_progress: {
+        Row: { id: string; user_id: string; stage_id: string; completed: boolean; checked_items: Json; created_at: string; updated_at: string }
+        Insert: { id?: string; user_id: string; stage_id: string; completed?: boolean; checked_items?: Json; created_at?: string; updated_at?: string }
+        Update: { completed?: boolean; checked_items?: Json; updated_at?: string }
+        Relationships: Relationship[]
+      }
     }
     Views: Record<string, never>
     Functions: {

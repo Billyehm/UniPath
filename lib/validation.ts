@@ -59,6 +59,12 @@ export const requirementSchema = z.object({
 })
 export const requirementTextSchema = z.object({ text: z.string().trim().min(1).max(5000) })
 
+export const guidedProgressSchema = z.object({
+  stageId: z.string().trim().min(2).max(80),
+  completed: z.boolean(),
+  checkedItems: z.array(z.string().trim().min(1).max(160)).max(20).default([]),
+})
+
 export function zodErrorMessage(error: z.ZodError) {
   return error.issues.map((issue) => issue.message).join(', ')
 }
