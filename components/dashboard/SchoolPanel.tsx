@@ -1,7 +1,7 @@
 'use client'
 
 import { FormEvent, useEffect, useState } from 'react'
-import { Building2, Check, CreditCard, Trash2, UserPlus } from 'lucide-react'
+import { Building2, Check, CreditCard, FileUp, Trash2, UserPlus } from 'lucide-react'
 import Toast from '@/components/Toast'
 
 type Student = { id: string; email: string; full_name: string | null; user_id: string | null; status: string }
@@ -13,6 +13,32 @@ type Summary = {
 
 function naira(kobo: number) {
   return `₦${(kobo / 100).toLocaleString('en-NG')}`
+}
+
+function parseCsv(text: string) {
+  const rows: string[][] = []
+  let row: string[] = []
+  let cell = ''
+  let quoted = false
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i]
+    const next = text[i + 1]
+    if (quoted) {
+      if (char === '"' && next === '"') { cell += '"'; i += 1 }
+      else if (char === '"') quoted = false
+      else cell += char
+    } else if (char === '"') quoted = true
+    else if (char === ',') { row.push(cell.trim()); cell = '' }
+    else if (char === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = '' }
+    else if (char !== '\r') cell += char
+  }
+  if (cell || row.length) { row.push(cell.trim()); rows.push(row) }
+  return rows.filter((item) => item.some(Boolean))
+}
+
+function guessColumn(headers: string[], words: string[]) {
+  const index = headers.findIndex((header) => words.some((word) => header.toLowerCase().includes(word)))
+  return index >= 0 ? String(index) : ''
 }
 
 function statusLabel(status: string) {
@@ -27,6 +53,11 @@ export default function SchoolPanel() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [csvName, setCsvName] = useState('')
+  const [csvHeaders, setCsvHeaders] = useState<string[]>([])
+  const [csvRows, setCsvRows] = useState<string[][]>([])
+  const [nameColumn, setNameColumn] = useState('')
+  const [emailColumn, setEmailColumn] = useState('')
 
   async function load() {
     setLoading(true)
@@ -83,6 +114,52 @@ export default function SchoolPanel() {
     }
     event.currentTarget.reset()
     setMessage(`${result.added} added${result.skipped ? ` · ${result.skipped} skipped` : ''}`)
+    await load()
+  }
+
+  async function readCsv(file: File) {
+    setError(''); setMessage('')
+    const rows = parseCsv(await file.text())
+    if (rows.length < 2) {
+      setError('CSV needs a header row and at least one student row.')
+      return
+    }
+    const headers = rows[0].map((header, index) => header || `Column ${index + 1}`)
+    setCsvName(file.name)
+    setCsvHeaders(headers)
+    setCsvRows(rows.slice(1))
+    setNameColumn(guessColumn(headers, ['full name', 'student name', 'name']))
+    setEmailColumn(guessColumn(headers, ['email', 'e-mail', 'mail']))
+  }
+
+  async function importCsv() {
+    if (!summary || emailColumn === '') {
+      setError('Match the Email column before importing.')
+      return
+    }
+    const lines = csvRows.map((row) => {
+      const email = row[Number(emailColumn)]?.trim() || ''
+      const name = nameColumn === '' ? '' : row[Number(nameColumn)]?.trim() || ''
+      return email ? `${name ? `${name}, ` : ''}${email}` : ''
+    }).filter(Boolean)
+    if (!lines.length) {
+      setError('No student email found in the matched column.')
+      return
+    }
+    setBusy(true); setError(''); setMessage('')
+    const response = await fetch('/api/schools/students', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ schoolId: summary.school.id, students: lines.join('\n') }),
+    })
+    const result = await response.json().catch(() => ({}))
+    setBusy(false)
+    if (!response.ok) {
+      setError(result.error || 'Unable to import students.')
+      return
+    }
+    setMessage(`${result.added} imported${result.skipped ? ` · ${result.skipped} skipped` : ''}`)
+    setCsvName(''); setCsvHeaders([]); setCsvRows([]); setNameColumn(''); setEmailColumn('')
     await load()
   }
 
@@ -164,6 +241,38 @@ export default function SchoolPanel() {
 
       <section className="adm-card school-card">
         <h2>Students</h2>
+        <form className="school-single-form" onSubmit={addStudents}>
+          <label>Student name<input name="students" placeholder="Adaeze Okafor, adaeze@example.com" required /></label>
+          <button className="adm-button button-secondary" disabled={busy} type="submit"><UserPlus />Add student</button>
+        </form>
+        <div className="school-csv-import">
+          <label className="school-csv-upload">
+            <FileUp />
+            <span>{csvName || 'Import CSV'}</span>
+            <input type="file" accept=".csv,text/csv" onChange={(event) => { const file = event.target.files?.[0]; if (file) void readCsv(file); event.target.value = '' }} />
+          </label>
+          {csvHeaders.length > 0 && <>
+            <div className="school-csv-mapping">
+              <label>Full name column
+                <select value={nameColumn} onChange={(event) => setNameColumn(event.target.value)}>
+                  <option value="">Not in CSV</option>
+                  {csvHeaders.map((header, index) => <option key={`${header}-${index}`} value={index}>{header}</option>)}
+                </select>
+              </label>
+              <label>Email column
+                <select value={emailColumn} onChange={(event) => setEmailColumn(event.target.value)} required>
+                  <option value="">Select column</option>
+                  {csvHeaders.map((header, index) => <option key={`${header}-${index}`} value={index}>{header}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className="school-csv-preview">
+              {csvRows.slice(0, 5).map((row, index) => <div key={index}><span>{nameColumn === '' ? '—' : row[Number(nameColumn)] || '—'}</span><span>{emailColumn === '' ? '—' : row[Number(emailColumn)] || '—'}</span></div>)}
+              <small>{csvRows.length} rows</small>
+            </div>
+            <button className="adm-button button-primary" type="button" disabled={busy || emailColumn === ''} onClick={importCsv}>{busy ? <><span className="spinner" />Importing…</> : 'Import students'}</button>
+          </>}
+        </div>
         <form className="school-students-form" onSubmit={addStudents}>
           <label>Student names and emails
             <textarea name="students" rows={6} placeholder={'Adaeze Okafor, adaeze@example.com\nTunde Bello, tunde@example.com'} required />

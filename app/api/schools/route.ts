@@ -37,10 +37,30 @@ async function schoolSummary(admin: ReturnType<typeof createAdminClient>, userId
 }
 
 export async function GET() {
-  const { user } = await getApiUser()
+  const { supabase, user } = await getApiUser()
   if (!user) return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
   try {
-    return NextResponse.json({ summary: await schoolSummary(createAdminClient(), user.id) })
+    const admin = createAdminClient()
+    let summary = await schoolSummary(admin, user.id)
+    if (!summary) {
+      const { data: authData } = await supabase.auth.getUser()
+      const metadata = authData.user?.user_metadata as Record<string, unknown> | undefined
+      if (metadata?.account_type === 'school' && typeof metadata.school_name === 'string' && metadata.school_name.trim()) {
+        const price = Number(process.env.UNIPATH_SCHOOL_PRICE_PER_STUDENT_KOBO || 100000)
+        const { data: school, error } = await admin.from('schools').insert({
+          name: metadata.school_name.trim(),
+          contact_email: String(metadata.school_contact_email || user.email).toLowerCase(),
+          contact_phone: typeof metadata.school_contact_phone === 'string' ? metadata.school_contact_phone : null,
+          state: typeof metadata.school_state === 'string' ? metadata.school_state : null,
+          price_per_student_kobo: Number.isFinite(price) && price >= 0 ? Math.round(price) : 100000,
+        }).select('id').single()
+        if (error) throw error
+        const { error: memberError } = await admin.from('school_members').insert({ school_id: school.id, user_id: user.id, role: 'owner' })
+        if (memberError) throw memberError
+        summary = await schoolSummary(admin, user.id)
+      }
+    }
+    return NextResponse.json({ summary })
   } catch {
     return NextResponse.json({ error: 'School dashboard is not ready yet. Run the school migration in Supabase.' }, { status: 503 })
   }

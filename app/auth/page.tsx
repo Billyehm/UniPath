@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Check, Eye, EyeOff } from 'lucide-react'
+import { ArrowRight, Building2, Check, Eye, EyeOff, GraduationCap } from 'lucide-react'
 import Logo from '@/components/Logo'
 import { createClient } from '@/lib/supabase/client'
 
@@ -20,9 +20,12 @@ export default function AuthPage() {
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState<'success' | 'error'>('error')
   const [referralCode, setReferralCode] = useState('')
+  const [accountType, setAccountType] = useState<'student' | 'school'>('student')
 
   useEffect(() => {
-    const code = new URLSearchParams(window.location.search).get('ref')?.trim().toUpperCase() || ''
+    const params = new URLSearchParams(window.location.search)
+    const code = params.get('ref')?.trim().toUpperCase() || ''
+    if (params.get('type') === 'school') { setAccountType('school'); setMode('signup') }
     if (code) {
       setReferralCode(code)
       setMode('signup')
@@ -58,13 +61,25 @@ export default function AuthPage() {
     if (mode === 'signup') {
       const fullName = String(form.get('name') ?? '')
       const phone = String(form.get('phone') ?? '')
-      const code = String(form.get('referralCode') ?? referralCode).trim().toUpperCase()
+      const code = accountType === 'student' ? String(form.get('referralCode') ?? referralCode).trim().toUpperCase() : ''
       if (code) window.localStorage.setItem('unipath_referral_code', code)
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName, phone, referral_code: code || undefined }, emailRedirectTo: `${window.location.origin}/auth/callback` } })
+      const metadata = accountType === 'school'
+        ? {
+            full_name: fullName,
+            phone,
+            account_type: 'school',
+            school_name: String(form.get('schoolName') ?? ''),
+            school_contact_email: email.trim().toLowerCase(),
+            school_contact_phone: phone,
+            school_state: String(form.get('schoolState') ?? ''),
+          }
+        : { full_name: fullName, phone, account_type: 'student', referral_code: code || undefined }
+      const next = accountType === 'school' ? '/dashboard/school' : '/dashboard'
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: metadata, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } })
       if (error) { showMessage(error.message, 'error'); setLoading(false); return }
       if (!data.session) { window.location.href = `/auth/check-email?email=${encodeURIComponent(email)}`; return }
       stampSession()
-      window.location.href = '/dashboard'
+      window.location.href = next
       return
     }
 
@@ -72,14 +87,16 @@ export default function AuthPage() {
     if (error || !data.user) { showMessage(error?.message || 'Unable to sign in', 'error'); setLoading(false); return }
     const { data: staff } = await supabase.from('admin_users').select('user_id, roles(name)').eq('user_id', data.user.id).eq('is_active', true).maybeSingle()
     const roleName = (staff?.roles as unknown as { name: string } | null)?.name
+    const { data: schoolMember } = staff ? { data: null } : await supabase.from('school_members').select('school_id').eq('user_id', data.user.id).limit(1).maybeSingle()
     stampSession()
-    window.location.href = staff ? roleName === 'support_agent' ? '/admin/support' : '/admin' : '/dashboard'
+    window.location.href = staff ? roleName === 'support_agent' ? '/admin/support' : '/admin' : schoolMember || data.user.user_metadata?.account_type === 'school' ? '/dashboard/school' : '/dashboard'
   }
 
   return <main className="auth-shell">
     <section className="auth-story"><Link href="/" className="auth-brand"><Logo variant="dark" className="h-11 w-auto" /></Link><div><p className="auth-eyebrow">A clearer path to university</p><h1>Everything you need to keep moving forward.</h1><ul><li><Check />See what you’ve completed</li><li><Check />Know what you’re waiting for</li><li><Check />Understand what to do next</li></ul></div><p>Built for Nigerian university applicants.</p></section>
-    <section className="auth-form-side"><div className="auth-form-wrap"><div className="auth-mobile-brand"><Logo variant="light" className="h-10 w-auto" /></div><p className="eyebrow-dark">{mode === 'signin' ? 'Welcome back' : mode === 'signup' ? 'Start your application' : 'Account recovery'}</p><h2>{mode === 'signin' ? 'Sign in to UniPath' : mode === 'signup' ? 'Create your account' : 'Reset your password'}</h2>
-      <form className="auth-form" onSubmit={submit}>{mode === 'signup' && <><label>Full name<input name="name" autoComplete="name" placeholder="Enter your full name" required /></label><label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="08012345678" required /></label><label>Referral code<input name="referralCode" value={referralCode} onChange={(event) => setReferralCode(event.target.value.toUpperCase())} autoComplete="off" /></label></>}<label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" required /></label>{mode !== 'reset' && <label>Password<div className="password-field"><input type={showPassword ? 'text' : 'password'} name="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} placeholder="At least 8 characters" minLength={8} required /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff /> : <Eye />}</button></div></label>}{mode === 'signin' && <div className="auth-options"><label><input type="checkbox" />Remember me</label><button type="button" onClick={() => { setMode('reset'); setMessage('') }}>Forgot password?</button></div>}<button className="adm-button button-primary full-button" disabled={loading} type="submit">{loading ? <><span className="spinner" />Please wait…</> : <>{mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'} <ArrowRight /></>}</button></form>
+    <section className="auth-form-side"><div className="auth-form-wrap"><div className="auth-mobile-brand"><Logo variant="light" className="h-10 w-auto" /></div><p className="eyebrow-dark">{mode === 'signin' ? 'Welcome back' : mode === 'signup' ? 'Start your application' : 'Account recovery'}</p><h2>{mode === 'signin' ? 'Sign in to UniPath' : mode === 'signup' ? accountType === 'school' ? 'Create school account' : 'Create student account' : 'Reset your password'}</h2>
+      {mode === 'signup' && <div className={`account-type-toggle ${accountType}`} role="tablist" aria-label="Account type"><span className="account-type-thumb" /><button type="button" role="tab" aria-selected={accountType === 'student'} className={accountType === 'student' ? 'active' : ''} onClick={() => setAccountType('student')}><GraduationCap />Student</button><button type="button" role="tab" aria-selected={accountType === 'school'} className={accountType === 'school' ? 'active' : ''} onClick={() => setAccountType('school')}><Building2 />School</button></div>}
+      <form className="auth-form" onSubmit={submit}>{mode === 'signup' && (accountType === 'school' ? <><label>School name<input name="schoolName" autoComplete="organization" placeholder="Enter school name" required /></label><label>Contact person<input name="name" autoComplete="name" placeholder="Enter contact name" required /></label><label>Contact phone<input name="phone" type="tel" autoComplete="tel" placeholder="08012345678" required /></label><label>State<input name="schoolState" autoComplete="address-level1" placeholder="Akwa Ibom" required /></label></> : <><label>Full name<input name="name" autoComplete="name" placeholder="Enter your full name" required /></label><label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="08012345678" required /></label><label>Referral code<input name="referralCode" value={referralCode} onChange={(event) => setReferralCode(event.target.value.toUpperCase())} autoComplete="off" /></label></>)}<label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" required /></label>{mode !== 'reset' && <label>Password<div className="password-field"><input type={showPassword ? 'text' : 'password'} name="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} placeholder="At least 8 characters" minLength={8} required /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff /> : <Eye />}</button></div></label>}{mode === 'signin' && <div className="auth-options"><label><input type="checkbox" />Remember me</label><button type="button" onClick={() => { setMode('reset'); setMessage('') }}>Forgot password?</button></div>}<button className="adm-button button-primary full-button" disabled={loading} type="submit">{loading ? <><span className="spinner" />Please wait…</> : <>{mode === 'signin' ? 'Sign in' : mode === 'signup' ? accountType === 'school' ? 'Create school account' : 'Create student account' : 'Send reset link'} <ArrowRight /></>}</button></form>
       {message && <p role="alert" className={messageType === 'success' ? 'mt-4 text-center text-sm font-medium text-emerald-700' : 'mt-4 text-center text-sm font-medium text-red-600'}>{message}</p>}
       {mode === 'reset' ? <div className="auth-switch">Remembered your password? <button onClick={() => { setMode('signin'); setMessage('') }}>Sign in</button></div> : <div className="auth-switch">{mode === 'signin' ? 'New to UniPath?' : 'Already have an account?'} <button onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage('') }}>{mode === 'signin' ? 'Create an account' : 'Sign in'}</button></div>}<p className="auth-terms">By continuing, you agree to UniPath’s Terms and Privacy Policy.</p></div></section>
   </main>
