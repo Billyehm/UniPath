@@ -1061,12 +1061,12 @@ img, video { max-width: 100%; }
 }
 
 /* Student / school account toggle */
-.account-type-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0; padding: 5px; border: 1px solid #2b2f2c; border-radius: 999px; background: #111312; box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%), 0 12px 28px rgb(0 0 0 / 18%); }
-.account-type-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7px); border-radius: 999px; background: #343837; box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), 0 6px 16px rgb(0 0 0 / 28%); transition: transform .32s cubic-bezier(.22,1,.36,1); }
+.account-type-toggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0; padding: 5px; border: 1px solid #d8e2d2; border-radius: 999px; background: var(--adm-soft); box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%); }
+.account-type-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 7px); border-radius: 999px; background: var(--adm-forest); box-shadow: 0 8px 20px rgb(23 53 31 / 24%); transition: transform .32s cubic-bezier(.22,1,.36,1); }
 .account-type-toggle.school .account-type-thumb { transform: translateX(calc(100% + 4px)); }
-.account-type-toggle button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 0; border-radius: 999px; background: transparent; color: #9aa39d; font-weight: 750; transition: color .2s ease, transform .12s ease; }
+.account-type-toggle button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 0; border-radius: 999px; background: transparent; color: #5d6b60; font-weight: 750; transition: color .2s ease, transform .12s ease; }
 .account-type-toggle button:active { transform: scale(.97); }
-.account-type-toggle button.active { color: white; }
+.account-type-toggle button.active { color: var(--adm-lime); }
 .account-type-toggle button svg { width: 19px; }
 
 /* School CSV import */
