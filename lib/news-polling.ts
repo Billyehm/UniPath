@@ -14,7 +14,7 @@ export const NEWS_USER_AGENT = 'UniPathNewsBot/1.0 (+https://unipath-seven-xi.ve
 const FETCH_TIMEOUT_MS = 12_000
 const MAX_BODY_BYTES = 2_000_000
 const MAX_CANDIDATES_PER_SOURCE = 25
-const SUCCESS_INTERVAL_MS = 6 * 60 * 60 * 1000
+const SUCCESS_INTERVAL_MS = 20 * 60 * 60 * 1000
 
 export function newsPollBatchSize(requested?: number): number {
   const fromEnv = Number(process.env.NEWS_POLL_BATCH_SIZE || 40)
@@ -170,7 +170,7 @@ export async function runNewsPoll(batchSize = newsPollBatchSize()): Promise<Poll
 
   const result: PollRunResult = { checked: 0, succeeded: 0, failed: 0, notModified: 0, candidatesFound: 0, candidatesInserted: 0, failures: [] }
   const queue = [...(due ?? [])]
-  const concurrency = 4
+  const concurrency = 8
 
   async function worker() {
     while (queue.length) {
