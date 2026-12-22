@@ -7,7 +7,7 @@ import { Bell, Building2, CircleHelp, FileCheck2, Files, Gift, GraduationCap, La
 import Logo from '@/components/Logo'
 
 const schoolNav = [
-  { href: '/dashboard/school', label: 'School Dashboard', icon: School },
+  { href: '/dashboard/school', label: 'Student Cohort', icon: School },
   { href: '/dashboard/institutions', label: 'All Institutions', icon: Building2 },
   { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
 ]
@@ -16,7 +16,7 @@ const nav = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { href: '/dashboard/start', label: 'Start', icon: Route },
   { href: '/dashboard/guided', label: 'Guided Journey', icon: Route },
-  { href: '/dashboard/school', label: 'School Dashboard', icon: School },
+  { href: '/dashboard/school', label: 'Student Cohort', icon: School },
   { href: '/dashboard/documents', label: 'My Documents', icon: Files },
   { href: '/dashboard/requirements', label: 'Requirement', icon: FileCheck2 },
   { href: '/dashboard/my-institutions', label: 'My Institutions', icon: Building2 },

@@ -35,7 +35,7 @@
 .adm-brand-mark svg { width: 20px; }
 .adm-nav { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; min-height: 0; }
 .adm-nav-item { display: flex; min-height: 46px; align-items: center; gap: 13px; padding: 0 13px; border-radius: 11px; color: rgba(255,255,255,.68) !important; font-size: 16px; font-weight: 550; transition: .18s ease; }
-.adm-nav-item > svg { width: 19px; height: 19px; }
+.adm-nav-item > svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .adm-nav-item:hover { background: rgba(255,255,255,.07); color: white !important; }
 .adm-nav-item.active { background: var(--adm-lime); color: var(--adm-forest) !important; }
 .nav-count { display: grid; min-width: 21px; height: 21px; margin-left: auto; place-items: center; border-radius: 20px; background: #e96b5c; color: white; font-size: 14px; }
@@ -1070,7 +1070,7 @@ img, video { max-width: 100%; }
 .account-type-toggle button svg { width: 19px; }
 
 /* School CSV import */
-.school-single-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; margin-top: 16px; }
+.school-single-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; align-items: end; gap: 12px; margin-top: 16px; }
 .school-single-form label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 700; }
 .school-single-form input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #cbd5c8; border-radius: 12px; background: white; color: var(--adm-text); font-size: 16px; outline: 0; }
 .school-single-form input:focus { border-color: #4d7656; box-shadow: 0 0 0 3px rgba(77,118,86,.14); }
@@ -1093,3 +1093,7 @@ img, video { max-width: 100%; }
   .school-single-form, .school-csv-mapping { grid-template-columns: 1fr; }
   .school-csv-preview > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+.school-card .adm-button svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.school-heading .badge { flex: 0 0 auto; }
+@media (max-width: 700px) { .school-single-form { grid-template-columns: 1fr; } .school-single-form .adm-button { width: 100%; } }

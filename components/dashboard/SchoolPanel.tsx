@@ -65,7 +65,7 @@ export default function SchoolPanel() {
     const result = await response.json().catch(() => ({}))
     setLoading(false)
     if (!response.ok) {
-      setError(result.error || 'Unable to load school dashboard.')
+      setError(result.error || 'Unable to load student cohort.')
       return
     }
     setSummary(result.summary)
@@ -114,6 +114,30 @@ export default function SchoolPanel() {
     }
     event.currentTarget.reset()
     setMessage(`${result.added} added${result.skipped ? ` · ${result.skipped} skipped` : ''}`)
+    await load()
+  }
+
+  async function addOneStudent(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!summary) return
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('studentName') ?? '').trim()
+    const email = String(form.get('studentEmail') ?? '').trim()
+    if (!name || !email) return
+    setBusy(true); setError(''); setMessage('')
+    const response = await fetch('/api/schools/students', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ schoolId: summary.school.id, students: `${name}, ${email}` }),
+    })
+    const result = await response.json().catch(() => ({}))
+    setBusy(false)
+    if (!response.ok) {
+      setError(result.error || 'Unable to add student.')
+      return
+    }
+    event.currentTarget.reset()
+    setMessage(result.added ? 'Student added' : 'Student already on the list')
     await load()
   }
 
@@ -203,13 +227,12 @@ export default function SchoolPanel() {
   if (!summary) {
     return (
       <section className="adm-card school-card">
-        <div className="school-heading"><span className="school-icon"><Building2 /></span><div><p className="eyebrow-dark">School dashboard</p><h2>Create school</h2></div></div>
+        <div className="school-heading"><span className="school-icon"><Building2 /></span><div><p className="eyebrow-dark">Student Cohort</p><h2>Create school</h2></div></div>
         <form className="school-form" onSubmit={createSchool}>
           <label>School name<input name="name" required /></label>
           <label>Contact email<input name="contactEmail" type="email" required /></label>
           <label>Contact phone<input name="contactPhone" type="tel" /></label>
-          <label>State<input name="state" /></label>
-          <button className="adm-button button-primary full-button" disabled={busy} type="submit">{busy ? <><span className="spinner" />Creating…</> : 'Create school dashboard'}</button>
+          <button className="adm-button button-primary full-button" disabled={busy} type="submit">{busy ? <><span className="spinner" />Creating…</> : 'Create cohort'}</button>
         </form>
         {error && <Toast message={error} onDismiss={() => setError('')} />}
       </section>
@@ -221,7 +244,7 @@ export default function SchoolPanel() {
       <section className="adm-card school-card">
         <div className="school-heading">
           <span className="school-icon"><Building2 /></span>
-          <div><p className="eyebrow-dark">School dashboard</p><h2>{summary.school.name}</h2></div>
+          <div><p className="eyebrow-dark">Student Cohort</p><h2>{summary.school.name}</h2></div>
           <span className="badge">{summary.totals.paid ? 'Paid' : 'Payment pending'}</span>
         </div>
         <div className="referral-stats">
@@ -241,9 +264,10 @@ export default function SchoolPanel() {
 
       <section className="adm-card school-card">
         <h2>Students</h2>
-        <form className="school-single-form" onSubmit={addStudents}>
-          <label>Student name<input name="students" placeholder="Adaeze Okafor, adaeze@example.com" required /></label>
-          <button className="adm-button button-secondary" disabled={busy} type="submit"><UserPlus />Add student</button>
+        <form className="school-single-form" onSubmit={addOneStudent}>
+          <label>Student name<input name="studentName" autoComplete="name" placeholder="Adaeze Okafor" required /></label>
+          <label>Student email<input name="studentEmail" type="email" autoComplete="email" placeholder="adaeze@example.com" required /></label>
+          <button className="adm-button button-primary" disabled={busy} type="submit"><UserPlus />Add</button>
         </form>
         <div className="school-csv-import">
           <label className="school-csv-upload">
