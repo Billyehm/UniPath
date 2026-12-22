@@ -65,7 +65,7 @@ export default function SchoolPanel() {
     const result = await response.json().catch(() => ({}))
     setLoading(false)
     if (!response.ok) {
-      setError(result.error || 'Unable to load student cohort.')
+      setError(result.error || 'Unable to load student dashboard.')
       return
     }
     setSummary(result.summary)
@@ -227,7 +227,7 @@ export default function SchoolPanel() {
   if (!summary) {
     return (
       <section className="adm-card school-card">
-        <div className="school-heading"><span className="school-icon"><Building2 /></span><div><p className="eyebrow-dark">Student Cohort</p><h2>Create school</h2></div></div>
+        <div className="school-heading"><span className="school-icon"><Building2 /></span><div><p className="eyebrow-dark">Student Dashboard</p><h2>Create school</h2></div></div>
         <form className="school-form" onSubmit={createSchool}>
           <label>School name<input name="name" required /></label>
           <label>Contact email<input name="contactEmail" type="email" required /></label>
@@ -244,7 +244,7 @@ export default function SchoolPanel() {
       <section className="adm-card school-card">
         <div className="school-heading">
           <span className="school-icon"><Building2 /></span>
-          <div><p className="eyebrow-dark">Student Cohort</p><h2>{summary.school.name}</h2></div>
+          <div><p className="eyebrow-dark">Student Dashboard</p><h2>{summary.school.name}</h2></div>
           <span className="badge">{summary.totals.paid ? 'Paid' : 'Payment pending'}</span>
         </div>
         <div className="referral-stats">

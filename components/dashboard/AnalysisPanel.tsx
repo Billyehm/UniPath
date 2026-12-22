@@ -29,7 +29,7 @@ export default function AnalysisPanel() {
       <section className="adm-card school-card">
         <div className="school-heading">
           <span className="school-icon"><BarChart3 /></span>
-          <div><p className="eyebrow-dark">Analysis</p><h2>Cohort progress</h2></div>
+          <div><p className="eyebrow-dark">Analysis</p><h2>Student progress</h2></div>
           <span className="badge">{data.overall}% overall</span>
         </div>
         <div className="referral-stats">
