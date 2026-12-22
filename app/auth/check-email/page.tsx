@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Check, GraduationCap, MailCheck } from 'lucide-react'
@@ -16,6 +16,30 @@ function CheckEmailContent() {
   const [resending, setResending] = useState(false)
   const [notice, setNotice] = useState('')
   const [noticeType, setNoticeType] = useState<'success' | 'error'>('success')
+
+  useEffect(() => {
+    const supabase = createClient()
+    let stopped = false
+    async function checkConfirmed() {
+      const { data } = await supabase.auth.getSession()
+      if (!stopped && data.session) window.location.href = next
+    }
+    checkConfirmed()
+    const timer = window.setInterval(checkConfirmed, 3000)
+    const onVisible = () => { if (document.visibilityState === 'visible') checkConfirmed() }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', checkConfirmed)
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!stopped && session) window.location.href = next
+    })
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('focus', checkConfirmed)
+      listener.subscription.unsubscribe()
+    }
+  }, [next])
 
   async function resend() {
     if (!email || resending) return
