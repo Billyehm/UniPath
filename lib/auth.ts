@@ -9,6 +9,7 @@ export type AuthenticatedUser = {
   role: AppRole
   displayName: string
   avatarUrl?: string | null
+  isSchool: boolean
 }
 
 export const requireUser = cache(async (): Promise<AuthenticatedUser> => {
@@ -17,14 +18,16 @@ export const requireUser = cache(async (): Promise<AuthenticatedUser> => {
   const id = data?.claims?.sub
   if (!id) redirect('/auth')
 
-  const [{ data: user, error }, { data: profile }] = await Promise.all([
+  const [{ data: user, error }, { data: profile }, { data: schoolMember }] = await Promise.all([
     supabase.from('users').select('id,email,role').eq('id', id).single(),
     supabase.from('user_profiles').select('full_name,avatar_path').eq('user_id', id).maybeSingle(),
+    supabase.from('school_members').select('school_id').eq('user_id', id).maybeSingle(),
   ])
   if (error || !user) redirect('/auth')
 
   const avatarUrl = profile?.avatar_path ? supabase.storage.from('avatars').getPublicUrl(profile.avatar_path).data.publicUrl : null
-  return { id: user.id, email: user.email, role: user.role, displayName: profile?.full_name || user.email, avatarUrl }
+  const metadata = (data?.claims?.user_metadata ?? {}) as Record<string, unknown>
+  return { id: user.id, email: user.email, role: user.role, displayName: profile?.full_name || user.email, avatarUrl, isSchool: Boolean(schoolMember) || metadata.account_type === 'school' }
 })
 
 export const requireStaff = cache(async (): Promise<AuthenticatedUser> => {

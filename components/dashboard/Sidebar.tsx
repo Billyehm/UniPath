@@ -6,6 +6,12 @@ import { usePathname } from 'next/navigation'
 import { Bell, Building2, CircleHelp, FileCheck2, Files, Gift, GraduationCap, LayoutDashboard, Route, School, Settings, UserRound, X } from 'lucide-react'
 import Logo from '@/components/Logo'
 
+const schoolNav = [
+  { href: '/dashboard/school', label: 'School Dashboard', icon: School },
+  { href: '/dashboard/institutions', label: 'All Institutions', icon: Building2 },
+  { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
+]
+
 const nav = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { href: '/dashboard/start', label: 'Start', icon: Route },
@@ -24,7 +30,7 @@ function isActive(pathname: string, href: string) {
   return href === '/dashboard' ? pathname === href : pathname.startsWith(href)
 }
 
-export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifications }: { open: boolean; onClose: () => void; name: string; avatarUrl?: string | null; unreadNotifications: number }) {
+export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifications, isSchool }: { open: boolean; onClose: () => void; name: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
   const pathname = usePathname()
 
   useEffect(() => {
@@ -39,13 +45,13 @@ export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifica
       <aside className={`adm-sidebar ${open ? 'is-open' : ''}`}>
         <div>
           <div className="sidebar-brand-row">
-            <Link href="/dashboard" className="adm-brand" onClick={onClose}>
+            <Link href={isSchool ? '/dashboard/school' : '/dashboard'} className="adm-brand" onClick={onClose}>
               <Logo variant="dark" className="h-10 w-auto" />
             </Link>
             <button className="sidebar-close" aria-label="Close navigation" onClick={onClose}><X /></button>
           </div>
-          <nav className="adm-nav no-scrollbar" aria-label="Student navigation">
-            {nav.map(({ href, label, icon: Icon }) => (
+          <nav className="adm-nav no-scrollbar" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
+            {(isSchool ? schoolNav : nav).map(({ href, label, icon: Icon }) => (
               <Link key={href} href={href} onClick={onClose} className={`adm-nav-item ${isActive(pathname, href) ? 'active' : ''}`}>
                 <Icon aria-hidden="true" /><span>{label}</span>{href === '/dashboard/notifications' && unreadNotifications > 0 ? <span className="nav-count">{unreadNotifications > 99 ? '99+' : unreadNotifications}</span> : null}
               </Link>
@@ -57,7 +63,7 @@ export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifica
           <Link className={`adm-nav-item ${isActive(pathname, '/dashboard/settings') ? 'active' : ''}`} href="/dashboard/settings" onClick={onClose}><Settings /><span>Settings</span></Link>
           <Link href="/dashboard/profile" onClick={onClose} className={`adm-profile ${isActive(pathname, '/dashboard/profile') ? 'active' : ''}`}>
             <span className="avatar">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : <UserRound />}</span>
-            <span className="profile-info"><strong>{name}</strong><small>Student profile</small></span>
+            <span className="profile-info"><strong>{name}</strong><small>{isSchool ? 'School profile' : 'Student profile'}</small></span>
           </Link>
         </div>
       </aside>

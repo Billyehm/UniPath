@@ -4,12 +4,14 @@ import ProgressCard from '@/components/dashboard/ProgressCard'
 import RequirementsList from '@/components/dashboard/RequirementsList'
 import NextActionsCarousel from '@/components/dashboard/NextActionsCarousel'
 import { requireUser } from '@/lib/auth'
+import { redirect } from 'next/navigation'
 import { getApplicantDocuments, getApplicantTickets } from '@/lib/data/applicant'
 import SharedStatusBadge from '@/components/shared/StatusBadge'
 import { getActiveSystemNotice, getRequirements, getSelectableInstitutions } from '@/lib/data/application'
 
 export default async function DashboardPage() {
   const user = await requireUser()
+  if (user.isSchool) redirect('/dashboard/school')
   const [documents, tickets, requirements, universities, systemNotice] = await Promise.all([getApplicantDocuments(user.id), getApplicantTickets(user.id), getRequirements(user.id), getSelectableInstitutions(user.id), getActiveSystemNotice()])
   const completed = requirements.filter((item) => item.status === 'completed').length
   const nextActions = requirements.filter((item) => item.status === 'action_needed' || item.status === 'not_started')
