@@ -1,7 +1,7 @@
 'use client'
 
 import { FormEvent, useEffect, useState } from 'react'
-import { Building2, Check, CreditCard, FileUp, Trash2, UserPlus } from 'lucide-react'
+import { Building2, Check, CreditCard, Download, FileUp, Trash2, UserPlus } from 'lucide-react'
 import Toast from '@/components/Toast'
 
 type Student = { id: string; email: string; full_name: string | null; user_id: string | null; status: string }
@@ -141,6 +141,16 @@ export default function SchoolPanel() {
     await load()
   }
 
+  function downloadTemplate() {
+    const csv = 'S/N,Name,Email\n1,Adaeze Okafor,adaeze@example.com\n2,Tunde Bello,tunde@example.com\n'
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'unipath-student-template.csv'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   async function readCsv(file: File) {
     setError(''); setMessage('')
     const rows = parseCsv(await file.text())
@@ -270,11 +280,14 @@ export default function SchoolPanel() {
           <button className="adm-button button-primary" disabled={busy} type="submit"><UserPlus />Add</button>
         </form>
         <div className="school-csv-import">
+          <div className="school-csv-actions">
           <label className="school-csv-upload">
             <FileUp />
             <span>{csvName || 'Import CSV'}</span>
             <input type="file" accept=".csv,text/csv" onChange={(event) => { const file = event.target.files?.[0]; if (file) void readCsv(file); event.target.value = '' }} />
           </label>
+          <button className="adm-button button-secondary" type="button" onClick={downloadTemplate}><Download />Download template</button>
+          </div>
           {csvHeaders.length > 0 && <>
             <div className="school-csv-mapping">
               <label>Full name column

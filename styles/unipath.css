@@ -1106,3 +1106,7 @@ img, video { max-width: 100%; }
 .analysis-bar { height: 10px; overflow: hidden; border-radius: 999px; background: var(--adm-soft); }
 .analysis-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--adm-forest); transition: width .35s ease; }
 @media (max-width: 700px) { .analysis-row { grid-template-columns: minmax(0, 1fr) 48px; } .analysis-bar { grid-column: 1 / -1; order: 3; } }
+
+.school-csv-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: stretch; }
+.school-csv-actions .adm-button { min-height: 54px; }
+@media (max-width: 700px) { .school-csv-actions { grid-template-columns: 1fr; } }
