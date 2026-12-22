@@ -297,12 +297,6 @@ export default function SchoolPanel() {
             <button className="adm-button button-primary" type="button" disabled={busy || emailColumn === ''} onClick={importCsv}>{busy ? <><span className="spinner" />Importing…</> : 'Import students'}</button>
           </>}
         </div>
-        <form className="school-students-form" onSubmit={addStudents}>
-          <label>Student names and emails
-            <textarea name="students" rows={6} placeholder={'Adaeze Okafor, adaeze@example.com\nTunde Bello, tunde@example.com'} required />
-          </label>
-          <button className="adm-button button-primary" disabled={busy} type="submit"><UserPlus />Add students</button>
-        </form>
         {!summary.students.length && <div className="no-file">No students added yet.</div>}
         <div className="school-student-list">
           {summary.students.map((student) => (
