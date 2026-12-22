@@ -76,7 +76,7 @@ export default function AuthPage() {
       const next = accountType === 'school' ? '/dashboard/school' : '/dashboard'
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: metadata, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } })
       if (error) { showMessage(error.message, 'error'); setLoading(false); return }
-      if (!data.session) { window.location.href = `/auth/check-email?email=${encodeURIComponent(email)}`; return }
+      if (!data.session) { window.location.href = `/auth/check-email?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`; return }
       stampSession()
       window.location.href = next
       return
