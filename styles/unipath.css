@@ -1097,3 +1097,12 @@ img, video { max-width: 100%; }
 .school-card .adm-button svg { width: 17px; height: 17px; flex: 0 0 17px; }
 .school-heading .badge { flex: 0 0 auto; }
 @media (max-width: 700px) { .school-single-form { grid-template-columns: 1fr; } .school-single-form .adm-button { width: 100%; } }
+
+.analysis-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.analysis-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(90px, 1fr) 48px; align-items: center; gap: 14px; padding: 13px 14px; border: 1px solid var(--adm-border); border-radius: 14px; background: white; }
+.analysis-row > span:first-child { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.analysis-row small { color: var(--adm-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.analysis-row > strong { text-align: right; color: var(--adm-forest); }
+.analysis-bar { height: 10px; overflow: hidden; border-radius: 999px; background: var(--adm-soft); }
+.analysis-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--adm-forest); transition: width .35s ease; }
+@media (max-width: 700px) { .analysis-row { grid-template-columns: minmax(0, 1fr) 48px; } .analysis-bar { grid-column: 1 / -1; order: 3; } }

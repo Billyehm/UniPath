@@ -3,13 +3,13 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, Building2, CircleHelp, FileCheck2, Files, Gift, GraduationCap, LayoutDashboard, Route, School, Settings, UserRound, X } from 'lucide-react'
+import { BarChart3, Bell, Building2, CircleHelp, FileCheck2, Files, Gift, GraduationCap, LayoutDashboard, Route, School, Settings, UserRound, X } from 'lucide-react'
 import Logo from '@/components/Logo'
 
 const schoolNav = [
   { href: '/dashboard/school', label: 'Student Cohort', icon: School },
   { href: '/dashboard/institutions', label: 'All Institutions', icon: Building2 },
-  { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
+  { href: '/dashboard/analysis', label: 'Analysis', icon: BarChart3 },
 ]
 
 const nav = [
@@ -53,7 +53,7 @@ export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifica
           <nav className="adm-nav no-scrollbar" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
             {(isSchool ? schoolNav : nav).map(({ href, label, icon: Icon }) => (
               <Link key={href} href={href} onClick={onClose} className={`adm-nav-item ${isActive(pathname, href) ? 'active' : ''}`}>
-                <Icon aria-hidden="true" /><span>{label}</span>{href === '/dashboard/notifications' && unreadNotifications > 0 ? <span className="nav-count">{unreadNotifications > 99 ? '99+' : unreadNotifications}</span> : null}
+                <Icon aria-hidden="true" /><span>{label}</span>{(href === '/dashboard/notifications' || href === '/dashboard/analysis') && unreadNotifications > 0 ? <span className="nav-count">{unreadNotifications > 99 ? '99+' : unreadNotifications}</span> : null}
               </Link>
             ))}
           </nav>
