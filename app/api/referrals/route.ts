@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
+import { syncStudentAccessBestEffort } from '@/lib/access'
 import { attachReferral, ensureReferralCode, qualifyReferralBestEffort } from '@/lib/referrals'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { referralAttachSchema, zodErrorMessage } from '@/lib/validation'
@@ -18,6 +19,7 @@ export async function GET(request: Request) {
     if (metadataCode) {
       await attachReferral(admin, { referredUserId: user.id, code: metadataCode, phone: metadataPhone }).catch(() => null)
     }
+    await syncStudentAccessBestEffort(admin, user)
     await qualifyReferralBestEffort(admin, user.id)
 
     const code = await ensureReferralCode(admin, user.id)

@@ -1023,3 +1023,39 @@ img, video { max-width: 100%; }
   .referral-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .referral-claim-grid { grid-template-columns: 1fr; }
 }
+
+/* School dashboard and free pass */
+.school-stack { display: flex; flex-direction: column; gap: 18px; }
+.school-card h2 { margin-top: 5px; }
+.school-heading { display: flex; align-items: center; gap: 13px; }
+.school-heading > div { flex: 1; min-width: 0; }
+.school-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: var(--adm-forest); color: var(--adm-lime); }
+.school-icon svg { width: 22px; }
+.school-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.school-form label, .school-students-form label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 700; }
+.school-form input, .school-students-form textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #cbd5c8; border-radius: 12px; background: white; color: var(--adm-text); font-size: 16px; outline: 0; }
+.school-form input:focus, .school-students-form textarea:focus { border-color: #4d7656; box-shadow: 0 0 0 3px rgba(77,118,86,.14); }
+.school-form .full-button { grid-column: 1 / -1; }
+.school-payment-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; padding: 15px; border-radius: 14px; background: #f4f9f1; }
+.school-payment-row > span { display: flex; flex-direction: column; gap: 2px; }
+.school-payment-row small { color: var(--adm-muted); font-size: 13px; font-weight: 650; }
+.school-payment-row strong { font-size: 20px; }
+.school-payment-row .adm-button svg, .school-students-form .adm-button svg { width: 17px; }
+.school-students-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.school-students-form textarea { resize: vertical; }
+.school-students-form .adm-button { align-self: flex-start; }
+.school-student-list, .start-stage-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.school-student, .start-stage { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--adm-border); border-radius: 14px; background: white; }
+.school-student > span:first-child, .start-stage > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.school-student small, .start-stage small { color: var(--adm-muted); font-size: 13px; }
+.school-student button { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--adm-border); border-radius: 11px; background: white; color: #991b1b; transition: transform .12s ease; }
+.school-student button:active { transform: scale(.94); }
+.school-student button svg { width: 17px; }
+.start-stage-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: var(--adm-soft); color: var(--adm-forest); }
+.start-stage-icon svg { width: 20px; }
+.start-stage .badge svg { width: 13px; margin-right: 4px; }
+@media (max-width: 700px) {
+  .school-form { grid-template-columns: 1fr; }
+  .school-payment-row { align-items: stretch; flex-direction: column; }
+  .school-student, .start-stage { align-items: flex-start; flex-wrap: wrap; }
+}

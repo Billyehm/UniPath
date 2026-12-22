@@ -8,7 +8,9 @@ import Logo from '@/components/Logo'
 
 const nav = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { href: '/dashboard/start', label: 'Start', icon: Route },
   { href: '/dashboard/guided', label: 'Guided Journey', icon: Route },
+  { href: '/dashboard/school', label: 'School Dashboard', icon: School },
   { href: '/dashboard/documents', label: 'My Documents', icon: Files },
   { href: '/dashboard/requirements', label: 'Requirement', icon: FileCheck2 },
   { href: '/dashboard/my-institutions', label: 'My Institutions', icon: Building2 },

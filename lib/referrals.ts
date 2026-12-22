@@ -131,6 +131,15 @@ export async function qualifyReferralForUser(admin: AdminClient, referredUserId:
     return { qualified: referral?.status === 'rewarded', reason: referral?.status ?? 'no_referral' }
   }
 
+  const { data: schoolAccess } = await admin
+    .from('student_access')
+    .select('source,status')
+    .eq('user_id', referredUserId)
+    .maybeSingle()
+  if (schoolAccess?.source === 'school' && schoolAccess.status === 'active') {
+    return { qualified: false, reason: 'school_free_pass' }
+  }
+
   const [{ data: profile }, payment] = await Promise.all([
     admin.from('user_profiles').select('full_name,phone').eq('user_id', referredUserId).maybeSingle(),
     hasCompletedPayment(admin, referredUserId),

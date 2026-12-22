@@ -176,6 +176,36 @@ export interface Database {
         Update: { status?: string; network?: string | null; claim_phone_hash?: string | null; claim_phone_last4?: string | null; provider_request_id?: string | null; provider_transaction_id?: string | null; environment?: string; provider_response?: Json; claimed_at?: string | null; delivered_at?: string | null; updated_at?: string }
         Relationships: Relationship[]
       }
+      schools: {
+        Row: { id: string; name: string; contact_email: string; contact_phone: string | null; state: string | null; price_per_student_kobo: number; status: string; created_at: string; updated_at: string }
+        Insert: { id?: string; name: string; contact_email: string; contact_phone?: string | null; state?: string | null; price_per_student_kobo?: number; status?: string; created_at?: string; updated_at?: string }
+        Update: { name?: string; contact_email?: string; contact_phone?: string | null; state?: string | null; price_per_student_kobo?: number; status?: string; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      school_members: {
+        Row: { school_id: string; user_id: string; role: string; created_at: string }
+        Insert: { school_id: string; user_id: string; role?: string; created_at?: string }
+        Update: { role?: string }
+        Relationships: Relationship[]
+      }
+      school_students: {
+        Row: { id: string; school_id: string; email: string; full_name: string | null; user_id: string | null; status: string; created_at: string; updated_at: string }
+        Insert: { id?: string; school_id: string; email: string; full_name?: string | null; user_id?: string | null; status?: string; created_at?: string; updated_at?: string }
+        Update: { full_name?: string | null; user_id?: string | null; status?: string; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      school_invoices: {
+        Row: { id: string; school_id: string; reference: string; student_count: number; price_per_student_kobo: number; amount_kobo: number; status: string; environment: string; provider_response: Json; paid_at: string | null; created_at: string; updated_at: string }
+        Insert: { id?: string; school_id: string; reference: string; student_count: number; price_per_student_kobo: number; amount_kobo: number; status?: string; environment?: string; provider_response?: Json; paid_at?: string | null; created_at?: string; updated_at?: string }
+        Update: { status?: string; provider_response?: Json; paid_at?: string | null; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      student_access: {
+        Row: { user_id: string; source: string; school_id: string | null; status: string; granted_at: string; updated_at: string }
+        Insert: { user_id: string; source: string; school_id?: string | null; status?: string; granted_at?: string; updated_at?: string }
+        Update: { source?: string; school_id?: string | null; status?: string; granted_at?: string; updated_at?: string }
+        Relationships: Relationship[]
+      }
     }
     Views: Record<string, never>
     Functions: {

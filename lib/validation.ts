@@ -93,6 +93,27 @@ export const referralStatusSchema = z.object({
   rewardId: z.string().uuid(),
 })
 
+export const schoolCreateSchema = z.object({
+  name: z.string().trim().min(2).max(160),
+  contactEmail: z.string().trim().email().max(160),
+  contactPhone: z.string().trim().max(30).optional().default(''),
+  state: z.string().trim().max(80).optional().default(''),
+})
+
+export const schoolStudentsSchema = z.object({
+  schoolId: z.string().uuid(),
+  students: z.string().trim().min(3).max(20000),
+})
+
+export const schoolStudentRemoveSchema = z.object({
+  schoolId: z.string().uuid(),
+  studentId: z.string().uuid(),
+})
+
+export const schoolPaySchema = z.object({
+  schoolId: z.string().uuid(),
+})
+
 export function zodErrorMessage(error: z.ZodError) {
   return error.issues.map((issue) => issue.message).join(', ')
 }
