@@ -22,10 +22,22 @@ function CheckEmailContent() {
     let stopped = false
     async function checkConfirmed() {
       const { data } = await supabase.auth.getSession()
-      if (!stopped && data.session) window.location.href = next
+      if (stopped) return
+      if (data.session) { window.location.href = next; return }
+      if (!email) return
+      const response = await fetch('/api/auth/confirmation-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+        cache: 'no-store',
+      }).catch(() => null)
+      const result = await response?.json().catch(() => null) as { confirmed?: boolean } | null
+      if (!stopped && result?.confirmed) {
+        window.location.href = `/auth?confirmed=1&email=${encodeURIComponent(email)}`
+      }
     }
     checkConfirmed()
-    const timer = window.setInterval(checkConfirmed, 3000)
+    const timer = window.setInterval(checkConfirmed, 5000)
     const onVisible = () => { if (document.visibilityState === 'visible') checkConfirmed() }
     document.addEventListener('visibilitychange', onVisible)
     window.addEventListener('focus', checkConfirmed)
@@ -39,7 +51,7 @@ function CheckEmailContent() {
       window.removeEventListener('focus', checkConfirmed)
       listener.subscription.unsubscribe()
     }
-  }, [next])
+  }, [email, next])
 
   async function resend() {
     if (!email || resending) return
