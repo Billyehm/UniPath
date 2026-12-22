@@ -118,15 +118,21 @@ export async function getInstitution(institutionId: string): Promise<{ instituti
 
 export async function getUniversityUpdates(userId: string): Promise<UniversityUpdate[]> {
   const supabase = await createClient()
+  const updatesQuery = supabase.from('university_updates').select('id,university_id,title,description,category,published_at,source_url').order('published_at', { ascending: false }).range(0, 49)
   const [{ data: updates, error }, { data: universities }, { data: selections }] = await Promise.all([
-    supabase.from('university_updates').select('id,university_id,title,description,category,published_at').order('published_at', { ascending: false }).range(0, 49),
+    updatesQuery.then(async (result) => {
+      if (!result.error) return result
+      // Before the news-polling migration runs, source_url does not exist yet.
+      const fallback = await supabase.from('university_updates').select('id,university_id,title,description,category,published_at').order('published_at', { ascending: false }).range(0, 49)
+      return { data: (fallback.data ?? []).map((row) => ({ ...row, source_url: null })), error: fallback.error }
+    }),
     supabase.from('universities').select('id,name'),
     supabase.from('university_selections').select('university_id').eq('user_id', userId),
   ])
   if (error) throw error
   const universityMap = new Map((universities ?? []).map((item) => [item.id, item.name]))
   const selected = new Set((selections ?? []).map((item) => item.university_id))
-  return (updates ?? []).map((update) => ({ id: update.id, universityId: update.university_id, university: update.university_id ? universityMap.get(update.university_id) || 'University' : 'UniPath', title: update.title, description: update.description, category: update.category, publishedAt: update.published_at, selected: update.university_id ? selected.has(update.university_id) : true }))
+  return (updates ?? []).map((update) => ({ id: update.id, universityId: update.university_id, university: update.university_id ? universityMap.get(update.university_id) || 'University' : 'UniPath', title: update.title, description: update.description, category: update.category, publishedAt: update.published_at, sourceUrl: update.source_url ?? null, selected: update.university_id ? selected.has(update.university_id) : true }))
 }
 
 export async function getNotifications(userId: string, pageSize = 50) {

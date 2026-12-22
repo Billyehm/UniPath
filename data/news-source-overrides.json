@@ -1,0 +1,3386 @@
+[
+  {
+    "id": "federal-university-of-health-sciences-otukpo",
+    "url": "https://www.fuhso.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuhso.edu.ng site names FUHSO Otukpo; university notices call www.fuhso.edu.ng its official website."
+  },
+  {
+    "id": "federal-university-of-agriculture-zuru",
+    "url": "https://www.fuaz.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuaz.edu.ng homepage titled Federal University of Agriculture Zuru, Zuru, Kebbi State."
+  },
+  {
+    "id": "federal-university-of-technology-babura",
+    "url": "https://futb.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own futb.edu.ng pages welcome visitors to Federal University of Technology, Babura, Jigawa State."
+  },
+  {
+    "id": "federal-university-of-technology-ikot-abasi",
+    "url": "https://futia.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own futia.edu.ng site names FUTIA Ikot Abasi and lists www.futia.edu.ng as its website."
+  },
+  {
+    "id": "federal-university-of-health-sciences-azare",
+    "url": "https://fuhsa.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuhsa.edu.ng homepage names Federal University of Health Sciences Azare, Bauchi State."
+  },
+  {
+    "id": "federal-university-of-health-sciences-ila-orangun",
+    "url": "https://fuhsi.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuhsi.edu.ng site describes itself as official website of FUHSI, Ila-Orangun, Osun State."
+  },
+  {
+    "id": "national-university-of-science-and-technology-abuja",
+    "url": "https://nusta.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own nusta.edu.ng site names National University of Science and Technology Abuja (NUSTA) and warns to use official site only."
+  },
+  {
+    "id": "federal-university-of-agriculture-bassam-biri",
+    "url": "https://fuab.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuab.edu.ng pages name Federal University of Agriculture, Bassambiri (spelling variant), Nembe LGA, Bayelsa State."
+  },
+  {
+    "id": "federal-university-of-health-sciences-kwale",
+    "url": "https://fumhsk.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fumhsk.edu.ng homepage titled Federal University of Medical Health Sciences Kwale (name variant), Delta State institution."
+  },
+  {
+    "id": "federal-university-of-health-sciences-katsina",
+    "url": "https://fumhsf.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fumhsf.edu.ng site names Federal University of Medical and Health Sciences, Funtua, Katsina State (dataset lists it as Katsina)."
+  },
+  {
+    "id": "federal-university-of-agriculture-mubi",
+    "url": "https://fuamb.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuamb.edu.ng bulletin/pages name Federal University of Agriculture, Mubi, Adamawa; notices call it official website."
+  },
+  {
+    "id": "federal-university-of-education-zaria",
+    "url": "https://www.fuez.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuez.edu.ng pages titled Federal University of Education, Zaria, Gyallesu, Kaduna State, info@fuez.edu.ng."
+  },
+  {
+    "id": "alvan-ikoku-federal-university-of-education-owerri",
+    "url": "https://www.alvanikoku.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own alvanikoku.edu.ng homepage names Alvan Ikoku Federal University of Education, Owerri."
+  },
+  {
+    "id": "yusuf-maitama-sule-federal-university-of-education-kano",
+    "url": "https://www.ymsfuek.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own ymsfuek.edu.ng site names Yusuf Maitama Sule Federal University of Education, Kano, info@ymsfuek.edu.ng."
+  },
+  {
+    "id": "adeyemi-federal-university-of-education-ondo",
+    "url": "https://afued.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own afued.edu.ng site names Adeyemi Federal University of Education (AFUED) Ondo, P.M.B. 520 Ondo."
+  },
+  {
+    "id": "federal-university-of-education-pankshin",
+    "url": "https://www.fuep.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuep.edu.ng site describes itself as official website of Federal University of Education, Pankshin (FUEP)."
+  },
+  {
+    "id": "federal-university-of-education-kontagora",
+    "url": "https://www.fuek.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuek.edu.ng site names Federal University of Education, Kontagora; VC launch notice calls fuek.edu.ng the university website."
+  },
+  {
+    "id": "university-of-maritime-studies-oron",
+    "url": null,
+    "status": "missing",
+    "evidence": "No own university site found; sources say transition from Maritime Academy not operationalised and website not available. maritimeacademy.gov.ng is the predecessor Academy, not this university."
+  },
+  {
+    "id": "federal-university-of-environment-and-technology-tai-town",
+    "url": "https://fuet.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuet.edu.ng homepage names Federal University of Environment and Technology, Koroma/Sakpenwa, Tai LGA, Rivers State."
+  },
+  {
+    "id": "federal-university-of-applied-sciences-kachia",
+    "url": "https://www.fuask.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuask.edu.ng pages name Federal University of Applied Sciences, Kachia (FUASK), Kaduna State."
+  },
+  {
+    "id": "tai-solarin-federal-university-of-education-ijagun",
+    "url": "https://tasued.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own tasued.edu.ng pages name Tai Solarin Federal University of Education, Ijagun; notices call www.tasued.edu.ng the only legitimate website."
+  },
+  {
+    "id": "federal-university-of-agriculture-and-developmental-studies-iragbuji",
+    "url": "https://fuadsi.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuadsi.edu.ng notices name Federal University of Agriculture and Development Studies, Iragbiji (spelling variants), Osun State."
+  },
+  {
+    "id": "federal-university-of-technology-and-environmental-studies-iyin-ekiti",
+    "url": "https://www.futes.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own futes.edu.ng site names Federal University of Technology and Environmental Sciences, Iyin-Ekiti; VC calls www.futes.edu.ng official website."
+  },
+  {
+    "id": "federal-university-of-agriculture-and-technology-okeho",
+    "url": "https://funato.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own funato.edu.ng homepage names Federal University of Agriculture and Technology, Okeho (FUNATO), Oyo State."
+  },
+  {
+    "id": "federal-university-of-health-science-and-technology-tsafe",
+    "url": "https://fuhsatt.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fuhsatt.edu.ng site names Federal University of Health Sciences & Technology, Tsafe, Zamfara State, info@fuhsatt.edu.ng."
+  },
+  {
+    "id": "federal-university-of-agriculture-and-technology-obio-akpa",
+    "url": "https://www.fuatech.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Directories/recruitment guides list fuatech.edu.ng as stated official website, but site could not be accessed and no indexed own-domain pages found to confirm institution name on it."
+  },
+  {
+    "id": "federal-university-of-science-and-technology-epe",
+    "url": "https://www.fustech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own fustech.edu.ng homepage welcomes visitors to Federal University of Science and Technology (FUSTECH), Epe, Lagos."
+  },
+  {
+    "id": "kashim-ibrahim-university-formerly-borno-state-university-maiduguri",
+    "url": "https://www.kiu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own kiu.edu.ng site names Kashim Ibrahim University, Maiduguri, established as Borno State University and renamed 2025."
+  },
+  {
+    "id": "moshood-abiola-university-of-science-and-technology-abeokuta",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official university website found; directory states none found. mapoly.edu.ng is Moshood Abiola Polytechnic (proposed conversion source), not this university; maustech.edu.ng claim only from low-quality blog."
+  },
+  {
+    "id": "zamfara-state-university",
+    "url": "https://zamsut.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own zamsut.edu.ng (incl. new.zamsut.edu.ng) site names Zamfara State University, Talata Mafara, info@zamsut.edu.ng."
+  },
+  {
+    "id": "lagos-state-university-of-education-ijanikin",
+    "url": "https://www.lasued.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own lasued.edu.ng homepage names Lagos State University of Education (LASUED), main campus Oto/Ijanikin."
+  },
+  {
+    "id": "lagos-state-university-of-science-and-technology-ikorodu",
+    "url": "https://www.lasustech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own lasustech.edu.ng pages name LASUSTECH, Ikorodu; listings cite www.lasustech.edu.ng as official website."
+  },
+  {
+    "id": "shehu-shagari-university-of-education-sokoto",
+    "url": "https://ssues.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Homepage title 'SSUE, Sokoto - Shehu Shagari University of Education, Sokoto' on ssues.edu.ng."
+  },
+  {
+    "id": "state-university-of-medical-and-applied-sciences-igbo-eno",
+    "url": "https://sumas.edu.ng/",
+    "status": "verified_official",
+    "evidence": "sumas.edu.ng homepage: 'SUMAS - State University of Medical and Applied Sciences', Igbo-Eno."
+  },
+  {
+    "id": "university-of-ilesa",
+    "url": "https://www.unilesa.edu.ng/",
+    "status": "verified_official",
+    "evidence": "unilesa.edu.ng homepage titled 'University of Ilesa - UNILESA', Ilesa, Osun State."
+  },
+  {
+    "id": "emanuel-alayande-university-of-education-oyo",
+    "url": "https://www.eauedoyo.edu.ng/",
+    "status": "verified_official",
+    "evidence": "eauedoyo.edu.ng homepage names Emmanuel Alayande University of Education, Oyo (note Emmanuel spelling on site)."
+  },
+  {
+    "id": "kogi-state-university-kabba",
+    "url": "https://ksukabba.edu.ng/",
+    "status": "verified_official",
+    "evidence": "ksukabba.edu.ng homepage/admission pages name Kogi State University, Kabba."
+  },
+  {
+    "id": "abdulkadir-kure-university-minna",
+    "url": "https://www.akum.edu.ng/",
+    "status": "verified_official",
+    "evidence": "akum.edu.ng homepage names Abdulkadir Kure University, PMB 248 Minna."
+  },
+  {
+    "id": "kwara-state-university-of-education-ilorin",
+    "url": "https://kwasued.edu.ng/",
+    "status": "verified_official",
+    "evidence": "kwasued.edu.ng homepage titled 'Kwara State University of Education (KWASUED), Ilorin'."
+  },
+  {
+    "id": "abdulsalam-abubakar-university-of-agriculture-and-climate-action-mokwa",
+    "url": null,
+    "status": "missing",
+    "evidence": "No own site found; directories state no official website found/confirmed. Conflicting unverified candidates aaumokwa.edu.ng and abuaca.edu.ng in aggregators only."
+  },
+  {
+    "id": "ebonyi-state-university-of-ict-science-and-technology-oferekpe",
+    "url": "https://www.uicto.edu.ng/",
+    "status": "verified_official",
+    "evidence": "uicto.edu.ng news pages name Ebonyi State University of ICT, Science and Technology (UICTO), Oferekpe."
+  },
+  {
+    "id": "cross-river-university-of-education-and-entrepreneurship-akampa",
+    "url": "https://uee-akamkpa.edu.ng/",
+    "status": "verified_official",
+    "evidence": "uee-akamkpa.edu.ng admission page names University of Education and Entrepreneurship, Akamkpa, Cross River State (site spells Akamkpa)."
+  },
+  {
+    "id": "benue-state-university-of-agriculture-science-and-technology-ihugh",
+    "url": "https://www.uast.edu.ng/",
+    "status": "verified_official",
+    "evidence": "uast.edu.ng homepage names University of Agriculture, Science & Technology, Ihugh, Benue State; also seen uast.benuestate.gov.ng and older bsuast.edu.ng in registrar notices."
+  },
+  {
+    "id": "university-of-aeronautics-and-aerospace-engineering-ezza",
+    "url": "https://www.uaae.edu.ng/",
+    "status": "verified_official",
+    "evidence": "uaae.edu.ng states 'Official Site | University of Aeronautics and Aerospace Engineering (UAAE)', Ezza, Ebonyi State."
+  },
+  {
+    "id": "university-of-innovation-science-and-technology-omuma",
+    "url": "https://www.uisto.edu.ng/",
+    "status": "verified_official",
+    "evidence": "uisto.edu.ng pages titled 'UISTO - The University of Innovation, Science and Technology, Omuma'."
+  },
+  {
+    "id": "atiba-university-oyo",
+    "url": "https://atibauniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "atibauniversity.edu.ng homepage/about pages name Atiba University, Oyo."
+  },
+  {
+    "id": "westland-university-iwo",
+    "url": "https://westland.edu.ng/",
+    "status": "verified_official",
+    "evidence": "westland.edu.ng homepage names Westland University, Iwo, Osun State."
+  },
+  {
+    "id": "topfaith-university-mkpatak",
+    "url": "https://www.topfaith.edu.ng/",
+    "status": "verified_official",
+    "evidence": "topfaith.edu.ng homepage names Topfaith University, Mkpatak, Akwa Ibom State."
+  },
+  {
+    "id": "maranatha-university-lagos",
+    "url": "https://maranathauniversitylagos.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Homepage titled 'Maranatha University Lagos' and labelled OFFICIAL WEBSITE."
+  },
+  {
+    "id": "ave-maria-university-piyanko",
+    "url": "https://www.avemariauniversity.edu.ng",
+    "status": "verified_official",
+    "evidence": "avemariauniversity.edu.ng pages name Ave Maria University, Pyanko/Piyanko and state it is the official website."
+  },
+  {
+    "id": "al-istiqama-university-sumaila",
+    "url": "https://ausumaila.edu.ng/",
+    "status": "verified_official",
+    "evidence": "ausumaila.edu.ng homepage carries Al-Istiqama University, Sumaila admission notice and VC welcome."
+  },
+  {
+    "id": "mudiame-university-irrua",
+    "url": "https://mudiameuniversity.edu.ng",
+    "status": "verified_official",
+    "evidence": "mudiameuniversity.edu.ng homepage titled 'MUDIAME UNIVERSITY - Mind Of Innovation', Irrua, Edo State."
+  },
+  {
+    "id": "claretian-university-of-nigeria-nekede",
+    "url": "https://claretianuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "claretianuniversity.edu.ng homepage names Claretian University of Nigeria, Maryland Nekede."
+  },
+  {
+    "id": "karl-kumm-university-vom",
+    "url": "https://www.kku.edu.ng",
+    "status": "verified_official",
+    "evidence": "kku.edu.ng homepage/about pages name Karl Kumm University, Vom, Plateau State."
+  },
+  {
+    "id": "ahman-pategi-university",
+    "url": "https://apu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own portal.apu.edu.ng pages titled AHMAN PATEGI UNIVERSITY; multiple listings cite apu.edu.ng as official website (homepage fetch returned 503)."
+  },
+  {
+    "id": "university-of-offa",
+    "url": "https://unioffa.edu.ng/",
+    "status": "verified_official",
+    "evidence": "unioffa.edu.ng homepage titled 'University of Offa, Offa, Kwara State, Nigeria'."
+  },
+  {
+    "id": "edusoko-university-bida",
+    "url": "https://edusokouniversity.edu.ng",
+    "status": "verified_official",
+    "evidence": "edusokouniversity.edu.ng pages titled 'Edusoko University Bida'; registrar email on same domain in official flyer."
+  },
+  {
+    "id": "philomath-university-kuje",
+    "url": "https://www.philomath.edu.ng/",
+    "status": "verified_official",
+    "evidence": "philomath.edu.ng pages name Philomath University with Kuje, Abuja main campus address."
+  },
+  {
+    "id": "khadija-university-majia",
+    "url": "https://kum.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Official notices/listings cite www.kum.edu.ng and application.kum.edu.ng, but no indexed own page found and homepage fetch failed (network error), so not verified."
+  },
+  {
+    "id": "anan-university-kwall",
+    "url": "https://ananuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "ananuniversity.edu.ng homepage titled 'ANAN University Kwall', Plateau State."
+  },
+  {
+    "id": "al-ansar-university-maiduguri",
+    "url": "https://www.aum.edu.ng",
+    "status": "verified_official",
+    "evidence": "aum.edu.ng admission page names Al-Ansar University, Maiduguri and directs applicants to www.aum.edu.ng."
+  },
+  {
+    "id": "margaret-lawrence-university-umunede",
+    "url": "https://mlugalilee.edu.ng/",
+    "status": "verified_official",
+    "evidence": "mlugalilee.edu.ng homepage titled 'Margaret Lawrence University | Excellence in Galilee' (Galilee near Umunede)."
+  },
+  {
+    "id": "khalifa-isiyaku-rabiu-university-kano",
+    "url": "https://khairun.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "University flyer and multiple listings give www.khairun.edu.ng / info@khairun.edu.ng, but no own-site page appeared in search and opening the site returned a firewall block, so not directly verified."
+  },
+  {
+    "id": "sports-university-idumuje-ugboko",
+    "url": "https://sportsuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Sports University of Nigeria, located Idumuje Ugboko, Delta State, with enquiries@sportsuniversity.edu.ng."
+  },
+  {
+    "id": "baba-ahmed-university",
+    "url": "https://www.bauk.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Opened own site: Baba-Ahmed University Kano (BAUK), Sharada Industrial Estate Kano, admissions/news. Note a second domain babaahmeduniversity.edu.ng also appears in listings; bauk.edu.ng is the live site matching the 3-faculty structure."
+  },
+  {
+    "id": "saisa-university-of-medical-sciences-and-technology-sokoto",
+    "url": "https://www.saisa.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to SAISA University, Sokoto address, info@saisa.edu.ng."
+  },
+  {
+    "id": "peter-university-achina-onneh",
+    "url": "https://www.puni.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own puni.edu.ng About page: Peter University, Achina/Onneh, Anambra State; info@puni.edu.ng."
+  },
+  {
+    "id": "newgate-university-minna",
+    "url": "https://newgateuniversityminna.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Newgate University Minna, Private University in Minna, Niger State."
+  },
+  {
+    "id": "european-university-of-nigeria-duboyi",
+    "url": "https://eun.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site European University of Nigeria, Drive 6 Prince and Princess Estate, Duboyi District, Abuja; info@eun.edu.ng."
+  },
+  {
+    "id": "rayhaan-university",
+    "url": "https://rayhaanuniv.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site press releases for Rayhaan University Birnin Kebbi stating website rayhaanuniv.edu.ng and registrar@rayhaanuniv.edu.ng."
+  },
+  {
+    "id": "muhammad-kamalud-university",
+    "url": "https://mku.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Muhammad Kamalud-deen University, Ilorin, Kwara State (fuller name than dataset)."
+  },
+  {
+    "id": "sam-maris-university",
+    "url": "https://www.smu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own smu.edu.ng news/disclaimer pages for Sam Maris University, Supare-Akoko, Ondo State stating www.smu.edu.ng."
+  },
+  {
+    "id": "aletheia-university-ago-iwoye",
+    "url": "https://www.aletheiauniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Aletheia University, Ago-Iwoye, Ogun State; admissions@aletheiauniversity.edu.ng."
+  },
+  {
+    "id": "lux-mundi-university-umuahia",
+    "url": "https://www.luxmundiuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Lux Mundi University Official Website, Apply To Lux Mundi University; LinkedIn also lists this domain for Umuahia institution."
+  },
+  {
+    "id": "maduka-university-ekwegbe",
+    "url": "https://madukauniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Home - Maduka University, Welcome To Maduka University, admissions open."
+  },
+  {
+    "id": "peaceland-university",
+    "url": "https://peacelanduni.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own peacelanduni.edu.ng page for Peaceland University Enugu matriculation, info@peacelanduni.edu.ng."
+  },
+  {
+    "id": "amadeus-university-amizi",
+    "url": "https://amadeus.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Home - Amadeus University, Amizi, Abia State history and admissions@amadeus.edu.ng."
+  },
+  {
+    "id": "vision-university-ikogbo",
+    "url": "https://www.visionuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own visionuniversity.edu.ng pages for Vision University Ikogbo, Ogun State; university disclaimer names this as official website."
+  },
+  {
+    "id": "azman-university",
+    "url": "https://azmanuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Opened own site titled Azman University, Kano with 2026/2027 welcome message for Azman University, Kano (AUK)."
+  },
+  {
+    "id": "huda-university-gusau",
+    "url": "https://hug.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Huda University Gusau, Eastern Bypass Sokoto Road Gusau, info@hug.edu.ng."
+  },
+  {
+    "id": "canadian-university-of-nigeria-abuja",
+    "url": "https://www.cun.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own cun.edu.ng Coming Soon page titled Canadian University of Nigeria, Abuja; staging.cun.edu.ng carries full institution pages. Site appears not fully launched."
+  },
+  {
+    "id": "gerar-university-of-medical-science-imope-ijebu",
+    "url": "https://gumed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own gumed.edu.ng Home - Gerar University of Medical Sciences, Imope-Ijebu, Ogun State. Note some third-party listings give geraruniversity.edu.ng instead."
+  },
+  {
+    "id": "british-canadian-university-obufu",
+    "url": "https://www.bcu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own bcu.edu.ng FAQ: British Canadian University, Obudu, Cross River State (dataset says Obufu), info@bcu.edu.ng in university flyers."
+  },
+  {
+    "id": "hensard-university-toru-orua",
+    "url": "https://hensarduniversity.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Multiple press releases quoting the university state official website HensardUniversity.edu.ng, but no own-site page appeared in search and fetching it failed, so not directly verified."
+  },
+  {
+    "id": "amaj-university-kwali",
+    "url": "https://amajuniversity.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only a third-party listing (varsity.ng) gives amajuniversity.edu.ng; a directory reports no official website found. NUC withdrew AMAJ provisional licence Dec 2026 per news reports."
+  },
+  {
+    "id": "phoenix-university-agwada",
+    "url": "https://phoenixuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Phoenix University Agwada, Nasarawa State, info@phoenixuniversity.edu.ng."
+  },
+  {
+    "id": "wigwe-university-isiokpo",
+    "url": "https://www.wigweuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own wigweuniversity.edu.ng Admissions/Terms pages for Wigwe University, Isiokpo, Rivers State."
+  },
+  {
+    "id": "university-on-the-niger-umunya",
+    "url": "https://www.uniniger.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Opened own site Home - University on the Niger, Umunya vision/mission, info@uniniger.edu.ng."
+  },
+  {
+    "id": "elrazi-medical-university-yargaya",
+    "url": "https://elrazi.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own elrazi.edu.ng site for Elrazi Medical University, Kano, Yargaya District address, info@elrazi.edu.ng."
+  },
+  {
+    "id": "venite-university-iloro-ekiti",
+    "url": "https://veniteuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own veniteuniversity.edu.ng warning notice naming www.veniteuniversity.edu.ng as official website, Iloro-Ekiti address."
+  },
+  {
+    "id": "shanahan-university-onitsha",
+    "url": "https://shanahanuni.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Shanahan University Onitsha, Trans-Nkisi Layout Onitsha, info@shanahanuni.edu.ng."
+  },
+  {
+    "id": "the-duke-medical-university-calabar",
+    "url": null,
+    "status": "missing",
+    "evidence": "No own official site found in search; only third-party listings. NUC withdrew its provisional licence Dec 2026 per news reports."
+  },
+  {
+    "id": "mercy-medical-university-iwo",
+    "url": "https://mercymedicaluniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own mercymedicaluniversity.edu.ng admission advertisement for Mercy Medical University, Iwo, Osun State stating that website. Note dataset lists Ogun State; site says Osun State."
+  },
+  {
+    "id": "cosmopolitan-university-abuja",
+    "url": "https://www.cosmopolitan.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Cosmopolitan University Abuja with Abuja campus address and info@cosmopolitan.edu.ng."
+  },
+  {
+    "id": "iconic-open-university-sokoto",
+    "url": "https://www.iconicuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Iconic Open University, NUC-licensed ODeL, Sokoto campus address listed."
+  },
+  {
+    "id": "west-midlands-open-university-ibadan",
+    "url": "https://westmidlands.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled 'West Midlands Open University - Official Website' with Ibadan address; westmidlands.university also promoted on flyers."
+  },
+  {
+    "id": "al-muhibbah-open-university-abuja",
+    "url": "https://aou.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site for Al-Muhibbah Open University (AOU), Kubwa Abuja address, info@aou.edu.ng."
+  },
+  {
+    "id": "el-amin-university-minna",
+    "url": "https://www.el-aminuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled El-Amin University, Minna, No 2 Eastern Bypass Minna; euminna.com.ng also appears as older/alternate site."
+  },
+  {
+    "id": "college-of-petroleum-and-energy-studies",
+    "url": "https://cpesk.ptdf.gov.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only a directory listing gives cpesk.ptdf.gov.ng; no indexed institution site found and NUC listing shows no website. PTDF pages confirm CPESK Kaduna exists."
+  },
+  {
+    "id": "jewel-university",
+    "url": "https://www.jeweluniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Jewel University Gombe, Shongo-Idrisa Gombe-Bauchi Road address."
+  },
+  {
+    "id": "prime-university-kuje",
+    "url": "https://primeuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Prime University Abuja, main campus Dafara, Kuje Area Council."
+  },
+  {
+    "id": "nigerian-university-of-technology-and-management-apapa",
+    "url": "https://www.nutm.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own NUTM site, campus 6 Freetown Road Apapa Lagos, copyright Nigerian University of Technology and Management."
+  },
+  {
+    "id": "al-bayan-university-ankpa",
+    "url": "https://aua.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Official admission flyers direct applicants to admission.aua.edu.ng and a directory lists aua.edu.ng, but no indexed main institution site was found."
+  },
+  {
+    "id": "lighthouse-university-evbobanosa",
+    "url": "https://www.lighthouseuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Lighthouse University with Chancellor Felix Omobude; flyers give KM32 Benin-Asaba Expressway Evbuobanosa address."
+  },
+  {
+    "id": "african-university-of-economics-fct-abuja",
+    "url": "https://ase.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "ase.edu.ng is the own site of African School of Economics, Gudu Abuja, NUC-licensed Feb 2024; dataset name 'African University of Economics' appears to be a name variant, so not marked verified."
+  },
+  {
+    "id": "new-city-university-ayetoro",
+    "url": "https://www.newcityuniversity.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Recent university flyers give www.newcityuniversity.edu.ng (Ayetoro), but older material gives newcity.edu.ng and no indexed institution site was found."
+  },
+  {
+    "id": "university-of-fortune-igbotako",
+    "url": "https://www.fortune.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Admission notices/flyer give www.fortune.edu.ng, but no indexed site found, university warned about a fake website, and another directory lists uof.edu.ng. Not fortuneuniversity.edu.ng (different Magama institution)."
+  },
+  {
+    "id": "minaret-university-ikirun",
+    "url": "https://minaretuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Minaret University Ikirun, Ikirun/Osogbo Road address; registrar disclaimer names this as verified website."
+  },
+  {
+    "id": "abdulrasaq-abubakar-toyin-university-oke-ogba",
+    "url": "https://aatu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own AAT University site naming AbdulRasaq Abubakar Toyin University, Oke-Ogba Ganmo Ilorin."
+  },
+  {
+    "id": "southern-atlantic-university-uyo",
+    "url": "https://www.sauni.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "University flyers consistently give www.sauni.edu.ng with KM50 Airport Road Uyo address, but no indexed institution site was found."
+  },
+  {
+    "id": "lens-university-ilemona",
+    "url": "https://www.lens.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Lens University with uni.lens.edu.ng portal naming Lens University Ilemona; flyers also show lensuni.edu.ng."
+  },
+  {
+    "id": "monarch-university-iyesi-ota",
+    "url": "https://monarchuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Monarch University Ota, located Iyesi Ota Ogun State, NUC licensed 2025."
+  },
+  {
+    "id": "tonine-iredia-university-of-communication-benin-city",
+    "url": "https://tiuc.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Tonnie Iredia University of Communication (TIUC), Benin City campuses; note site spells Tonnie, dataset Tonine."
+  },
+  {
+    "id": "isaac-balami-university-of-aeronautics-and-management",
+    "url": "https://www.ibuam.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own IBUAM site naming Isaac Balami University of Aeronautics and Management, Oshodi Lagos."
+  },
+  {
+    "id": "kevin-eze-university-mgbowo",
+    "url": "https://www.kevinezeuniversity.com/",
+    "status": "verified_official",
+    "evidence": "Own site Kevin Eze University, Mgbowo Awgu LGA Enugu State; some directories cite kevinezeuniversity.net instead."
+  },
+  {
+    "id": "tazkiyah-university-kaduna",
+    "url": "https://tazkiyah.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Tazkiyah University, Chikaji Road Zaria Kaduna State."
+  },
+  {
+    "id": "leadership-university-abuja",
+    "url": "https://www.leadershipuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Leadership University Kuje, Plot CD16 Kuje Abuja, info@leadershipuniversity.edu.ng."
+  },
+  {
+    "id": "jimoh-babalola-university-ilorin",
+    "url": "https://jbu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Jimoh Babalola University, Asa Dam Jooro Area Ilorin."
+  },
+  {
+    "id": "bridget-university-mbaise",
+    "url": "https://www.bum.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Bridget University Mbaise (BUM) with 2026/2027 admission notice."
+  },
+  {
+    "id": "greenland-university-jalingo",
+    "url": "https://greenlanduniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site About Greenland University Jalingo, NUC licensed 2025; greenlanduniversity.com.ng appears to be an older generic site."
+  },
+  {
+    "id": "jefap-university-suleja",
+    "url": "https://jefapuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Jefap University Suleja Niger State, No1 Jefap Avenue Suleja."
+  },
+  {
+    "id": "azione-verde-university-amaigbo",
+    "url": "https://www.azioneverdeuniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Azione Verde University, Amaigbo Imo State address."
+  },
+  {
+    "id": "unique-open-university-ojo",
+    "url": "https://www.uou.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Unique Open University, KM24 Lagos-Badagry Express Road Ojo Lagos."
+  },
+  {
+    "id": "american-open-university-abeokuta",
+    "url": "https://www.aouniversity.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site American Open University with Metro Campus Abeokuta and Global Campus Ibadan."
+  },
+  {
+    "id": "abdu-gusau-polytechnic-talata-mafara",
+    "url": "https://agpmafara.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives agpmafara.edu.ng; also Varsity/Wikipedia lists."
+  },
+  {
+    "id": "abia-state-polytechnic-aba",
+    "url": "https://abiastatepolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution. Renamed Ogbonnaya Onu Polytechnic, domain retained."
+  },
+  {
+    "id": "abraham-adesanya-polytechnic-ijebu-igbo",
+    "url": "https://aapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site aapoly.edu.ng titled Abraham Adesanya Polytechnic, Ijebu Igbo."
+  },
+  {
+    "id": "abubakar-tatari-ali-polytechnic-bauchi",
+    "url": "https://atapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "adamawa-state-polytechnic-yola",
+    "url": "https://adamawapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "adeseun-ogundoyin-polytechnic-eruwa",
+    "url": "https://aope.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site aope.edu.ng admission procedure page names Adeseun Ogundoyin Polytechnic Eruwa."
+  },
+  {
+    "id": "air-force-institute-of-technology-afit-kaduna",
+    "url": "https://afit.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site afit.edu.ng names Air Force Institute of Technology, Kaduna and states www.afit.edu.ng."
+  },
+  {
+    "id": "ajayi-polytechnic-ara-ekiti",
+    "url": "https://ajayipolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution. Location listed Ara-Ekiti/Ikere Ekiti in sources."
+  },
+  {
+    "id": "akanu-ibiam-federal-polytechnic-unwana-afikpo",
+    "url": "https://akanuibiampoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site akanuibiampoly.edu.ng screening notice names Akanu Ibiam Federal Polytechnic, Unwana; also polyunwana.edu.ng alias."
+  },
+  {
+    "id": "akperan-orshi-polytechnic-yandev",
+    "url": "https://aocay.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia Akperan Orshi Polytechnic page lists aocay.edu.ng (archived 2024); no current own-site confirmation found."
+  },
+  {
+    "id": "akwa-ibom-state-college-of-arts-science-nung-ukim",
+    "url": "https://akwatech.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/ExamPick lists give akwatech.edu.ng for Nung Ukim college, but Wikipedia blank and TallyNaija says not yet confirmed."
+  },
+  {
+    "id": "akwa-ibom-state-polytechnic-ikot-osurua",
+    "url": "https://akwaibompoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "al-hikma-polytechnic-karu",
+    "url": "https://alhikma.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "allover-central-polytechnic-sango-ota",
+    "url": "https://alloverpoly.com.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Multiple third-party profiles call alloverpoly.com.ng official; Varsity lists website as not listed and alloverpoly.edu.ng/.org variants also appear."
+  },
+  {
+    "id": "american-polytechnic-wasimi",
+    "url": "https://wapoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia list gives wapoly.edu.ng for American Polytechnic, Wasimi; separate apn.edu.ng site for American Polytechnic of Nigeria also found, so unconfirmed which is current."
+  },
+  {
+    "id": "anambra-state-polytechnic-mgbakwu",
+    "url": "https://anspoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site anspoly.edu.ng titled Anambra State Polytechnic, Mgbakwu."
+  },
+  {
+    "id": "ashi-polytechnic-anyiin",
+    "url": "https://ashipoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Admission flyer gives www.ashipoly.edu.ng; older ashipolytechnic.wordpress.com also listed, no own-site page confirmed."
+  },
+  {
+    "id": "auchi-polytechnic-auchi",
+    "url": "https://auchipoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "bayelsa-state-polytechnic-aleibiri-yenagoa",
+    "url": "https://bayelsastatepoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "bellarks-polytechnic-kwale",
+    "url": "https://www.bellarkspoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site bellarkspoly.edu.ng titled Bellarks Polytechnic Kwale and calls it official website."
+  },
+  {
+    "id": "benue-state-polytechnic-ugbokolo",
+    "url": "https://benpolyonline.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "best-solution-polytechnic-akure",
+    "url": "https://www.bestpotech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "binyaminu-usman-polytechnic-hadejia",
+    "url": "https://bupoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "bolmor-polytechnic-ibadan",
+    "url": "https://bpi.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "british-transatlantic-polytechnic-akure",
+    "url": "https://www.britishpoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Institution Facebook flyers and Wikipedia give britishpoly.edu.ng, but britishpoly.org also appears on a flyer; no own-site page confirmed in search."
+  },
+  {
+    "id": "brainfill-polytechnic-ikot-ekpene",
+    "url": "https://brainfillpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia and admission flyers give brainfillpolytechnic.edu.ng; no own-site page surfaced to confirm."
+  },
+  {
+    "id": "calvary-polytechnic-owa-oyibu",
+    "url": "https://calvarypoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site calvarypoly.edu.ng About page welcomes to Calvary Polytechnic, Owa-Oyibu."
+  },
+  {
+    "id": "citi-polytechnic-dutsen-dawaki-abuja",
+    "url": "https://citipolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "coastal-polytechnic-badagry-lagos",
+    "url": "https://coastalpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site coastalpoly.edu.ng titled Coastal Polytechnic, Magbon, Lagos-Badagry Expressway."
+  },
+  {
+    "id": "college-of-administration-and-management-technology-potiskum",
+    "url": "https://camtechpotiskum.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list gives camtechpotiskum.edu.ng; camtechpotiskum.net variant in third-party guides."
+  },
+  {
+    "id": "college-of-agriculture-science-and-technology-lafia",
+    "url": "https://coastlafia.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia list and reproduced college admission notices direct applicants to www.coastlafia.edu.ng."
+  },
+  {
+    "id": "college-of-agriculture-science-and-technology-jalingo",
+    "url": "https://www.coajalingo.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "College admission flyers give www.coajalingo.edu.ng (one variant coalstjalingo.edu.ng); no own-site page confirmed."
+  },
+  {
+    "id": "covenant-polytechnic-aba",
+    "url": "https://covenantpolytechnic.com/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "cross-river-institute-of-technology-and-management-ugep",
+    "url": "https://critm.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity and ExamPick state-polytechnics lists both give critm.edu.ng for CR-ITM Ugep."
+  },
+  {
+    "id": "crown-polytechnic-ado-ekiti",
+    "url": "https://crownpolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "daboss-polytechnic-idominasi",
+    "url": "https://www.dabosspolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site dabosspolytechnic.edu.ng titled Daboss Polytechnic, Idominasi, Osun State (file says Edo)."
+  },
+  {
+    "id": "delta-state-polytechnic-ogwashi-uku",
+    "url": "https://mydspg.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "delta-state-polytechnic-otefe-oghara",
+    "url": "https://ogharapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "delta-state-polytechnic-burutu",
+    "url": "https://dsmt.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia/ExamPick give dsmt.edu.ng for Burutu institution, now Delta State Maritime Polytechnic; TallyNaija opened site 19 Nov 2026 and page names institution."
+  },
+  {
+    "id": "distinct-polytechnic-ekosin",
+    "url": "https://www.distinctpolyekosin.com.ng/",
+    "status": "verified_official",
+    "evidence": "Own site distinctpolyekosin.com.ng titled Distinct Polytechnic, Ekosin with Ekosin address; distinctpoly.edu.ng/distinct.edu.ng older aliases in news/flyers."
+  },
+  {
+    "id": "dorben-polytechnic-bwari-abuja",
+    "url": "https://www.dorbenpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Third-party profiles give dorbenpolytechnic.edu.ng, but Varsity gives dorbenpoly.edu.ng and Wikipedia gives poly.dorben.edu.ng; conflicting domains."
+  },
+  {
+    "id": "d-s-adegbenro-ict-polytechnic-itori-ewekoro",
+    "url": "https://dsadegbenropoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "eastern-polytechnic-port-harcourt",
+    "url": "https://easternpolytechnic.org/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "edo-state-polytechnic-usen",
+    "url": "https://edopoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "edward-olaseni-polytechnic-ajowa-akoko",
+    "url": "https://edolapoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Admission flyer directs to portal.edolapoly.edu.ng/apply; root site not confirmed in search, Wikipedia blank."
+  },
+  {
+    "id": "ekiti-city-polytechnic-omuo-oke",
+    "url": "https://ekiticitypolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia gives ekiticitypolytechnic.edu.ng, but admission flyer gives www.ekitipoly.edu.ng; conflicting domains."
+  },
+  {
+    "id": "ekiti-state-polytechnic-isan-ekiti",
+    "url": "https://ekspoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site ekspoly.edu.ng titled EKSPOLY - Ekiti State Polytechnic, Isan-Ekiti."
+  },
+  {
+    "id": "el-thomp-polytechnic-abak",
+    "url": "https://elthomppoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site elthomppoly.edu.ng titled EL-THOMP Polytechnic Nigeria, Abak address."
+  },
+  {
+    "id": "enugu-state-polytechnic-iwollo",
+    "url": "https://espoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site espoly.edu.ng titled Enugu State Polytechnic, Iwollo (ESPoly)."
+  },
+  {
+    "id": "enville-institute-of-management-and-technology-iganke",
+    "url": "https://envillepoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia list and admission flyers give envillepoly.edu.ng (older envilleinstitute.org); no own-site page confirmed."
+  },
+  {
+    "id": "federal-polytechnic-ado-ekiti",
+    "url": "https://fedpolyado.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "federal-polytechnic-ayede",
+    "url": "https://federalpolyayede.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "federal-polytechnic-bali",
+    "url": "https://fedpolybali.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "federal-polytechnic-bauchi",
+    "url": "https://fptb.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "federal-polytechnic-bida",
+    "url": "https://fedpolybida.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity.ng polytechnics list and Wikipedia List of polytechnics in Nigeria both give this website for the institution."
+  },
+  {
+    "id": "federal-polytechnic-daura",
+    "url": "https://fedpolydaura.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-damaturu",
+    "url": "https://www.fedpodam.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-ede",
+    "url": "https://www.federalpolyede.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-ekowe",
+    "url": "https://federalpolyekowe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-idah",
+    "url": "https://www.fepoda.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-ilaro",
+    "url": "https://federalpolyilaro.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists; institution site itself names Federal Polytechnic Ilaro"
+  },
+  {
+    "id": "federal-polytechnic-ile-oluji",
+    "url": "https://fedpolel.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-isuochi",
+    "url": "https://fedpis.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "FME list gives fedpis.edu.ng, but other lists give fedpolyisuochi.edu.ng / fpi.edu.ng; conflict unresolved"
+  },
+  {
+    "id": "federal-polytechnic-kabo",
+    "url": "https://fedpolykabo.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "federal-polytechnic-kaltungo",
+    "url": "https://fedpolyklt.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-kaura-namoda",
+    "url": "https://fedponam.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists; older lists give fedpolykaura.edu.ng"
+  },
+  {
+    "id": "federal-polytechnic-mubi",
+    "url": "https://fpmubieportal.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-monguno",
+    "url": "https://fedpolymonguno.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-nasarawa",
+    "url": "https://fpn.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-nekede-owerri",
+    "url": "https://fpno.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-nyak-shendam",
+    "url": "https://fedpolynyakshendam.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-of-oil-and-gas-bonny",
+    "url": "https://fedpolybonny.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-offa",
+    "url": "https://fedpoffaonline.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists; older lists give fpo.edu.ng"
+  },
+  {
+    "id": "federal-polytechnic-ohodo",
+    "url": "https://fedpod.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-oko",
+    "url": "https://federalpolyoko.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-orogun",
+    "url": "https://www.fepo.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists; institution admission page names Federal Polytechnic Orogun"
+  },
+  {
+    "id": "federal-polytechnic-ukana",
+    "url": "https://fedpolyukana.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "federal-polytechnic-wannune",
+    "url": "https://fedpolywannune.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "fidei-polytechnic-gboko",
+    "url": "https://fideipolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Site itself titled Fidei Polytechnic Gboko with ND/HND programmes; Varsity list agrees"
+  },
+  {
+    "id": "foundation-polytechnic-ikot-idem",
+    "url": "https://foundationpoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Admission-list source and Wikipedia (dag) give foundationpoly.edu.ng, older lists give foundationpoly.com.ng; conflict"
+  },
+  {
+    "id": "gateway-ict-polytechnic-saapade",
+    "url": "https://new.gaposa.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia/Varsity give new.gaposa.edu.ng, other sources give gaposa.edu.ng root; subdomain vs root unresolved"
+  },
+  {
+    "id": "gboko-polytechnic-gboko",
+    "url": "https://gbokopoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "gestric-polytechnic-uyo",
+    "url": "https://gestricpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Institution admission flyers give this website; no list corroboration and one source said no website found"
+  },
+  {
+    "id": "global-polytechnic-benin",
+    "url": "https://www.theglobalpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia/FineLib assign domain to Global Polytechnic Benin, other lists assign same domain to Global Polytechnic Akure; conflict"
+  },
+  {
+    "id": "gloryland-polytechnic-ankpa",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found; Wikipedia website blank, admission notices give only phone/Gmail"
+  },
+  {
+    "id": "gombe-state-polytechnic-bajoga",
+    "url": "https://gspb.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "gozie-anyachebelu-oragram-polytechnic-oraukwu",
+    "url": "https://gozpoly.com/",
+    "status": "verified_official",
+    "evidence": "Institution flyers state official website gozpoly.com; Wikipedia links gozpoly.com/about-us"
+  },
+  {
+    "id": "grace-polytechnic-surulere-lagos",
+    "url": "https://gracepolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo lists give gracepolytechnic.edu.ng; Wikipedia blank, no own-site confirmation found"
+  },
+  {
+    "id": "graceland-polytechnic-offa",
+    "url": "https://www.gracelandpolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Site itself titled Graceland Polytechnic, Offa, NBTE approved, Offa address"
+  },
+  {
+    "id": "grundtvig-polytechnic-oba",
+    "url": "https://grundtvigpolytechnic.com/",
+    "status": "verified_official",
+    "evidence": "Site itself Grundtvig Polytechnic, Oba address, lists itself as web address"
+  },
+  {
+    "id": "harry-pass-polytechnic-mkar-gboko",
+    "url": "https://www.harrypasspolytechnic.org/",
+    "status": "candidate_unverified",
+    "evidence": "Admission flyers give harrypasspolytechnic.org; other sources give harrypasspoly.org portal and admission.hppacads.com.ng; conflict"
+  },
+  {
+    "id": "harvard-polytechnic-ilorin",
+    "url": "https://harvardpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only Wikipedia list gives this website; no corroboration found"
+  },
+  {
+    "id": "hassan-usman-katsina-polytechnic-katsina",
+    "url": "https://hukpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Varsity, PolyInfo and admission notices give hukpoly.edu.ng as official website, portal.hukpoly.edu.ng"
+  },
+  {
+    "id": "heritage-polytechnic-ikot-udota-eket",
+    "url": "https://heritagepoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "hope-polytechnic-ikono",
+    "url": "https://www.hopepolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Site itself titled Hope Polytechnic, Akwa Ibom location, NBTE programmes"
+  },
+  {
+    "id": "hussaini-adamu-federal-polytechnic-kazaure",
+    "url": "https://www.hafedpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list (education.gov.ng) gives this web address; corroborated by Wikipedia/Varsity polytechnics lists"
+  },
+  {
+    "id": "ibadan-city-polytechnic-ibadan",
+    "url": "https://icp.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website; institution flyers give www.icp.edu.ng"
+  },
+  {
+    "id": "ibom-metropolitan-polytechnic-oruk-anam",
+    "url": "https://www.ibommetropoly.edu.ng/site/",
+    "status": "candidate_unverified",
+    "evidence": "Only Wikipedia list gives this website"
+  },
+  {
+    "id": "icon-universal-polytechnic-osogbo",
+    "url": "https://i-conuniversalpoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only Wikipedia list gives this website (as I-con Universal Polytechnic, Osogbo)"
+  },
+  {
+    "id": "igbajo-polytechnic-igbajo",
+    "url": "https://www.igbajopolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia list gives website; NBTE register confirms institution"
+  },
+  {
+    "id": "ihechukwu-madubuike-institute-of-technology-isuochi",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found in searches; only JAMB/NBTE listings and third-party guides"
+  },
+  {
+    "id": "imo-state-polytechnic-omuma",
+    "url": "https://imopoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website; institution flyer gives www.imopoly.edu.ng"
+  },
+  {
+    "id": "inspire-polytechnic-egbeda-lagos",
+    "url": "https://www.inspirepolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Institution flyers (Egbeda/Yaba campuses) give this website; no list corroboration"
+  },
+  {
+    "id": "institute-of-management-and-technology-imt-enugu",
+    "url": "https://imt.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "isa-mustapha-agwai-i-polytechnic-lafia",
+    "url": "https://imap.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "intercontinental-college-of-technology-makurdi",
+    "url": "https://www.ictmakurdi.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Institution flyer gives ictmakurdi.ng but application at ictmakurdi.com; domain conflict"
+  },
+  {
+    "id": "iwo-city-polytechnic-iwo",
+    "url": "https://www.iwocitypolytechnic.com/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia (dag) list gives this website, archived 2022; currency unverified"
+  },
+  {
+    "id": "jigawa-state-polytechnic-dutse",
+    "url": "https://jigpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "kaduna-polytechnic-kaduna",
+    "url": "https://kadunapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia List of polytechnics in Nigeria and Varsity.ng list give this website"
+  },
+  {
+    "id": "kalac-crystal-polytechnic-lekki",
+    "url": "https://www.kcpoly.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo give kcpoly.ng, other sources give kcpoly.edu.ng; conflict"
+  },
+  {
+    "id": "kanmi-alo-interlink-polytechnic-ijebu-jesa",
+    "url": "https://www.interlinkpolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Institution flyers and varsity.ng/polyinfo lists give interlinkpolytechnic.edu.ng; enquiries@ same domain."
+  },
+  {
+    "id": "kano-state-polytechnic-kano",
+    "url": "https://kanopoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo and Wikipedia list kanopoly.edu.ng as Kano State Polytechnic website."
+  },
+  {
+    "id": "kenule-beeson-saro-wiwa-polytechnic-bori",
+    "url": "https://www.kenpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia infobox and varsity.ng/polyinfo list kenpoly.edu.ng."
+  },
+  {
+    "id": "katsina-state-institute-of-technology-and-management-katsina",
+    "url": "https://www.ksitm.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia lists ksitm.edu.ng; institution 2026/27 flyer gives portal.ksitm.edu.ng/admissions."
+  },
+  {
+    "id": "kings-polytechnic-ubiaja",
+    "url": "https://kingspolytechnic.com/",
+    "status": "verified_official",
+    "evidence": "Opened site: title/content 'Kings Polytechnic, Ubiaja', licensed private polytechnic, info@kingspolytechnic.com."
+  },
+  {
+    "id": "kogi-state-polytechnic-lokoja",
+    "url": "https://ksplokoja.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Institution Sept 2026 launch notices: new official website ksplokoja.edu.ng (replaces kogistatepolytechnic.edu.ng)."
+  },
+  {
+    "id": "kwara-state-polytechnic-ilorin",
+    "url": "https://www.kwarastatepolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo and Wikipedia agree kwarastatepolytechnic.edu.ng."
+  },
+  {
+    "id": "lagos-city-polytechnic-ikeja",
+    "url": "https://www.lagoscitypolytechnic.net/",
+    "status": "verified_official",
+    "evidence": "varsity.ng and polyinfo agree lagoscitypolytechnic.net."
+  },
+  {
+    "id": "landmark-polytechnic-ayetoro",
+    "url": "https://www.landmarkpolytechnic.com.ng/",
+    "status": "candidate_unverified",
+    "evidence": "FME-derived lists give landmarkpolytechnic.com.ng, but other lists give landmarkpolytechnic.edu.ng; conflict unresolved."
+  },
+  {
+    "id": "lens-polytechnic-offa",
+    "url": "https://lenspoly.com/",
+    "status": "verified_official",
+    "evidence": "lenspoly.com/about is Lens Polytechnic Offa own about page (KM2 Irra Road, info@lenspolytechnic.edu.ng); older lists give lenspolytechnic.edu.ng."
+  },
+  {
+    "id": "lighthouse-polytechnic-evbuobanosa-benin-city",
+    "url": "https://www.lighthousepolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng and polyinfo agree lighthousepolytechnic.edu.ng."
+  },
+  {
+    "id": "mai-idris-aloma-polytechnic-geidam",
+    "url": "https://www.miapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo and Wikipedia agree miapoly.edu.ng."
+  },
+  {
+    "id": "marist-polytechnic-emene-enugu",
+    "url": "https://www.maristpolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Opened site names Marist Polytechnic Enugu, Umuchigbo Iji-Nike Emene, info@maristpolytechnic.edu.ng."
+  },
+  {
+    "id": "maritime-academy-of-nigeria-oron",
+    "url": "https://www.maritimeacademy.gov.ng/",
+    "status": "verified_official",
+    "evidence": "Own site maritimeacademy.gov.ng names Maritime Academy of Nigeria, Oron."
+  },
+  {
+    "id": "mater-dei-polytechnic-egwuoba",
+    "url": null,
+    "status": "missing",
+    "evidence": "No website found; varsity.ng/polyinfo list none, NBTE approval expired 2019, location given inconsistently Egwuoba/Ugiri-Ike."
+  },
+  {
+    "id": "moshood-abiola-polytechnic-abeokuta",
+    "url": "https://mapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo and Wikipedia agree mapoly.edu.ng."
+  },
+  {
+    "id": "nacabs-polytechnic-akwanga",
+    "url": "https://www.nacabspoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Opened site: 'Welcome to NACABS POLYTECHNIC AKWANGA'."
+  },
+  {
+    "id": "nasarawa-state-college-of-agriculture-science-and-technology-lafia",
+    "url": "https://coastlafia.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only Wikipedia polytechnic list gives coastlafia.edu.ng; no own-site confirmation found in search."
+  },
+  {
+    "id": "nation-builders-polytechnic-asaba",
+    "url": "https://www.nabcotech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Institution account flyers give www.nabcotech.edu.ng and portal.nabcotech.edu.ng; Wikipedia agrees."
+  },
+  {
+    "id": "national-institute-of-construction-technology-and-management-uromi",
+    "url": "https://www.nict.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia and TallyNaija list nict.edu.ng for NICTM Uromi."
+  },
+  {
+    "id": "newland-polytechnic-idofian-ilorin",
+    "url": "https://www.newlandpolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Institution 2026/27 flyers give www.newlandpolytechnic.edu.ng, info@ same domain; Wikipedia agrees."
+  },
+  {
+    "id": "niger-state-polytechnic-zungeru",
+    "url": "https://www.nigerpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree nigerpoly.edu.ng."
+  },
+  {
+    "id": "nigerian-army-college-of-environmental-science-and-technology-nacest-makurdi",
+    "url": "https://www.nacest.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "2026 Army admission flyer gives nacest.edu.ng, but 2025 PRNigeria/Threads give nacet.edu.ng; conflict unresolved."
+  },
+  {
+    "id": "nigerian-college-of-aviation-technology-ncat-zaria",
+    "url": "https://ncat.gov.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia lists ncat.gov.ng; TallyNaija opened it 19 Nov 2026 and page names NCAT."
+  },
+  {
+    "id": "nigerian-institute-of-transport-technology-zaria",
+    "url": "https://www.nitt.gov.ng/",
+    "status": "verified_official",
+    "evidence": "Institution bulletins/flyers repeatedly give nitt.gov.ng, info@nitt.gov.ng."
+  },
+  {
+    "id": "nogak-polytechnic-ikom",
+    "url": "https://nogakpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Opened site: 'Welcome to the official website of Nogak Polytechnic, Ikom'."
+  },
+  {
+    "id": "novelty-polytechnic-kishi",
+    "url": "https://www.noveltypolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Admission notices/flyer give noveltypolytechnic.edu.ng, but other sources give noveltypoly.edu.ng and noveltypolytechnicibadan.com, and management warned of cloned portal."
+  },
+  {
+    "id": "nuhu-bamalli-polytechnic-zaria",
+    "url": "https://nubapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree nubapoly.edu.ng."
+  },
+  {
+    "id": "odaji-agbo-polytechnic-ayeko-yala",
+    "url": null,
+    "status": "missing",
+    "evidence": "No website found in lists/search; NBTE entries expired, no official portal located."
+  },
+  {
+    "id": "oduduwa-polytechnic",
+    "url": "https://www.oduduwapolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only Wikipedia list gives oduduwapolytechnic.edu.ng (Idimu); NBTE approval expired 2023, no own-site confirmation."
+  },
+  {
+    "id": "ogun-state-institute-of-technology-igbesa",
+    "url": "https://www.ogitech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree ogitech.edu.ng."
+  },
+  {
+    "id": "ogun-state-polytechnic-of-health-and-allied-sciences-ijebu-ilese",
+    "url": "https://www.ospohasilese.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site ospohasilese.edu.ng names Ogun State Polytechnic of Health and Allied Sciences, Ilese-Ijebu."
+  },
+  {
+    "id": "ogun-state-polytechnic-ipokia",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found; polyinfo lists none, sources say Ogun State yet to decide fate after MAPOLY reinstatement."
+  },
+  {
+    "id": "osun-state-college-of-technology-esa-oke",
+    "url": "https://oscotechesaoke.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng and Wikipedia agree oscotechesaoke.edu.ng (older list: oscoesaoke.net)."
+  },
+  {
+    "id": "osun-state-polytechnic-iree",
+    "url": "https://ospoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree ospoly.edu.ng."
+  },
+  {
+    "id": "our-saviour-institute-of-science-agriculture-technology-osisatech-enugu",
+    "url": "https://osisat.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site osisat.edu.ng names Our Saviour Institute/OSISATECH Enugu."
+  },
+  {
+    "id": "oyo-state-college-of-agriculture-and-technology-igbo-ora",
+    "url": "https://oyscatech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia and TallyNaija list oyscatech.edu.ng."
+  },
+  {
+    "id": "paramount-polytechnic-ejigbo-lagos",
+    "url": "https://paramountpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only Wikipedia list gives paramountpolytechnic.edu.ng; no own-site confirmation found."
+  },
+  {
+    "id": "petroleum-training-institute-effurun",
+    "url": "https://pti.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Wikipedia lists pti.edu.ng; TallyNaija opened it 19 Nov 2026 and page names PTI Effurun."
+  },
+  {
+    "id": "plateau-state-polytechnic-barkin-ladi",
+    "url": "https://www.plapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site plapoly.edu.ng names Plateau State Polytechnic Barkin Ladi, contact@plapoly.edu.ng."
+  },
+  {
+    "id": "polytechnic-ojoku",
+    "url": "https://www.polyojoku.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "2022 licence report quotes official website polyojoku.edu.ng; no current own-site confirmation."
+  },
+  {
+    "id": "port-harcourt-polytechnic-rumuola",
+    "url": "https://ceapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Port-Harcourt Polytechnic renamed Captain Elechi Amadi Polytechnic; varsity.ng/Wikipedia list ceapoly.edu.ng, Rumuola."
+  },
+  {
+    "id": "prime-polytechnic-ajaokuta",
+    "url": "https://www.primepolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng and polyinfo agree primepolytechnic.edu.ng."
+  },
+  {
+    "id": "raindrops-institute-of-management-and-technology-orsu",
+    "url": "https://www.rimtech.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Institution flyers/account give www.rimtech.edu.ng, info@rimtech.edu.ng, Amannachi Orsu."
+  },
+  {
+    "id": "ramat-polytechnic-maiduguri",
+    "url": "https://ramatpoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree ramatpoly.edu.ng."
+  },
+  {
+    "id": "redeemers-college-of-technology-and-management-mowe",
+    "url": "https://rectem.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng and polyinfo agree rectem.edu.ng."
+  },
+  {
+    "id": "renaissance-modern-polytechnic-mbaukwu",
+    "url": "http://remopolymbaukwu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site remopolymbaukwu.edu.ng names Renaissance Modern Polytechnic Mbaukwu."
+  },
+  {
+    "id": "ronik-polytechnic-ejigbo-lagos",
+    "url": "https://ronikpolytechnic.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "varsity.ng/Wikipedia give ronikpolytechnic.edu.ng but polyinfo gives ronikpolytechnic.org; conflict unresolved."
+  },
+  {
+    "id": "rufus-giwa-polytechnic-owo",
+    "url": "https://rugipo.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site rugipo.edu.ng names Rufus Giwa Polytechnic Owo, info@rugipo.edu.ng."
+  },
+  {
+    "id": "saf-polytechnic-iseyin",
+    "url": "https://www.safpolytechnic.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree safpolytechnic.edu.ng."
+  },
+  {
+    "id": "shaka-polytechnic-benin-city",
+    "url": "https://www.shakapoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "varsity.ng, polyinfo, Wikipedia agree shakapoly.edu.ng."
+  },
+  {
+    "id": "southern-atlantic-polytechnic-uyo",
+    "url": "https://www.southernatlanticpolytechnic.org/",
+    "status": "candidate_unverified",
+    "evidence": "Third-party guides/Wikipedia mirror give southernatlanticpolytechnic.org; no institution-source confirmation found."
+  },
+  {
+    "id": "speedway-polytechnic-osoba",
+    "url": "https://www.speedwaypoly.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Single NBTE-derived list (exampick) gives speedwaypoly.edu.ng; no own-site confirmation."
+  },
+  {
+    "id": "st-mary-s-polytechnic-kwamba-suleja",
+    "url": "https://stmarypolytechnic.com.ng/",
+    "status": "candidate_unverified",
+    "evidence": "varsity.ng gives stmarypolytechnic.com.ng but polyinfo gives stmarypoly.edu.ng; conflict unresolved."
+  },
+  {
+    "id": "stars-polytechnic-ado-odo-ota",
+    "url": "https://www.starspoly.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site starspoly.edu.ng: 'Welcome to Stars Polytechnic Ota'; lists agree."
+  },
+  {
+    "id": "sure-foundation-polytechnic-ikot-akai",
+    "url": "https://sfp.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site identifies Sure Foundation Polytechnic, Ikot Akai, Ukanafun LGA, Akwa Ibom; admissions/contact pages on same domain."
+  },
+  {
+    "id": "taraba-state-polytechnic-suntai",
+    "url": "https://tarabapoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Varsity/PolyInfo list it; institution admission announcement directed applicants to tarabapoly.edu.ng."
+  },
+  {
+    "id": "teedek-polytechnic-ilogbo-ekiti",
+    "url": null,
+    "status": "missing",
+    "evidence": "Search found NBTE/directory/admission pages only; directory listed official website blank; no institution-owned site found."
+  },
+  {
+    "id": "temple-gate-polytechnic-aba",
+    "url": "https://tgp.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own admission portal at tgp.edu.ng titled 'Temple Gate Polytechnic - Official Admission Portal' (some directories also list templegatepolytechnic.edu.ng)."
+  },
+  {
+    "id": "the-ekiti-city-polytechnic-ilasa-ekiti",
+    "url": "https://www.ekitipoly.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Admission flyers for Ekiti City Polytechnic (Omuo-Oke/Ilasa Campus) give www.ekitipoly.edu.ng and info@ekitipoly.edu.ng, but Wikipedia list gives ekiticitypolytechnic.edu.ng; conflict unresolved, no own-site result seen."
+  },
+  {
+    "id": "the-loam-polytechnic-ikono",
+    "url": "https://www.loampolytechnic.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site/contact page gives Loam Polytechnic, Km 4 Old Itu Road, Ikono, Akwa Ibom; admission notices gave same website."
+  },
+  {
+    "id": "the-oke-ogun-polytechnic-saki-tops",
+    "url": "https://tops.edu.ng",
+    "status": "verified_official",
+    "evidence": "Varsity and PolyInfo list tops.edu.ng; institution portal/apply subdomains run under tops.edu.ng."
+  },
+  {
+    "id": "the-polytechnic-adoka",
+    "url": "https://thepolytechnicadoka.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo list thepolytechnicadoka.edu.ng and registrar/president emails use that domain, but no own-site page was seen in search results."
+  },
+  {
+    "id": "the-polytechnic-aran-orin",
+    "url": "https://tpa.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled 'The Polytechnic Aran-Orin', contact page gives Aran-Orin, Kwara and contact@tpa.edu.ng; flyers give www.tpa.edu.ng."
+  },
+  {
+    "id": "the-polytechnic-ibadan",
+    "url": "https://polyibadan.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own homepage titled 'The Polytechnic, Ibadan'."
+  },
+  {
+    "id": "the-polytechnic-igbo-owu",
+    "url": "https://thepolytechnicigboowu.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own homepage titled 'The Polytechnic, Igbo-Owu' with Ilorin, Kwara address."
+  },
+  {
+    "id": "the-polytechnic-ile-ife",
+    "url": "https://thepolytechnicife.com",
+    "status": "candidate_unverified",
+    "evidence": "Varsity, PolyInfo, Wikipedia and registrar@thepolytechnicife.com support thepolytechnicife.com, but some portal listings cite thepolytechnicife.edu.ng as main site and no own-site page was seen."
+  },
+  {
+    "id": "the-polytechnic-iresi",
+    "url": "https://thepolytechniciresi.edu.ng",
+    "status": "verified_official",
+    "evidence": "Institution admission flyers (2026/2027, P.M.B. 2003 Iresi) give www.thepolytechniciresi.edu.ng; Varsity/PolyInfo agree."
+  },
+  {
+    "id": "the-polytechnic-omuo-ekiti",
+    "url": "https://thepolytechnicomuo.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled 'The Polytechnic Omuo' calls www.thepolytechnicomuo.edu.ng its official website."
+  },
+  {
+    "id": "thomas-mac-getric-polytechnic-ogoja",
+    "url": "https://tmit-ogoja.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site for Thomas McGettrick Institute of Technology, Ogoja; admission flyer gives www.tmit-ogoja.edu.ng with Ogoja address."
+  },
+  {
+    "id": "timeon-kairos-polytechnic-lagos",
+    "url": "https://tkevi.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Recent directories list tkevi.edu.ng as official site/portal, but older institution material said tkppi.edu.ng was the only legitimate website and another source gave applications.timeonkairospoly.edu.ng; current domain unsettled."
+  },
+  {
+    "id": "tower-polytechnic-ibadan",
+    "url": "https://towerpolytechnic.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo and multiple directories list towerpolytechnic.edu.ng with registrar/info emails and /eportal/ path, but no own-site page appeared in search results."
+  },
+  {
+    "id": "trinity-polytechnic-uyo",
+    "url": "https://www.trinitypoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own homepage titled 'Trinity Polytechnic | Uyo, Akwa Ibom, Nigeria'."
+  },
+  {
+    "id": "uma-ukpai-polytechnic-ohafia",
+    "url": "https://umaukpaipoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Admission portal runs at applications.umaukpaipoly.edu.ng and register path on umaukpaipoly.edu.ng; Varsity lists same domain (older ministry site umaukpai.com also exists)."
+  },
+  {
+    "id": "ultra-excellence-polytechnic-uyo",
+    "url": null,
+    "status": "missing",
+    "evidence": "NBTE register confirms institution, but directories list official website blank/not verified; no institution-owned site found."
+  },
+  {
+    "id": "umaru-ali-shinkafi-polytechnic-sokoto",
+    "url": "https://uaspolysok.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own homepage titled 'UMARU ALI SHINKAFI POLYTECHNIC' (Sokoto); institution flyer gives www.uaspolysok.edu.ng and info@uaspolysok.edu.ng."
+  },
+  {
+    "id": "united-polytechnic-jos",
+    "url": "https://www.unipoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Institution admission flyers for United Polytechnic Jos repeatedly give www.unipoly.edu.ng."
+  },
+  {
+    "id": "unique-college-of-management-and-technology-lagos",
+    "url": "https://www.uniquepolytechnic.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own About/Welcome pages identify Unique College of Management and Technology (Unique Polytechnic), Lagos, NBTE-accredited."
+  },
+  {
+    "id": "uyo-city-polytechnic-uyo",
+    "url": "https://uyocitypoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own About page at uyocitypoly.edu.ng describes Uyo City Polytechnic (founded 2014, NBTE-accredited); registrar/info emails on same domain."
+  },
+  {
+    "id": "valley-view-polytechnic-ohafia",
+    "url": "https://valleyviewpoly.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo list valleyviewpoly.edu.ng with registrar email on that domain, but other current directories list valleyviewpoly.com as official site/portal; conflict unresolved."
+  },
+  {
+    "id": "villanova-polytechnic-imesi-ile",
+    "url": "https://www.villanovapolytechnic.edu.ng",
+    "status": "verified_official",
+    "evidence": "Multiple admission notices instruct applicants to visit www.villanovapolytechnic.edu.ng."
+  },
+  {
+    "id": "vineyard-polytechnic-kuchikau",
+    "url": "https://vineyardpoly.com",
+    "status": "verified_official",
+    "evidence": "Own site titled Vineyard Polytechnic; contact pages give Kuchikau, Karu LGA, Nasarawa address and info@vineyardpoly.com."
+  },
+  {
+    "id": "waziri-umaru-federal-polytechnic-birnin-kebbi",
+    "url": "https://wufpbk.edu.ng",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list and Varsity both list wufpbk.edu.ng."
+  },
+  {
+    "id": "west-african-polytechnic-iseyin",
+    "url": "https://wapoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled 'The West African Polytechnic' states it is in Iseyin, Oyo State; admission material gives www.wapoly.edu.ng."
+  },
+  {
+    "id": "westland-polytechnic-ilobu",
+    "url": "https://www.westlandpoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Institution admission flyers for Westland Polytechnic Ilobu repeatedly give www.westlandpoly.edu.ng."
+  },
+  {
+    "id": "wolex-polytechnic-iwo",
+    "url": "https://wolexpolytechnic.com.ng",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo, LinkedIn company page and info@wolexpolytechnic.com.ng support this domain, but listings note it archived since 2022 and no current own-site page was seen."
+  },
+  {
+    "id": "yaba-college-of-technology-yabatech-lagos",
+    "url": "https://www.yabatech.edu.ng",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education institutions list and Varsity list yabatech.edu.ng."
+  },
+  {
+    "id": "yobe-state-college-of-agriculture-science-and-management-technology-gujba",
+    "url": "https://castg.edu.ng",
+    "status": "verified_official",
+    "evidence": "Federal Ministry list gives College of Agriculture, Science and Technology, Gujba at castg.edu.ng; registrar admission notice directs applicants to www.castg.edu.ng."
+  },
+  {
+    "id": "yenagoa-polytechnic-yenagoa",
+    "url": "https://www.yenagoapoly.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled Yenagoa Polytechnic, first private polytechnic in Bayelsa State."
+  },
+  {
+    "id": "zamfara-state-college-of-arts-and-science-gusau",
+    "url": "https://zacas.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Varsity/PolyInfo list zacas.edu.ng with registrar@zacas.edu.ng, but admission portal listings consistently use zacas.com.ng (incl. /slogin.php); conflict unresolved."
+  },
+  {
+    "id": "fct-college-of-education-zuba",
+    "url": "https://fctcoezuba.edu.ng",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education list gives fctcoezuba.edu.ng; NgREN/REFEDS federation record lists organisation URL https://fctcoezuba.edu.ng (older fctcoezuba.com.ng site also live)."
+  },
+  {
+    "id": "federal-college-of-education-technical-keana",
+    "url": "https://www.fcetkeana.edu.ng",
+    "status": "verified_official",
+    "evidence": "Registrar admission-list letter and institution flyers give www.fcetkeana.edu.ng (some aggregators mistype fceptkeana.edu.ng)."
+  },
+  {
+    "id": "federal-college-of-education-fce-gwoza",
+    "url": "https://fcegwoza.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own homepage titled FCE Gwoza; Federal Ministry list gives same URL."
+  },
+  {
+    "id": "federal-college-of-education-special-oyo",
+    "url": "https://fcesoyo.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled 'FCES OYO - Federal College of Education (Special), Oyo', P.M.B 1089 Oyo, info@fcesoyo.edu.ng; Federal Ministry list agrees."
+  },
+  {
+    "id": "federal-college-of-education-t-isu-ebonyi-state",
+    "url": "https://fcetisu.edu.ng",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education list gives this institution at fcetisu.edu.ng; Erudites list agrees."
+  },
+  {
+    "id": "federal-college-of-education-t-umunze",
+    "url": "https://fcetumunze.edu.ng",
+    "status": "verified_official",
+    "evidence": "NCCE accredited-colleges list and Federal Ministry list both give fcetumunze.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-tech-potiskum",
+    "url": "https://fcetpotiskum.edu.ng",
+    "status": "verified_official",
+    "evidence": "NCCE accredited-colleges list and Federal Ministry list both give fcetpotiskum.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-technical-in-yauri",
+    "url": "https://fcetyauri.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled FCET Yauri; Federal Ministry list gives same URL."
+  },
+  {
+    "id": "federal-college-of-education-technical-akoka",
+    "url": "https://fcetakoka.edu.ng",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education list gives fcetakoka.edu.ng; Erudites list agrees."
+  },
+  {
+    "id": "federal-college-of-education-technical-asaba",
+    "url": "https://www.fcetasaba.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Portal at portal.fcetasaba.edu.ng and recent flyers support fcetasaba.edu.ng, but institution pages also run at fcetasaba-edu.ng and a 2026 institution graphic gave www.fcetasaba-edu.ng; dual-domain conflict."
+  },
+  {
+    "id": "federal-college-of-education-technical-bichi",
+    "url": "https://www.fcetbichi.edu.ng",
+    "status": "verified_official",
+    "evidence": "NCCE accredited-colleges list gives www.fcetbichi.edu.ng; Erudites list agrees."
+  },
+  {
+    "id": "federal-college-of-education-technical-gombe",
+    "url": "https://fcetgombe.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled FCE(T) Gombe; contact page gives Gombe address and info@fcetgombe.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-technical-gusau",
+    "url": "https://fcetgusau.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own domain maintenance page identifies Federal College of Education (Technical) Gusau with info@fcetgusau.edu.ng; flyers give same URL."
+  },
+  {
+    "id": "federal-college-of-education-technical-omoku",
+    "url": "https://fcetomoku.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own admission page on fcetomoku.edu.ng; flyers/tender notices give www.fcetomoku.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-bauchi",
+    "url": "https://www.fcejamaare.edu.ng",
+    "status": "verified_official",
+    "evidence": "Institution is FCE Jama'are, Bauchi State: own news page at fcejamaare.edu.ng announces admission at Federal College of Education, Jama'are, Bauchi State; billboard/admission notices give www.fcejamaare.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-edo",
+    "url": "https://fcetekiadolor.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site for Federal College of Education (Technical) Ekiadolor, Edo State; recruitment page calls fcetekiadolor.edu.ng official website."
+  },
+  {
+    "id": "federal-college-of-education-ilawe-ekiti",
+    "url": "https://fceilawe.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled Federal College of Education Ilawe; welcome page calls it official website."
+  },
+  {
+    "id": "federal-college-of-education-ofeme-ohuhu",
+    "url": "https://www.fceofemeohuhu.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled Federal College of Education, Ofeme Ohuhu; contact info@fceofemeohuhu.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-osun",
+    "url": "https://www.fceiwo.edu.ng",
+    "status": "verified_official",
+    "evidence": "NCCE accredited-colleges list gives Federal College of Education Osun website as www.fceiwo.edu.ng (FCE Iwo)."
+  },
+  {
+    "id": "federal-college-of-education-sokoto",
+    "url": "https://www.fcegm.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site pages titled 'FCE Gidan Madi' at fcegm.edu.ng; admissions portal admissions.fcegm.edu.ng for Federal College of Education Gidan Madi, Sokoto State, info@fcegm.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-abeokuta",
+    "url": "https://fce-abeokuta.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Multiple listings (Wikipedia/Erudites) give fce-abeokuta.edu.ng as official website; NCCE variant www.fce.abeokuta.edu.ng appears to be a typo."
+  },
+  {
+    "id": "federal-college-of-education-eha-amufu",
+    "url": "https://fceehamufu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Erudites official-website list and multiple admission notices give fceehamufu.edu.ng / portal.fceehamufu.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-ididep",
+    "url": "https://www.fceididep.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Only EducatioNGR claims this as official; NCCE lists www.none.com and another guide says no college website could be found, so unconfirmed."
+  },
+  {
+    "id": "federal-college-of-education-katsina",
+    "url": "https://fcekatsina.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Erudites list and admission notices direct applicants to fcekatsina.edu.ng/apply as the school website."
+  },
+  {
+    "id": "federal-college-of-education-obudu",
+    "url": "https://www.fceobudu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE accredited-colleges register lists www.fceobudu.edu.ng as its website."
+  },
+  {
+    "id": "federal-college-of-education-odugbo-benue-state",
+    "url": "https://www.fceodugbo.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Erudites/examloaded lists give fceodugbo.edu.ng; college portal contact email is info@fceodugbo.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-okene",
+    "url": "https://www.fceokene.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists www.fceokene.edu.ng."
+  },
+  {
+    "id": "federal-college-of-education-yola",
+    "url": "https://www.fceyola.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Federal College of Education, Yola at fceyola.edu.ng; NCCE's fceyolanigeria.org appears older."
+  },
+  {
+    "id": "isaac-jasper-boro-college-of-education-sagbama",
+    "url": "https://www.ijbcoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Federal Ministry of Education (FME) institutions list gives ijbcoe.edu.ng."
+  },
+  {
+    "id": "nigerian-army-college-of-education-nacoe-ilorin",
+    "url": "https://nacoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists nacoe.edu.ng."
+  },
+  {
+    "id": "a-d-rufa-i-college-of-education-legal-and-general-studies",
+    "url": "https://adrufaicollege.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives adrufaicollege.edu.ng and own site is titled AD Rufa'i College of Education."
+  },
+  {
+    "id": "adamu-augie-college-of-education-argungu",
+    "url": "https://www.aacoeargungu.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give aacoeargungu.edu.ng."
+  },
+  {
+    "id": "adamu-tafawa-balewa-college-of-education-kangere",
+    "url": "https://www.coekangere.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives coekangere.edu.ng; admission notice calls it the college website (LinkedIn also shows atbcoekangere.edu.ng)."
+  },
+  {
+    "id": "akwa-ibom-state-college-of-education-afahansit",
+    "url": "https://akscoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give akscoe.edu.ng."
+  },
+  {
+    "id": "aminu-sale-college-of-education-azare",
+    "url": "https://ascoea.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give ascoea.edu.ng."
+  },
+  {
+    "id": "benjamin-uwajumogu-state-college-of-education-ihitte-uboma",
+    "url": "https://www.busced.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Benjamin Uwajumogu State College of Education, Ihitte/Uboma at busced.edu.ng (supersedes imsced.edu.ng/busced.online in older lists)."
+  },
+  {
+    "id": "college-of-education-technical-dass",
+    "url": "http://www.coetechdass.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives coetechdass.edu.ng."
+  },
+  {
+    "id": "college-of-education-akwanga",
+    "url": "https://coeakwanga.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register and FME list give coeakwanga.edu.ng."
+  },
+  {
+    "id": "college-of-education-oju",
+    "url": "https://coeoju.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give coeoju.edu.ng."
+  },
+  {
+    "id": "college-of-education-oro",
+    "url": "https://www.kwcoeoro.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give kwcoeoro.edu.ng."
+  },
+  {
+    "id": "college-of-education-and-legal-studies-nguru",
+    "url": "https://coelsnguru.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists coelsnguru.edu.ng (FME shows N/A)."
+  },
+  {
+    "id": "college-of-education-arochukwu-abia",
+    "url": "https://www.asceta.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give asceta.edu.ng."
+  },
+  {
+    "id": "college-of-education-billiri",
+    "url": "https://www.billiricoe.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "FME only links a 2021 archived copy of billiricoe.edu.ng and Erudites lists a different e-learning domain; current official status unconfirmed."
+  },
+  {
+    "id": "college-of-education-gindiri",
+    "url": "https://coeg.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists coeg.edu.ng (FME shows N/A)."
+  },
+  {
+    "id": "college-of-education-hong",
+    "url": "https://coehong.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give coehong.edu.ng."
+  },
+  {
+    "id": "college-of-education-ila-orangun-osun-state",
+    "url": "https://ossceila.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register and FME list give ossceila.edu.ng."
+  },
+  {
+    "id": "college-of-education-waka-biu",
+    "url": "https://coewakabiu.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Wikipedia/Erudites give coewakabiu.edu.ng and a 2022 notice references portal.coewakabiu.edu.ng, but FME shows N/A and no live own site was found."
+  },
+  {
+    "id": "college-of-education-warri",
+    "url": "https://coewarri.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register and FME list give coewarri.edu.ng."
+  },
+  {
+    "id": "college-of-education-zing",
+    "url": "https://www.coezing.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give coezing.edu.ng."
+  },
+  {
+    "id": "college-of-education-katsina-ala",
+    "url": "https://coekatsinaala.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give coekatsinaala.edu.ng."
+  },
+  {
+    "id": "delta-state-college-of-education-mosogar",
+    "url": "https://descoem.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give descoem.edu.ng."
+  },
+  {
+    "id": "ebonyi-state-college-of-education-t-ikwo",
+    "url": "https://ebscoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give ebscoe.edu.ng."
+  },
+  {
+    "id": "edo-state-college-of-education-igueben",
+    "url": "https://edocoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give edocoe.edu.ng."
+  },
+  {
+    "id": "enugu-state-coll-of-education-t-enugu",
+    "url": "https://escet.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give escet.edu.ng."
+  },
+  {
+    "id": "gombe-state-college-of-education-nafada",
+    "url": "https://www.gscoels.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives gscoels.edu.ng for Gombe State COE, Nafada."
+  },
+  {
+    "id": "isa-kaita-college-of-education-dutsin-ma",
+    "url": "https://ikcoedm.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives ikcoedm.edu.ng; admission notices call it the college website."
+  },
+  {
+    "id": "jigawa-state-college-of-education-and-legal-studies-ringim",
+    "url": "https://www.jscilsringim.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists jscilsringim.edu.ng (FME lists only an admissions.cloud portal)."
+  },
+  {
+    "id": "jigawa-state-college-of-education-gumel",
+    "url": "https://jscoeg.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register and FME list give jscoeg.edu.ng."
+  },
+  {
+    "id": "kaduna-state-college-of-education-gidan-waya-kafanchan",
+    "url": "https://kscoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give kscoe.edu.ng."
+  },
+  {
+    "id": "kano-state-college-of-education-and-preliminary-studies-kascepts",
+    "url": null,
+    "status": "missing",
+    "evidence": "No confirmed site: NCCE lists none.edu.ng, FME shows N/A, and cited domains (kasceps.edu.ng/kanoceps.edu.ng) conflict and were reported non-resolving."
+  },
+  {
+    "id": "kashim-ibrahim-college-of-education",
+    "url": "https://kicoemaiduguri.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Older approved list and admission guides give kicoemaiduguri.edu.ng, but FME now lists only kicoe.admissions.cloud portal; main-site status unconfirmed."
+  },
+  {
+    "id": "kogi-state-college-of-education-ankpa",
+    "url": "https://www.kscoeankpa.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists kscoeankpa.edu.ng; FME lists its portal subdomain."
+  },
+  {
+    "id": "kogi-state-college-of-education-kabba",
+    "url": "https://kscoetechkabba.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give kscoetechkabba.edu.ng."
+  },
+  {
+    "id": "kwara-state-college-of-education-technical-lafiagi",
+    "url": "https://kwacoetl.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give kwacoetl.edu.ng (NCCE variant kwacoet.edu.ng)."
+  },
+  {
+    "id": "nwafor-orizu-college-of-education-nsugbe",
+    "url": "https://nocen.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists nocen.edu.ng."
+  },
+  {
+    "id": "oyo-state-college-of-education-lanlate",
+    "url": "https://oyscoel.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register and FME list give oyscoel.edu.ng."
+  },
+  {
+    "id": "sa-adatu-rimi-college-of-education-kumbotso-kano",
+    "url": "https://www.srcoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Sa'adatu Rimi College of Education at srcoe.edu.ng (institution upgraded to university; sruoe.edu.ng is its university portal)."
+  },
+  {
+    "id": "sikiru-adetona-college-of-education-science-and-technology-omu-ajose",
+    "url": "https://tasce.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register and FME list give tasce.edu.ng for Sikiru Adetona College."
+  },
+  {
+    "id": "umar-ibn-ibrahim-el-kanemi-college-of-education-science-and-technology-bama",
+    "url": "https://uiiecestbama.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives uiiecestbama.edu.ng."
+  },
+  {
+    "id": "umar-suleiman-college-of-education-gashua",
+    "url": "https://www.uscoega.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and Erudites give uscoega.edu.ng."
+  },
+  {
+    "id": "yusuf-bala-usman-college-of-education-and-legal-studies-daura",
+    "url": "https://ybucoels.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site pages titled Yusuf Bala Usman College of Education and Legal Studies Daura at ybucoels.edu.ng (FME lists older ybuc.edu.ng)."
+  },
+  {
+    "id": "yusuf-maitama-sule-college-of-education-and-legal-studies-ghari",
+    "url": "https://yumsceas.com.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists yumsceas.com.ng and own site welcomes visitors to Yusuf Maitama Sule College, Ghari."
+  },
+  {
+    "id": "zamfara-state-college-of-education-maru",
+    "url": "https://zcoemaru.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives zcoemaru.edu.ng."
+  },
+  {
+    "id": "abdullahi-maikano-college-of-education-wase",
+    "url": "https://www.amcoewase.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Abdullahi Mai-Kano College of Education, Wase at amcoewase.edu.ng."
+  },
+  {
+    "id": "abubakar-garba-zagada-college-of-education-bajoga",
+    "url": "https://www.agzcoebajoga.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Domain appears on the college student handbook image (2018/2019); NCCE website field is blank and no live own site was found."
+  },
+  {
+    "id": "adamu-garkuwa-college-of-education-toro",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "adesina-college-of-education-share",
+    "url": "https://www.adesinacollege.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "NCCE accredited register lists www.adesinacollege.edu.ng; own site not indexed/seen in search, so not verified directly."
+  },
+  {
+    "id": "adigrace-college-of-education-byepyi",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "african-thinkers-community-of-inquiry-college-of-education-enugu",
+    "url": "https://www.atcoicoe.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "NCCE accredited register lists www.atcoicoe.edu.ng; own site not indexed/seen in search."
+  },
+  {
+    "id": "ahlus-suffah-college-of-education-ira",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "ajetumobi-college-of-education-ira",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "al-hikma-college-of-education-ankpa",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "al-ibadan-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "al-iman-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "al-madinah-college-of-education-oshogbo",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "al-mustafa-college-of-education-kano",
+    "url": "https://mcekano.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Al-Mustafa College of Education - Kano with NCE admission; also NCCE register lists mcekano.edu.ng."
+  },
+  {
+    "id": "al-ummah-college-of-education-umcoed",
+    "url": "https://www.alummahcoed.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "College admission flyers give www.alummahcoed.edu.ng; own site not indexed in search."
+  },
+  {
+    "id": "al-fajr-college-of-education-kano",
+    "url": "https://alfajr.edu.ng",
+    "status": "verified_official",
+    "evidence": "SchoolNews lists website alfajr.edu.ng and college flyers give www.alfajr.edu.ng (a variant alfajrcollegekano.edu.ng also appears on flyers)."
+  },
+  {
+    "id": "ameenuddeen-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE register placeholder SomethingEdu.ng rejected; search found no official own site."
+  },
+  {
+    "id": "ameer-shehu-idris-college-of-advanced-studies-zaria",
+    "url": "https://www.asicez.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site ASICEZ portal describing Ameer Shehu Idris College of Education, Zaria, NCE programmes and location."
+  },
+  {
+    "id": "aminu-kano-college-of-education",
+    "url": "https://akcoe.edu.ng",
+    "status": "verified_official",
+    "evidence": "SchoolNews: genuine site is akcoe.edu.ng, distinct from AKCILS; warns look-alike akcoe.com.ng exists."
+  },
+  {
+    "id": "angel-crown-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "annur-college-of-education-kano",
+    "url": "http://portal.aiie.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "Directory lists portal.aiie.edu.ng as Annur Institute/College admissions page; own main site not confirmed."
+  },
+  {
+    "id": "ansar-ud-deen-college-of-education-isolo",
+    "url": "https://adcoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Ansar-ud-Deen College of Education, Isolo Lagos, info@adcoed.edu.ng, admission ongoing."
+  },
+  {
+    "id": "apa-college-of-education-aido",
+    "url": "https://www.apacollegeofeducation.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Admission banner gives www.apacollegeofeducation.edu.ng; own site not indexed."
+  },
+  {
+    "id": "archbishop-alexander-ibezim-college-of-education-anambra",
+    "url": "https://aaicoedu.com",
+    "status": "candidate_unverified",
+    "evidence": "College admission flyer gives https://aaicoedu.com and admin@aaicoedu.com; own site not indexed. NCCE placeholder none.edu.ng rejected."
+  },
+  {
+    "id": "assanusiya-college-of-education-odeomu-osun",
+    "url": "https://www.asscoed.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Flyer says apply via www.asscoed.edu.ng; older material gives www.asscoed.com, variant unresolved and own site not indexed."
+  },
+  {
+    "id": "awori-district-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "bayo-tijani-college-of-education-lagos",
+    "url": "https://batcoed.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site terms page: Welcome to Bayo Tijani College of Education, licensed 2011, Egan/Igando."
+  },
+  {
+    "id": "best-legacy-college-of-education-ogbomoso",
+    "url": "https://www.belcoed.edu.ng",
+    "status": "verified_official",
+    "evidence": "College flyers give www.belcoed.edu.ng; SchoolNews source belcoed.edu.ng checked Dec 2026."
+  },
+  {
+    "id": "bethel-coe-ijare-ondo",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "biga-college-of-education",
+    "url": "https://www.bcoe.org",
+    "status": "candidate_unverified",
+    "evidence": "Biga College Sokoto admission flyer gives www.bcoe.org; own site not indexed."
+  },
+  {
+    "id": "bogoro-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "SchoolNews explicitly: no verified official website or portal; NCCE field blank."
+  },
+  {
+    "id": "bright-college-of-education-kachia",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE placeholder nodomain.edu.ng rejected; search found no official own site."
+  },
+  {
+    "id": "calvin-foundation-college-of-education",
+    "url": "https://www.calvinfoundationcoe.com",
+    "status": "candidate_unverified",
+    "evidence": "Admission flyers give calvinfoundationcoe.com in one summary and .co in others; variant unresolved, own site not indexed."
+  },
+  {
+    "id": "christian-chukwuma-onoh-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "christian-college-of-education-gombe",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "city-college-of-education-mararaba",
+    "url": "https://cce.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site City College of Education Mararaba Abuja, NCE/Degree/PGDE, management listed."
+  },
+  {
+    "id": "climax-college-of-education-bauchi",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE field NULL; search found no official own site."
+  },
+  {
+    "id": "coastline-college-of-education",
+    "url": "https://education.coastlinecollege.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own education subdomain titled Coastline College of Education (CCE), Okitipupa address; root coastlinecollege.edu.ng is sibling health-technology college. NCCE lists coastlinecollege.edu.ng."
+  },
+  {
+    "id": "cokwills-college-of-education",
+    "url": "https://www.cokwillscoed.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "College flyers give www.cokwillscoed.edu.ng, but NCCE register lists conflicting www.taecoed.edu.ng; own site not indexed."
+  },
+  {
+    "id": "college-of-education-ilemona",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE lists Arolu Federal College of Education Ilemona with placeholder nodomain.edu.ng; search found no official own site for College of Education Ilemona."
+  },
+  {
+    "id": "college-of-education-kura",
+    "url": null,
+    "status": "missing",
+    "evidence": "SchoolNews explicitly: NO confirmed official website; NCCE field blank. coe-kura.org claim in a guide not corroborated."
+  },
+  {
+    "id": "college-of-education-and-entrepreneurship-studies-lessel",
+    "url": "https://aaua.lcees.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Affiliation flyer gives aaua.lcees.edu.ng for CEES Lessel degree programmes; not confirmed as college main site."
+  },
+  {
+    "id": "college-of-education-darazo",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "college-of-education-dutsen-tanshi",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE placeholder SomethingEdu.ng rejected; search found no official own site."
+  },
+  {
+    "id": "college-of-education-moro-ife-north",
+    "url": "https://www.foreignlinkscampus.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Foreign Links Campus Moro flyer gives www.foreignlinkscampus.edu.ng; campus site shared with College of Health Technology, college known as Foreign Links Campus."
+  },
+  {
+    "id": "community-college-of-education-kano",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE lists fcekano.edu.ng but that was Federal College of Education Kano (now Yusuf Maitama Sule Federal University of Education), not Community College of Education Kano; no own site found."
+  },
+  {
+    "id": "corner-stone-college-of-education-ikeja",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE field blank; search found only third-party admission guides, no official own site."
+  },
+  {
+    "id": "corona-college-of-education-lekki",
+    "url": "https://coronacollegeofeducation.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own programme pages and apply.cced.edu.ng; SchoolNews says official website coronacollegeofeducation.edu.ng, NCCE name Corona College of Education Lekki."
+  },
+  {
+    "id": "covenant-college-of-education-ccoe",
+    "url": "https://www.covenantcollegeaba.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site Welcome to Covenant College of Education Aba with schools/apply; SchoolNews says only official website covenantcollegeaba.edu.ng."
+  },
+  {
+    "id": "crescent-pearls-technical-college-of-education-abuja",
+    "url": "https://cptech.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own pages titled Crescent Pearls Technical College of Education; IUFP partner list links cptech.edu.ng for the college."
+  },
+  {
+    "id": "crestfield-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "SchoolNews explicitly could not verify a live official website; NCCE field blank."
+  },
+  {
+    "id": "dala-college-of-education-kano",
+    "url": "https://dalacoe.ng",
+    "status": "candidate_unverified",
+    "evidence": "SchoolMata guide says official portal dalacoe.ng; own site not indexed/confirmed."
+  },
+  {
+    "id": "danyaya-college-of-education-ningi",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "dee-perfect-class-college-of-education-ifon-osun-osun-state",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "delar-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE accredited register website field blank/placeholder and web search found no clearly official own site (only directories/listings/social flyers without a website)."
+  },
+  {
+    "id": "diamond-college-of-education-aba",
+    "url": "https://www.dce.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "NCCE register lists www.dce.edu.ng and a guide calls it official website; own site not indexed/seen."
+  },
+  {
+    "id": "doviana-college-of-education-gboko",
+    "url": "https://dovianacoe.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own About page Doviana College of Education Gboko, NCCE/TRCN accreditation, NCE/PGDE."
+  },
+  {
+    "id": "ecwa-college-of-education-igbaja",
+    "url": "https://www.etsigbaja.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "ECWA Theological Seminary Igbaja site covers joint ETSI/ECWA College of Education Igbaja convocation; no separate COE site found, shared seminary site."
+  },
+  {
+    "id": "ecwa-college-of-education-bayara",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "ecwa-college-of-education-jos-ecoej",
+    "url": "https://www.ecoej.org",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: college admission flyers list www.ecoej.org and portal.ecoej.org, but NCCE register lists www.jets.edu.ng (ECWA Theological Seminary, Jos, the parent seminary) and ecoej.org could not be fetched/verified live."
+  },
+  {
+    "id": "eagle-mountain-college-of-education-abo-mbaise",
+    "url": "https://emcset.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site titled 'EMCSET | Eagle Mountain College of Science, Education & Technology', Mbaise, Imo; also on college admission flyers with info@emcset.edu.ng."
+  },
+  {
+    "id": "ebenezer-college-of-education-amangwu",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "edexcel-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is SomethingEdu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "elder-oyama-memorial-college-of-education-ofat",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "elibest-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "elizabeth-memorial-college-of-education-nsukka",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "emamor-college-of-education",
+    "url": "https://emamorcoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site: 'Emamor College of Education, Omaraka, Abua Central, Rivers State', NCE approved by NCCE, affiliated Ignatius Ajuru University."
+  },
+  {
+    "id": "emirate-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is SomethingEdu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "emmanuel-ebije-ikwue-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is SomethingEdu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "festmed-college-of-education-ondo-state",
+    "url": "https://www.coea-edu.com/",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: NCCE register lists www.coea-edu.com for Festmed, but domain did not resolve when checked and no indexed Festmed content on it; not verified as live/official."
+  },
+  {
+    "id": "first-de-wise-college-of-education-ilorin",
+    "url": "https://dewise.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site 'First DeWise College Of Education'; registrar vacancy notice directs CVs to careers@dewise.edu.ng."
+  },
+  {
+    "id": "folrac-fortified-college-of-education",
+    "url": "https://ffcoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register lists ffcoe.edu.ng; site is Folrac Fortified College of Education, Ondo City, provost Pastor Foluso Ilemobayo Awoniyi matching NCCE."
+  },
+  {
+    "id": "gand-plus-college-of-education",
+    "url": "https://www.grand-pluscollege.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: college (as Grand-Plus) admission flyers list www.grand-pluscollege.edu.ng, but site is not indexed and a Dec 2026 directory says no verifiable official portal could be confirmed."
+  },
+  {
+    "id": "gboko-college-of-education-benue-state",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "global-college-of-education-bukuru",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "good-shepperd-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "grace-city-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is Something.Edu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "grace-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "hamzainab-college-of-education-oshogbo",
+    "url": "https://www.hamzainab.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Listed as official website in accredited-colleges list; live admission portal at eportal.hamzainab.edu.ng titled 'HAMZAINAB College of Education- Osogbo', admission@hamzainab.edu.ng."
+  },
+  {
+    "id": "havard-wilson-college-of-education-aba",
+    "url": "https://havardwilson.com/",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: accredited-colleges list gives havardwilson.com while a business directory gives havardwilsoncollege.com; no indexed live site for either, so official domain unconfirmed."
+  },
+  {
+    "id": "hill-college-of-education-gwanje-akwanga",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "his-grace-college-of-education-ilorin",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "hope-and-anchor-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "ife-college-of-education-abejukolo-omala",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is nodomain.edu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "ikeduru-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is none.edu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "imam-hamzat-college-of-education-ilorin",
+    "url": "https://imamhamzatcoed.edu.ng",
+    "status": "verified_official",
+    "evidence": "Own site 'Imam Hamzat College of Education, Ilorin', founded by Sheikh Imam Hamzat Yusuf Abdulraheem, NCCE provisional approval 2018."
+  },
+  {
+    "id": "imam-saidu-college-of-education-funtua",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "innovative-college-of-education-karu",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "international-college-of-education-langtang",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is SomethingEdu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "islamic-college-of-education-potiskum",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "jibwis-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "jibwis-college-of-education-gombe",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "jibwis-college-of-education-jos",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "jibwis-college-of-education-jama-are",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "jibwis-college-of-education-jega-kebbi",
+    "url": "https://jcej.edu.ng",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: only a third-party directory (studymapped) cites jcej.edu.ng for JIBWIS Jega; NCCE register website field is placeholder none.edu.ng and no own-site content found."
+  },
+  {
+    "id": "jibwis-college-of-education-gumau",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "jibwis-college-of-education-zuru-kebbi-state",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "job-college-of-education-ila-orangun",
+    "url": "https://jobcoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site 'JOB COLLEGE OF EDUCATION - Ila-Orangun, Osun State' with programmes/principal officers; college flyers give www.jobcoe.edu.ng."
+  },
+  {
+    "id": "jornato-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "kazaure-college-of-education",
+    "url": "https://www.kazaurece.com",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: college's own Facebook admission flyer lists www.kazaurece.com, but site is not indexed/verified live; NCCE register website field blank."
+  },
+  {
+    "id": "kogi-east-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "kwaine-college-of-education-gombe",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is non.edu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "kwararafa-college-of-education-otukpo",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "lakeview-college-of-education-jalingo",
+    "url": "https://lakeviewcollege.com/",
+    "status": "candidate_unverified",
+    "evidence": "Candidate: live site titled 'LAKEVIEW COLLEGE OF EDUCATION, JALINGO' but content is generic/templated (founded 2023, 2 programmes, generic calendar) with no corroborating official source; NCCE register shows nodomain.edu.ng."
+  },
+  {
+    "id": "lasting-glory-college-of-education-erunmu-egbeda",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is nodomain.edu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "lessel-college-of-education-gboko",
+    "url": "https://lesselcoe.com.ng/",
+    "status": "verified_official",
+    "evidence": "Own site: Lessel College of Education, Km 24 Gboko-Ihugh Road, Lessel, Ushongo LGA, Benue; site itself lists www.lesselcoe.com.ng."
+  },
+  {
+    "id": "lifegate-college-of-education-asa",
+    "url": "https://lifegatecollege.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site: Lifegate College of Education, Km 14 Ganmo-Afon Road, Kwara, NCCE approved, info@lifegatecollege.edu.ng."
+  },
+  {
+    "id": "mcf-college-of-education-agbarha-otor-delta",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "maryam-idris-umar-college-of-education-limited",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is SomethingEdu.ng for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "meadow-hall-college-of-education",
+    "url": "https://pde.meadowhalleducation.org/",
+    "status": "verified_official",
+    "evidence": "Meadow Hall's own education site; its NCE page states 'Meadow Hall College of Education' offering NCE courses, 2025/2026 applications open."
+  },
+  {
+    "id": "metro-college-of-education-adogi-lafia",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "moje-college-of-education-erin-ile",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "muftau-olanihun-college-of-education-ibadan",
+    "url": null,
+    "status": "missing",
+    "evidence": "No official website found: NCCE accredited-colleges register website field is blank for this college, and web search returned only third-party directories/listings (NCCE, JAMB-brochure directories, school-list sites), no institution-owned site."
+  },
+  {
+    "id": "muhyideen-college-of-education-ilorin",
+    "url": "https://www.mcoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site titled Muhyideen College of Education Ilorin, Kulende address and info@mcoed.edu.ng; also listed in 2019 COE websites list."
+  },
+  {
+    "id": "muritadha-college-of-education-olodo",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE register lists nodomain.edu.ng placeholder; searches found only directory/course listings, no own site."
+  },
+  {
+    "id": "mus-ab-bn-umair-college-of-education-bajoga",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE register website blank; searches found only directory listings, no own site."
+  },
+  {
+    "id": "nana-aishat-memorial-college-of-education",
+    "url": "https://www.namcoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Listed as college website in COE websites list; multiple sources cite namcoed.edu.ng/portal and call www.namcoed.edu.ng official website."
+  },
+  {
+    "id": "nosakhare-college-of-education-benin-city",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank; searches found only JAMB/directory listings, no own site."
+  },
+  {
+    "id": "onit-college-of-education-abagana",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank; FME list gives only third-party samphina.com.ng course page, not institution site."
+  },
+  {
+    "id": "olekamba-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank; searches found only directory listings, no own site."
+  },
+  {
+    "id": "omaga-aejigbo-college-of-education-ajiolo-ojiaji",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank and FME list N/A; no own site found."
+  },
+  {
+    "id": "osan-ekiti-college-of-education-ekiti-state",
+    "url": "https://osanekiticoe.com/",
+    "status": "verified_official",
+    "evidence": "FME institutions list and NCCE register both give osanekiticoe.com for Osan Ekiti COE."
+  },
+  {
+    "id": "osi-college-of-education",
+    "url": "https://www.oscoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site: Welcome to Osi College of Education, Kwara State, Ayinku Osi address and NCE programmes. FME erroneously lists kwasu.edu.ng."
+  },
+  {
+    "id": "osisa-tech-college-of-education-enugu",
+    "url": "https://osisat.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME institutions list gives osisat.edu.ng for Osisa Tech College of Education Enugu."
+  },
+  {
+    "id": "oswald-waller-college-of-education-shendam",
+    "url": "https://www.owcoe.com/",
+    "status": "verified_official",
+    "evidence": "FME list gives owcoe.com portal for Oswald Waller COE Shendam."
+  },
+  {
+    "id": "owu-college-of-education",
+    "url": "https://owucoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives owucoed.edu.ng for Owu College of Education."
+  },
+  {
+    "id": "pan-african-college-of-education-offa",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank; FME gives only third-party admitnode.com profile, no own site found."
+  },
+  {
+    "id": "pan-africa-entrepreneurship-and-vocational-college-of-education",
+    "url": "https://paevcoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives paevcoed.edu.ng. Note NCCE register instead lists panafricaninstitute.org, conflicting."
+  },
+  {
+    "id": "peace-college-of-education-ankpa",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank; FME gives only third-party myschool.ng profile."
+  },
+  {
+    "id": "peacock-college-of-education-jalingo",
+    "url": "https://peacockcoejalingo.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives peacockcoejalingo.edu.ng for Peacock College of Education Jalingo."
+  },
+  {
+    "id": "peter-oyeleye-fasua-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE nodomain.edu.ng placeholder; no own site found."
+  },
+  {
+    "id": "petriot-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE nodomain.edu.ng placeholder; no own site found."
+  },
+  {
+    "id": "piaget-college-of-education",
+    "url": "https://www.piagetcoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "Own site pages titled Piaget College of Education, Abeokuta address, admin@piagetcoe.edu.ng; also on college admission flyer."
+  },
+  {
+    "id": "pineville-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE nodomain.edu.ng placeholder; no own site found."
+  },
+  {
+    "id": "premier-college-of-education-osun",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; no own site found."
+  },
+  {
+    "id": "pristine-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE nodomain.edu.ng; FME gives only third-party yasa.ng profile."
+  },
+  {
+    "id": "providence-international-college-of-education-ibadan",
+    "url": "https://pcoed.com/",
+    "status": "verified_official",
+    "evidence": "FME list gives pcoed.com for Providence International College of Education Ibadan."
+  },
+  {
+    "id": "raphat-college-of-education",
+    "url": "https://racoed.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives racoed.edu.ng for Raphat COE."
+  },
+  {
+    "id": "royal-city-college-of-education-iyesi-ota",
+    "url": "https://rocoed.com/",
+    "status": "verified_official",
+    "evidence": "Own site titled Royal City College of Education, Iyesi-Ota location, info@rocoed.com; FME also lists it."
+  },
+  {
+    "id": "royal-college-of-education-ikeja-lagos-state",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A for Royal COE Ikeja and NCCE website blank; no own site found."
+  },
+  {
+    "id": "royal-college-of-education-ogun-state",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME lists rocoed.com but that site is Royal City College Iyesi-Ota (534), not Royal College Ifo/Ogun; no separate own site found."
+  },
+  {
+    "id": "s-light-college-of-education-kano",
+    "url": "https://www.slightcoe.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "College admission flyer gives www.slightcoe.edu.ng but email on same flyer is admissions@slightcollege.edu.ng and no indexed own site; FME N/A."
+  },
+  {
+    "id": "sam-ale-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; no own site found."
+  },
+  {
+    "id": "sarkin-yama-community-college-of-education",
+    "url": "https://syaccoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives syaccoe.edu.ng for Sarkin Yama Community College of Education."
+  },
+  {
+    "id": "sharifat-institute-of-professional-and-islamic-legal-studies",
+    "url": "https://sharifatcoeils.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and NCCE register both give sharifatcoeils.edu.ng."
+  },
+  {
+    "id": "sinai-college-of-education-ent-studies-gboko-benue",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; no own site found."
+  },
+  {
+    "id": "st-augustine-college-of-education-akoka-lagos",
+    "url": "https://staugustinecollege.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives staugustinecollege.edu.ng for St Augustine College Akoka Lagos."
+  },
+  {
+    "id": "st-frances-asissi-college-of-education-zaria",
+    "url": "https://stfrancisofassisicollege.com/",
+    "status": "verified_official",
+    "evidence": "FME list gives stfrancisofassisicollege.com for St Frances Asissi College Zaria (spelling as listed)."
+  },
+  {
+    "id": "st-paul-s-college-of-education-nnewi",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; no own site found."
+  },
+  {
+    "id": "steady-flow-coe-ikom",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE website blank; FME gives only third-party myschool.ng profile."
+  },
+  {
+    "id": "tcnn-college-of-education-bukuru",
+    "url": "https://tcnn.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives tcnn.edu.ng for TCNN College of Education Bukuru."
+  },
+  {
+    "id": "talent-finders-college-of-education-ilala-kwara-state",
+    "url": "https://www.tfcoed.edu.ng/",
+    "status": "candidate_unverified",
+    "evidence": "College signboard in promo video shows www.tfcoed.edu.ng and info@tfcoed.edu.ng, but FME N/A, NCCE placeholder, no indexed own site."
+  },
+  {
+    "id": "tamic-college-of-education-lagos",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE NON.EDU.NG placeholder; no own site found."
+  },
+  {
+    "id": "the-college-of-education-iseyin",
+    "url": "https://coediseyin.edukate.ng/",
+    "status": "verified_official",
+    "evidence": "FME list and NCCE register both give coediseyin.edukate.ng (application portal) for College of Education Iseyin."
+  },
+  {
+    "id": "the-college-of-education-nsukka",
+    "url": "https://tcen.com.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives tcen.com.ng for The College of Education Nsukka."
+  },
+  {
+    "id": "the-heritage-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE SomethingEdu.ng placeholder; no own site found."
+  },
+  {
+    "id": "tijjani-ibrahim-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; no own site found."
+  },
+  {
+    "id": "tony-g-erewa-college-of-education",
+    "url": "https://tonygerewacoe.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives tonygerewacoe.edu.ng; NCCE lists tonygerewacoe.com.ng variant."
+  },
+  {
+    "id": "top-sprout-coe-ilorin",
+    "url": null,
+    "status": "missing",
+    "evidence": "NCCE none.edu.ng placeholder; FME gives only third-party map.varsityscape.com profile."
+  },
+  {
+    "id": "top-most-college-of-education-ipaja-agbado",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; searches found only directory listings."
+  },
+  {
+    "id": "turath-college-of-education-kano",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; searches found only directory/admission guides."
+  },
+  {
+    "id": "uli-college-of-education-uli",
+    "url": "https://ulicollegeofeducation.edu.ng/",
+    "status": "verified_official",
+    "evidence": "FME list gives ulicollegeofeducation.edu.ng for Uli College of Education."
+  },
+  {
+    "id": "umar-bun-khatab-college-of-education-tudun-nupawa-kaduna",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website blank; no own site found."
+  },
+  {
+    "id": "unity-college-of-education-aukpa-adoka-benue",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE website '-'; no own site found."
+  },
+  {
+    "id": "upland-college-of-education-science-and-technology",
+    "url": "https://www.upland.edu.ng/",
+    "status": "verified_official",
+    "evidence": "NCCE register gives upland.edu.ng and college notices quoted as directing applicants to www.upland.edu.ng; FME instead lists EKSU affiliate subdomain coeupland.eksu.ng."
+  },
+  {
+    "id": "victory-belt-college-of-education-iyale",
+    "url": "https://victorybeltintlminitries.com/college-of-education/",
+    "status": "candidate_unverified",
+    "evidence": "NCCE register lists this ministry-domain page (spelling as listed), but FME says N/A and no indexed college site confirms it."
+  },
+  {
+    "id": "waterside-college-of-education",
+    "url": null,
+    "status": "missing",
+    "evidence": "FME N/A and NCCE nodomain.edu.ng placeholder; no own site found."
+  },
+  {
+    "id": "yewa-central-college-of-education-ayetoro-abeokuta",
+    "url": "https://yewacoedu.com.ng/",
+    "status": "candidate_unverified",
+    "evidence": "2019 COE websites list and later admission guides cite yewacoedu.com.ng as portal, but FME says N/A, NCCE blank, no indexed own site."
+  }
+]

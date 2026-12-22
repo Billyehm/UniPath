@@ -111,14 +111,14 @@ export interface Database {
         Relationships: Relationship[]
       }
       university_updates: {
-        Row: { id: string; university_id: string | null; title: string; description: string; category: UpdateCategory; published_at: string; created_at: string }
-        Insert: { id?: string; university_id?: string | null; title: string; description: string; category?: UpdateCategory; published_at?: string }
-        Update: { university_id?: string | null; title?: string; description?: string; category?: UpdateCategory; published_at?: string }
+        Row: { id: string; university_id: string | null; title: string; description: string; category: UpdateCategory; published_at: string; created_at: string; source_url: string | null; source_candidate_id: string | null }
+        Insert: { id?: string; university_id?: string | null; title: string; description: string; category?: UpdateCategory; published_at?: string; source_url?: string | null; source_candidate_id?: string | null }
+        Update: { university_id?: string | null; title?: string; description?: string; category?: UpdateCategory; published_at?: string; source_url?: string | null; source_candidate_id?: string | null }
         Relationships: Relationship[]
       }
       notifications: {
-        Row: { id: string; user_id: string; type: string; title: string; body: string; href: string; read_at: string | null; created_at: string }
-        Insert: { id?: string; user_id: string; type: string; title: string; body: string; href?: string; read_at?: string | null; created_at?: string }
+        Row: { id: string; user_id: string; type: string; title: string; body: string; href: string; read_at: string | null; created_at: string; dedupe_key: string | null }
+        Insert: { id?: string; user_id: string; type: string; title: string; body: string; href?: string; read_at?: string | null; created_at?: string; dedupe_key?: string | null }
         Update: { read_at?: string | null }
         Relationships: Relationship[]
       }
@@ -204,6 +204,24 @@ export interface Database {
         Row: { user_id: string; source: string; school_id: string | null; status: string; granted_at: string; updated_at: string }
         Insert: { user_id: string; source: string; school_id?: string | null; status?: string; granted_at?: string; updated_at?: string }
         Update: { source?: string; school_id?: string | null; status?: string; granted_at?: string; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      news_sources: {
+        Row: { institution_id: string; institution_name: string; institution_type: string; state: string; ownership: string; source_url: string | null; source_kind: string; verification_status: string; evidence: string; polling_enabled: boolean; health_status: string; last_checked_at: string | null; last_success_at: string | null; last_error: string | null; consecutive_failures: number; next_poll_at: string | null; etag: string | null; last_modified: string | null; created_at: string; updated_at: string }
+        Insert: { institution_id: string; institution_name: string; institution_type: string; state?: string; ownership?: string; source_url?: string | null; source_kind?: string; verification_status?: string; evidence?: string; polling_enabled?: boolean; health_status?: string; last_checked_at?: string | null; last_success_at?: string | null; last_error?: string | null; consecutive_failures?: number; next_poll_at?: string | null; etag?: string | null; last_modified?: string | null; created_at?: string; updated_at?: string }
+        Update: { institution_name?: string; institution_type?: string; state?: string; ownership?: string; source_url?: string | null; source_kind?: string; verification_status?: string; evidence?: string; polling_enabled?: boolean; health_status?: string; last_checked_at?: string | null; last_success_at?: string | null; last_error?: string | null; consecutive_failures?: number; next_poll_at?: string | null; etag?: string | null; last_modified?: string | null; updated_at?: string }
+        Relationships: []
+      }
+      news_candidates: {
+        Row: { id: string; institution_id: string; source_url: string; canonical_url: string; content_hash: string; title: string; summary: string; category: string; matched_keywords: string[]; published_at: string | null; status: string; discovered_at: string; reviewed_by: string | null; reviewed_at: string | null; university_update_id: string | null; created_at: string; updated_at: string }
+        Insert: { id?: string; institution_id: string; source_url: string; canonical_url: string; content_hash: string; title: string; summary?: string; category?: string; matched_keywords?: string[]; published_at?: string | null; status?: string; discovered_at?: string; reviewed_by?: string | null; reviewed_at?: string | null; university_update_id?: string | null; created_at?: string; updated_at?: string }
+        Update: { title?: string; summary?: string; category?: string; status?: string; reviewed_by?: string | null; reviewed_at?: string | null; university_update_id?: string | null; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      email_outbox: {
+        Row: { id: string; user_id: string; university_update_id: string; to_email: string; subject: string; html_body: string; text_body: string; status: string; attempts: number; last_error: string | null; provider_message_id: string | null; next_attempt_at: string | null; sent_at: string | null; created_at: string; updated_at: string }
+        Insert: { id?: string; user_id: string; university_update_id: string; to_email: string; subject: string; html_body: string; text_body: string; status?: string; attempts?: number; last_error?: string | null; provider_message_id?: string | null; next_attempt_at?: string | null; sent_at?: string | null; created_at?: string; updated_at?: string }
+        Update: { status?: string; attempts?: number; last_error?: string | null; provider_message_id?: string | null; next_attempt_at?: string | null; sent_at?: string | null; updated_at?: string }
         Relationships: Relationship[]
       }
     }

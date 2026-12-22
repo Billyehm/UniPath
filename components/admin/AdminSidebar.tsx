@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Activity, BarChart3, Bell, BookOpen, ChevronLeft, ChevronRight, CircleHelp, CreditCard, FileCheck2, GraduationCap, Inbox, LayoutDashboard, LifeBuoy, ListChecks, LogOut, MessageSquareText, School, Settings, Users, UserRoundCog, X } from 'lucide-react'
+import { Activity, BarChart3, Bell, BookOpen, ChevronLeft, ChevronRight, CircleHelp, CreditCard, FileCheck2, GraduationCap, Inbox, LayoutDashboard, LifeBuoy, ListChecks, LogOut, MessageSquareText, Rss, School, Settings, Users, UserRoundCog, X } from 'lucide-react'
 import Logo from '@/components/Logo'
 import type { AppRole } from '@/lib/database.types'
 import { createClient } from '@/lib/supabase/client'
@@ -20,6 +20,7 @@ const adminGroups: NavigationGroup[] = [
     { href: '/admin/documents', label: 'Documents', icon: FileCheck2 },
     { href: '/admin/payments', label: 'Payments', icon: CreditCard },
     { href: '/admin/updates', label: 'News', icon: BookOpen },
+    { href: '/admin/news-review', label: 'News Review', icon: Rss },
     { href: '/admin/notifications', label: 'Notifications', icon: Bell },
   ] },
   { label: 'Insights', items: [

@@ -65,6 +65,7 @@ export type UniversityUpdate = {
   category: UpdateCategory
   publishedAt: string
   selected: boolean
+  sourceUrl: string | null
 }
 
 export type DashboardSummary = {
