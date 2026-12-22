@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
 import type { Json } from '@/lib/database.types'
+import { qualifyReferralBestEffort } from '@/lib/referrals'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { epinPurchaseSchema, zodErrorMessage } from '@/lib/validation'
 import {
   createVtpassRequestId,
@@ -88,6 +90,7 @@ export async function POST(request: Request) {
         updated_at: new Date().toISOString(),
       }).eq('request_id', requestId).eq('user_id', user.id)
     }
+    if (result.status === 'delivered') await qualifyReferralBestEffort(createAdminClient(), user.id)
     return NextResponse.json({
       requestId,
       status: result.status,

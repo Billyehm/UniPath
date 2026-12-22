@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto'
 export type VtpassEnvironment = 'sandbox' | 'live'
 export type EpinVariationCode = 'utme-no-mock' | 'utme-mock'
 export type EpinOrderStatus = 'initiated' | 'pending' | 'delivered' | 'failed' | 'reversed'
+export type AirtimeNetwork = 'mtn' | 'airtel' | 'glo' | 'etisalat'
 
 export type EpinVariation = {
   code: EpinVariationCode
@@ -199,6 +200,53 @@ export async function requeryJambEpin(requestId: string): Promise<VtpassResult> 
       status: 'delivered',
       responseCode: '000',
       message: 'Sandbox e-PIN delivered.',
+      transactionId: `sandbox-${requestId}`,
+      simulated: true,
+      raw: { simulated: true, status: 'delivered' },
+    }
+  }
+  const data = await vtpassRequest('/requery', {
+    method: 'POST',
+    body: JSON.stringify({ request_id: requestId }),
+  })
+  return mapResult(data)
+}
+
+
+export async function purchaseAirtime(input: {
+  requestId: string
+  network: AirtimeNetwork
+  phone: string
+  amountKobo: number
+}): Promise<VtpassResult> {
+  if (isVtpassSimulation()) {
+    return {
+      status: 'delivered',
+      responseCode: '000',
+      message: 'Sandbox airtime delivered.',
+      transactionId: `sandbox-${input.requestId}`,
+      simulated: true,
+      raw: { simulated: true, status: 'delivered', network: input.network },
+    }
+  }
+  const data = await vtpassRequest('/pay', {
+    method: 'POST',
+    body: JSON.stringify({
+      request_id: input.requestId,
+      serviceID: input.network,
+      amount: input.amountKobo / 100,
+      phone: input.phone,
+    }),
+  })
+  return mapResult(data)
+}
+
+export async function requeryAirtime(requestId: string): Promise<VtpassResult> {
+  if (isVtpassSimulation()) {
+    return {
+      status: 'delivered',
+      responseCode: '000',
+      message: 'Sandbox airtime delivered.',
       transactionId: `sandbox-${requestId}`,
       simulated: true,
       raw: { simulated: true, status: 'delivered' },

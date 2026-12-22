@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
+import { qualifyReferralBestEffort } from '@/lib/referrals'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { profileSchema, zodErrorMessage } from '@/lib/validation'
 
 export async function PATCH(request: Request) {
@@ -13,5 +15,6 @@ export async function PATCH(request: Request) {
   ])
   const error = profileResult.error || applicationResult.error
   if (error) return NextResponse.json({ error: error.message }, { status: 400 })
+  await qualifyReferralBestEffort(createAdminClient(), user.id)
   return NextResponse.json({ ok: true })
 }

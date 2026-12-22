@@ -158,6 +158,24 @@ export interface Database {
         Update: { status?: string; provider_transaction_id?: string | null; provider_response?: Json; updated_at?: string }
         Relationships: Relationship[]
       }
+      referral_codes: {
+        Row: { user_id: string; code: string; created_at: string; updated_at: string }
+        Insert: { user_id: string; code: string; created_at?: string; updated_at?: string }
+        Update: { code?: string; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      referrals: {
+        Row: { id: string; referrer_id: string; referred_user_id: string; referral_code: string; referred_phone_hash: string | null; referred_phone_last4: string | null; status: string; verified_at: string | null; paid_at: string | null; qualified_at: string | null; rejection_reason: string | null; created_at: string; updated_at: string }
+        Insert: { id?: string; referrer_id: string; referred_user_id: string; referral_code: string; referred_phone_hash?: string | null; referred_phone_last4?: string | null; status?: string; verified_at?: string | null; paid_at?: string | null; qualified_at?: string | null; rejection_reason?: string | null; created_at?: string; updated_at?: string }
+        Update: { referred_phone_hash?: string | null; referred_phone_last4?: string | null; status?: string; verified_at?: string | null; paid_at?: string | null; qualified_at?: string | null; rejection_reason?: string | null; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      referral_rewards: {
+        Row: { id: string; referral_id: string; referrer_id: string; amount_kobo: number; status: string; network: string | null; claim_phone_hash: string | null; claim_phone_last4: string | null; provider_request_id: string | null; provider_transaction_id: string | null; environment: string; provider_response: Json; claimed_at: string | null; delivered_at: string | null; created_at: string; updated_at: string }
+        Insert: { id?: string; referral_id: string; referrer_id: string; amount_kobo?: number; status?: string; network?: string | null; claim_phone_hash?: string | null; claim_phone_last4?: string | null; provider_request_id?: string | null; provider_transaction_id?: string | null; environment?: string; provider_response?: Json; claimed_at?: string | null; delivered_at?: string | null; created_at?: string; updated_at?: string }
+        Update: { status?: string; network?: string | null; claim_phone_hash?: string | null; claim_phone_last4?: string | null; provider_request_id?: string | null; provider_transaction_id?: string | null; environment?: string; provider_response?: Json; claimed_at?: string | null; delivered_at?: string | null; updated_at?: string }
+        Relationships: Relationship[]
+      }
     }
     Views: Record<string, never>
     Functions: {

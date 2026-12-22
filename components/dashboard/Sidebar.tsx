@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, Building2, CircleHelp, FileCheck2, Files, GraduationCap, LayoutDashboard, Route, School, Settings, UserRound, X } from 'lucide-react'
+import { Bell, Building2, CircleHelp, FileCheck2, Files, Gift, GraduationCap, LayoutDashboard, Route, School, Settings, UserRound, X } from 'lucide-react'
 import Logo from '@/components/Logo'
 
 const nav = [
@@ -13,6 +13,7 @@ const nav = [
   { href: '/dashboard/requirements', label: 'Requirement', icon: FileCheck2 },
   { href: '/dashboard/my-institutions', label: 'My Institutions', icon: Building2 },
   { href: '/dashboard/institutions', label: 'All Institutions', icon: School },
+  { href: '/dashboard/referrals', label: 'Referrals', icon: Gift },
   { href: '/dashboard/updates', label: 'News', icon: GraduationCap },
   { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
 ]

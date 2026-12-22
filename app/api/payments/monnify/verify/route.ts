@@ -3,6 +3,7 @@ import { getApiUser } from '@/lib/api-auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { queryTransaction } from '@/lib/monnify'
 import type { Json } from '@/lib/database.types'
+import { qualifyReferralBestEffort } from '@/lib/referrals'
 
 /**
  * Manually re-check a payment with Monnify. On success the linked
@@ -57,6 +58,9 @@ export async function POST(request: Request) {
       .eq('user_id', user.id)
       .eq('requirement_id', payment.requirement_id)
     await admin.from('applications').update({ payment_status: 'paid' as const }).eq('user_id', user.id)
+    await qualifyReferralBestEffort(admin, user.id)
+  } else if (status === 'successful') {
+    await qualifyReferralBestEffort(createAdminClient(), user.id)
   }
 
   return NextResponse.json({ status })

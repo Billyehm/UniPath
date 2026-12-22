@@ -78,6 +78,21 @@ export const epinStatusSchema = z.object({
   requestId: z.string().trim().min(12).max(80),
 })
 
+export const referralAttachSchema = z.object({
+  code: z.string().trim().min(6).max(24),
+  phone: z.string().trim().max(30).optional().default(''),
+})
+
+export const referralClaimSchema = z.object({
+  rewardId: z.string().uuid(),
+  network: z.enum(['mtn', 'airtel', 'glo', 'etisalat']),
+  phone: z.string().trim().regex(/^(?:0|234)[789]\d{9}$/, 'Enter a valid Nigerian phone number.'),
+})
+
+export const referralStatusSchema = z.object({
+  rewardId: z.string().uuid(),
+})
+
 export function zodErrorMessage(error: z.ZodError) {
   return error.issues.map((issue) => issue.message).join(', ')
 }

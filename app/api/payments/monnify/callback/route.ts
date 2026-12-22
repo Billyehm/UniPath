@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { queryTransaction } from '@/lib/monnify'
 import type { Json } from '@/lib/database.types'
+import { qualifyReferralBestEffort } from '@/lib/referrals'
 
 /**
  * Monnify redirects the student here after payment.
@@ -53,6 +54,10 @@ export async function GET(request: Request) {
         .eq('user_id', payment.user_id)
         .eq('requirement_id', payment.requirement_id)
       await supabase.from('applications').update({ payment_status: 'paid' as const }).eq('user_id', payment.user_id)
+      await qualifyReferralBestEffort(supabase, payment.user_id)
+      back.searchParams.set('paid', '1')
+    } else if (status === 'successful') {
+      await qualifyReferralBestEffort(supabase, payment.user_id)
       back.searchParams.set('paid', '1')
     } else {
       back.searchParams.set('payment', status)
