@@ -21,7 +21,7 @@ export default function ProfileForm({ user, profile, application, avatarUrl }: {
     const response = await fetch('/api/profile/avatar', { method: 'POST', body: form })
     const result = await response.json()
     setUploading(false)
-    if (!response.ok) { setError(result.error || 'Unable to upload photo'); return }
+    if (!response.ok) { setError(result.error || 'Unable to send photo. Try again.'); return }
     setAvatar(result.url)
   }
   async function save(event: FormEvent<HTMLFormElement>) {

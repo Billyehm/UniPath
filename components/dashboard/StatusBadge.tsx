@@ -8,8 +8,15 @@ const statusIcons = {
   completed: CheckCircle2,
 }
 
+const statusLabels: Record<RequirementStatus, string> = {
+  not_started: 'Not checked yet',
+  processing: 'Checking',
+  action_needed: 'Check this',
+  completed: 'Checked OK',
+}
+
 export default function StatusBadge({ status }: { status: RequirementStatus }) {
   const Icon = statusIcons[status]
-  const label = status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+  const label = statusLabels[status]
   return <span className={`status-badge status-${status.replaceAll('_', '-')}`}><Icon aria-hidden="true" />{label}</span>
 }

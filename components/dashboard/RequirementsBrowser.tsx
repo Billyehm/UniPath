@@ -7,7 +7,14 @@ import type { RequirementStatus } from '@/lib/database.types'
 import type { Requirement } from '@/lib/models'
 
 const filters: Array<'all' | RequirementStatus> = ['all', 'action_needed', 'processing', 'not_started', 'completed']
-const label = (value: string) => value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+const labels: Record<string, string> = {
+  all: 'All',
+  not_started: 'Not checked yet',
+  processing: 'Checking',
+  action_needed: 'Check this',
+  completed: 'Checked OK',
+}
+const label = (value: string) => labels[value] ?? value
 
 export default function RequirementsBrowser({ requirements }: { requirements: Requirement[] }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>('all')

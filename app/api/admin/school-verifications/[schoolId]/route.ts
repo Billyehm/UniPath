@@ -170,7 +170,7 @@ export async function POST(
     if (!latest) {
       if (action !== 'approve' || !manual) {
         return NextResponse.json(
-          { error: 'This school has not submitted documents yet. Only manual approval with an offline-check note is possible.' },
+          { error: 'This school has not sent documents yet. Only manual approval with an offline-check note is possible.' },
           { status: 409 },
         )
       }

@@ -48,8 +48,8 @@ export default function StartPanel() {
         <div className="start-stage-list">
           <article className="start-stage">
             <span className="start-stage-icon"><FileCheck2 /></span>
-            <span><strong>Documents</strong><small>O’level or A’level result · {data.stages.documents} uploaded. Add from your checklist or Guided Journey.</small></span>
-            {data.stages.documents > 0 ? <span className="badge referral-status-delivered"><Check />Done</span> : <Link className="adm-button button-secondary" href="/dashboard/requirements">Add document</Link>}
+            <span><strong>Documents</strong><small>O’level or A’level result · {data.stages.documents} sent for checking. Send from your checklist or Guided Journey.</small></span>
+            {data.stages.documents > 0 ? <span className="badge referral-status-delivered"><Check />Done</span> : <Link className="adm-button button-secondary" href="/dashboard/requirements">Send for checking</Link>}
           </article>
           <article className="start-stage">
             <span className="start-stage-icon"><Building2 /></span>
@@ -58,7 +58,7 @@ export default function StartPanel() {
           </article>
           <article className="start-stage">
             <span className="start-stage-icon"><CreditCard /></span>
-            <span><strong>Payment</strong><small>{freePass ? 'Nothing to pay here.' : paid ? 'Paid.' : data.stages.paymentReady ? 'Ready. Check the amount before you pay.' : 'Locked until documents and 3 institutions are done.'}</small></span>
+            <span><strong>Payment</strong><small>{freePass ? 'Nothing to pay here.' : paid ? 'Paid.' : data.stages.paymentReady ? 'Ready. Check the amount before you pay.' : 'Locked until documents are sent for checking and 3 institutions are chosen.'}</small></span>
             {freePass || paid ? <span className="badge referral-status-delivered"><Check />Done</span> : data.stages.paymentReady ? <Link className="adm-button button-primary" href="/dashboard/payment">Pay</Link> : <span className="badge">Locked</span>}
           </article>
         </div>

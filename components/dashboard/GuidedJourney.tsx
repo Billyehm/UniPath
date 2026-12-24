@@ -101,10 +101,10 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
     try {
       const response = await fetch('/api/documents', { method: 'POST', body: form })
       const result = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(result.error || 'Proof upload failed')
+      if (!response.ok) throw new Error(result.error || 'Sending failed. Try again.')
       setUploadedProof((current) => ({ ...current, [activeStage.id]: file.name }))
     } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : 'Proof upload failed')
+      setError(uploadError instanceof Error ? uploadError.message : 'Sending failed. Try again.')
     } finally {
       setBusyStage('')
     }
@@ -119,7 +119,7 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
         <div>
           <span className="card-eyebrow">2027 admission journey</span>
           <h2>{completed.size} of {guidedStages.length} stages done</h2>
-          <p className="helper-note">Follow the stages in order. Submit and pay on the official JAMB or school site. Cyber café: printing and scanning only. Biometrics: accredited centre only.</p>
+          <p className="helper-note">Follow the stages in order. Do and pay for official steps on the JAMB or school site yourself. Cyber café: printing and scanning only. Biometrics: accredited centre only.</p>
           <div className="progress-track guided-progress"><span className="progress-fill" style={{ width: `${percent}%` }} /></div>
         </div>
         <div className="guided-summary-actions">
@@ -185,15 +185,15 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
           )}
 
           <h3>Bring this back to UniPath</h3>
-          <p className="helper-note">Upload the {activeStage.proofLabel.toLowerCase()}. Do not upload a photo that shows your password or OTP.</p>
+          <p className="helper-note">Send the {activeStage.proofLabel.toLowerCase()} for checking. Do not send a photo that shows your password or OTP.</p>
           <label className="guided-proof-upload">
             <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(event) => void uploadProof(event.target.files?.[0] ?? null)} />
             <span className="upload-icon"><UploadCloud /></span>
-            <strong>{busyStage === activeStage.id ? 'Uploading…' : proofName ?? activeStage.proofLabel}</strong>
-            <small>Tap to upload PDF, JPG, PNG or WebP</small>
+            <strong>{busyStage === activeStage.id ? 'Sending…' : proofName ?? activeStage.proofLabel}</strong>
+            <small>Tap to send PDF, JPG, PNG or WebP for checking</small>
           </label>
 
-          <p className="helper-note guided-done-note">Mark done only after the official step. This does not submit anything to JAMB or your school.</p>
+          <p className="helper-note guided-done-note">Mark done only after the official step. Marking done here does not do the official step for you.</p>
           <div className="guided-stage-actions">
             <button className="adm-button button-secondary" type="button" disabled={activeIndex === 0} onClick={() => setActiveId(guidedStages[activeIndex - 1].id)}>Previous</button>
             <button className="adm-button button-primary" type="button" onClick={toggleCompleted}>{completed.has(activeStage.id) ? 'Mark not done' : 'Mark done'}<Check /></button>

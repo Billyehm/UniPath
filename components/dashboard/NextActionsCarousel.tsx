@@ -24,7 +24,7 @@ export default function NextActionsCarousel({ actions }: { actions: Requirement[
       <h2>{action.title}</h2>
       <p>{action.note || action.description}</p>
       <div className="next-action-footer">
-        <Link href={`/dashboard/requirements/${action.id}`}>Open requirement <ArrowRight /></Link>
+        <Link href={`/dashboard/requirements/${action.id}`}>Check this <ArrowRight /></Link>
         {actions.length > 1 && <span>{current + 1} of {actions.length}</span>}
       </div>
     </section>

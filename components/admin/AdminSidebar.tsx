@@ -42,7 +42,7 @@ const supportGroups: NavigationGroup[] = [
     { href: '/admin/support/inbox', label: 'Support Inbox', icon: Inbox },
     { href: '/admin/support/assigned', label: 'Assigned Tickets', icon: MessageSquareText },
     { href: '/admin/students', label: 'Applicants', icon: Users },
-    { href: '/admin/documents', label: 'Document Reviews', icon: FileCheck2 },
+    { href: '/admin/documents', label: 'Check Documents', icon: FileCheck2 },
     { href: '/admin/notifications', label: 'Notifications', icon: Bell },
   ] },
   { label: 'Support tools', items: [

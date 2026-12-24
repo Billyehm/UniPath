@@ -52,7 +52,7 @@ export async function GET() {
   const milestones = [
     milestone('registered', 'Registered on UniPath', students.filter((s) => s.user_id).length),
     milestone('free-pass', 'Free pass active', students.filter((s) => s.status === 'free_pass').length),
-    milestone('documents', 'Documents uploaded', students.filter((s) => s.user_id && (docCount.get(s.user_id) ?? 0) > 0).length),
+    milestone('documents', 'Documents sent for checking', students.filter((s) => s.user_id && (docCount.get(s.user_id) ?? 0) > 0).length),
     milestone('institutions', 'Three institutions chosen', students.filter((s) => s.user_id && (selectionCount.get(s.user_id) ?? 0) >= 3).length),
     ...guidedStages.map((stage) => milestone(stage.id, stage.title,
       students.filter((s) => s.user_id && completedStages.get(s.user_id)?.has(stage.id)).length)),

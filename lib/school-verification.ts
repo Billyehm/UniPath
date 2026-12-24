@@ -58,7 +58,7 @@ export const DOCUMENT_SLOTS: Array<{
     slot: 'contact_id',
     label: 'Contact person ID',
     helper:
-      'NIN slip/card, voter card, driver licence or passport. Upload only. Do not type your full NIN.',
+      'NIN slip/card, voter card, driver licence or passport. Send the document only. Do not type your full NIN.',
     requiredFor: ['public', 'private', 'faith', 'community', 'other'],
   },
   {
@@ -129,8 +129,8 @@ export function normalizeIdentifier(value: string | null | undefined) {
 }
 
 export const VERIFICATION_STATUS_LABELS: Record<SchoolVerificationStatus, string> = {
-  not_submitted: 'Not submitted',
-  pending_review: 'Under review',
+  not_submitted: 'Not sent yet',
+  pending_review: 'Checking',
   approved: 'Approved',
   rejected: 'Rejected',
   needs_more_info: 'More information needed',

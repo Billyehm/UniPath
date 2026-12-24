@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { AlertCircle, ArrowLeft, CheckCircle2, Circle, Clock3, FileWarning } from 'lucide-react'
 
 const statuses = [
-  { icon: Circle, name: 'Not started', text: 'You have not submitted anything for this requirement yet. Open it to see what is needed.' },
-  { icon: Clock3, name: 'Processing', text: 'Being checked. You do not need to do anything.' },
-  { icon: AlertCircle, name: 'Action needed', text: 'Open the requirement, fix what was asked for, and resubmit.' },
-  { icon: CheckCircle2, name: 'Completed', text: 'Approved and done.' },
+  { icon: Circle, name: 'Not checked yet', text: 'You have not sent this document for checking yet. Open it to see what to check.' },
+  { icon: Clock3, name: 'Checking', text: 'UniPath is checking the document is correct. You do not need to do anything.' },
+  { icon: AlertCircle, name: 'Check this', text: 'Open the item, fix what was asked for, and send a clearer or correct copy.' },
+  { icon: CheckCircle2, name: 'Checked OK', text: 'Checked. This document is correct and okay to use.' },
 ]
 
 export default function RequirementStatusesGuide() {
@@ -28,8 +28,8 @@ export default function RequirementStatusesGuide() {
             </div>
           ))}
         </div>
-        <h3>A note on Action needed</h3>
-        <p>Common reasons: blurry upload, wrong document, or missing page. Read the note on the requirement and upload a corrected file.</p>
+        <h3>A note on Check this</h3>
+        <p>Common reasons: blurry photo, wrong document, or missing page. Read the note on the item and send a clearer or correct copy.</p>
       </div>
     </section>
   </div>

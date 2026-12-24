@@ -160,8 +160,8 @@ export default function SchoolVerificationsAdmin() {
       action === 'approve'
         ? 'School approved. Their Student Dashboard is now open.'
         : action === 'reject'
-          ? 'School rejected. They can see your reason and submit again.'
-          : 'More information requested. They can see your message and resubmit.',
+          ? 'School not approved. They can see your reason and send again.'
+          : 'More information requested. They can see your message and send again.',
     )
     await loadList().catch(() => null)
     const refreshed = await fetch(`/api/admin/school-verifications/${selectedId}`)
@@ -188,7 +188,7 @@ export default function SchoolVerificationsAdmin() {
       <section className="space-y-3">
         <p className="text-sm text-[#667069]">
           <strong className="text-[#17231b]">{pendingCount}</strong> waiting for review · {items.length} school
-          {items.length === 1 ? '' : 's'} total. Pending schools are listed first.
+          {items.length === 1 ? '' : 's'} total. Schools waiting for checking are listed first.
         </p>
         {items.map((item) => (
           <button
@@ -211,8 +211,8 @@ export default function SchoolVerificationsAdmin() {
                 </p>
                 <p className="mt-1 text-xs text-[#7c857f]">
                   {item.submittedAt
-                    ? `Submitted ${new Date(item.submittedAt).toLocaleDateString()} · ${item.documentCount} document${item.documentCount === 1 ? '' : 's'}`
-                    : 'No documents submitted yet'}
+                    ? `Sent ${new Date(item.submittedAt).toLocaleDateString()} · ${item.documentCount} document${item.documentCount === 1 ? '' : 's'}`
+                    : 'No documents sent yet'}
                 </p>
                 {item.warnings.length > 0 && (
                   <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-[#a55218]">
@@ -242,7 +242,7 @@ export default function SchoolVerificationsAdmin() {
 
       <section className="rounded-3xl border border-[#dfe3da] bg-white p-6">
         {detailLoading && <p className="text-sm text-[#667069]">Loading school…</p>}
-        {!detailLoading && !detail && <p className="text-sm text-[#667069]">Choose a school to review.</p>}
+        {!detailLoading && !detail && <p className="text-sm text-[#667069]">Choose a school to check.</p>}
         {!detailLoading && detail && (
           <div className="space-y-6">
             <div>
@@ -343,14 +343,14 @@ export default function SchoolVerificationsAdmin() {
                       </li>
                     ))}
                     {!detail.submission.documents.length && (
-                      <li className="text-sm text-[#667069]">No uploaded documents on this submission (manual/offline record).</li>
+                      <li className="text-sm text-[#667069]">No documents sent with this record (manual/offline record).</li>
                     )}
                   </ul>
                 </div>
               </>
             ) : (
               <p className="rounded-2xl bg-[#f7f8f3] p-4 text-sm leading-6 text-[#667069]">
-                This school has not submitted documents yet. If you already checked a known pilot
+                This school has not sent documents yet. If you already checked a known pilot
                 school offline, you can manually approve below and write how it was checked.
               </p>
             )}
@@ -441,7 +441,7 @@ export default function SchoolVerificationsAdmin() {
                   {detail.history.map((item) => (
                     <li key={item.id}>
                       <strong className="capitalize text-[#17231b]">{statusLabel(item.status)}</strong>
-                      {' · submitted '}{new Date(item.submittedAt).toLocaleDateString()}
+                      {' · sent '}{new Date(item.submittedAt).toLocaleDateString()}
                       {item.reviewedAt ? ` · reviewed ${new Date(item.reviewedAt).toLocaleDateString()}` : ''}
                       {item.reviewNote ? ` · ${item.reviewNote}` : ''}
                     </li>

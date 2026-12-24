@@ -133,7 +133,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
 
           {!profile.verificationSchemaNeeded && (
             <p className="helper-note school-setup-alert">
-              School verification: <strong>{profile.verificationStatus === 'approved' ? 'Approved' : profile.verificationStatus === 'pending_review' ? 'Under review' : profile.verificationStatus === 'needs_more_info' ? 'More information needed' : profile.verificationStatus === 'rejected' ? 'Not approved' : 'Not submitted'}</strong>.
+              School verification: <strong>{profile.verificationStatus === 'approved' ? 'Approved' : profile.verificationStatus === 'pending_review' ? 'Checking' : profile.verificationStatus === 'needs_more_info' ? 'More information needed' : profile.verificationStatus === 'rejected' ? 'Not approved' : 'Not sent yet'}</strong>.
               {profile.verificationStatus !== 'approved' ? ' Student Dashboard opens after approval.' : ''}
             </p>
           )}

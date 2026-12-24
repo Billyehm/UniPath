@@ -162,7 +162,7 @@ export default function SchoolVerificationPanel() {
     for (const slot of required) {
       if (!files[slot]) {
         const label = DOCUMENT_SLOTS.find((item) => item.slot === slot)?.label ?? slot
-        setError(`Upload the ${label.toLowerCase()} before submitting.`)
+        setError(`Add the ${label.toLowerCase()} before you send.`)
         return
       }
     }
@@ -179,10 +179,10 @@ export default function SchoolVerificationPanel() {
     const result = await response.json().catch(() => ({}))
     setBusy(false)
     if (!response.ok) {
-      setError(result.error || 'Unable to submit school verification. Please try again.')
+      setError(result.error || 'Unable to send school verification documents. Please try again.')
       return
     }
-    setMessage(result.message || 'Documents submitted for UniPath review.')
+    setMessage(result.message || 'Documents sent for checking.')
     setState((current) =>
       current ? { ...current, status: 'pending_review', submission: result.submission ?? current.submission } : current,
     )
@@ -202,7 +202,7 @@ export default function SchoolVerificationPanel() {
   }
 
   const status = state.status
-  const statusLabel = status ? VERIFICATION_STATUS_LABELS[status] : 'Not submitted'
+  const statusLabel = status ? VERIFICATION_STATUS_LABELS[status] : 'Not sent yet'
 
   return (
     <section className="adm-card school-card school-verification-card" id="verify">
@@ -241,7 +241,7 @@ export default function SchoolVerificationPanel() {
         <div className="school-verification-state pending">
           <Clock3 aria-hidden="true" />
           <div>
-            <strong>Documents under review.</strong>
+            <strong>Checking your documents.</strong>
             <p className="helper-note">
               Student Dashboard opens after approval. We may call the school phone to confirm the contact person.
             </p>
@@ -261,8 +261,8 @@ export default function SchoolVerificationPanel() {
           <CircleAlert aria-hidden="true" />
           <div>
             <strong>{status === 'rejected' ? 'Verification was not approved.' : 'UniPath needs more information.'}</strong>
-            <p className="helper-note">{state.reviewNote || state.submission?.reviewNote || 'Check your documents and submit again.'}</p>
-            <p className="helper-note">Correct the issue below and submit again.</p>
+            <p className="helper-note">{state.reviewNote || state.submission?.reviewNote || 'Check your documents and send again.'}</p>
+            <p className="helper-note">Correct the issue below and send again.</p>
           </div>
         </div>
       )}
@@ -293,7 +293,7 @@ export default function SchoolVerificationPanel() {
               </button>
             </div>
             <p className="helper-note">
-              Faith-based and community schools choose Private. You can change this before you submit.
+              Faith-based and community schools choose Private. You can change this before you send.
             </p>
             {requirementsNote && <p className="helper-note school-setup-alert" role="status">{requirementsNote}</p>}
           </div>
@@ -422,7 +422,7 @@ export default function SchoolVerificationPanel() {
           })}
 
           <label className="school-field-wide">
-            Note for UniPath review <span className="optional-label">Optional</span>
+            Note for the checking team <span className="optional-label">Optional</span>
             <textarea
               value={fields.notes}
               onChange={(event) => updateField('notes', event.target.value)}
@@ -433,12 +433,12 @@ export default function SchoolVerificationPanel() {
           </label>
 
           <p className="helper-note school-field-wide">
-            Documents are private. Never upload passwords, OTPs or bank details.
+            Documents are private. Never send passwords, OTPs or bank details.
             We may call {state.school?.contactPhone || 'the school phone number'} to confirm.
           </p>
           {!state.canEdit && (
             <p className="helper-note school-setup-alert school-field-wide">
-              Only the school owner or admin can submit verification. Ask them to sign in and finish this stage.
+              Only the school owner or admin can send verification documents. Ask them to sign in and finish this stage.
             </p>
           )}
           <button
@@ -446,7 +446,7 @@ export default function SchoolVerificationPanel() {
             disabled={busy || !state.canEdit || !state.profileComplete}
             type="submit"
           >
-            {busy ? <><span className="spinner" />Submitting documents…</> : 'Submit for UniPath review'}
+            {busy ? <><span className="spinner" />Sending documents…</> : 'Send for checking'}
           </button>
         </form>
       )}

@@ -147,7 +147,7 @@ export async function POST(request: Request) {
       )
     }
     if (!['owner', 'admin'].includes(membership.role)) {
-      return NextResponse.json({ error: 'Only the school owner or admin can submit verification.' }, { status: 403 })
+      return NextResponse.json({ error: 'Only the school owner or admin can send verification documents.' }, { status: 403 })
     }
 
     const profile = await fetchSchoolProfileById(admin, membership.school_id)
@@ -266,7 +266,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       status: 'pending_review',
       submission: submissionSummary(inserted.data),
-      message: 'Documents submitted. Student Dashboard opens after approval.',
+      message: 'Documents sent for checking. Student Dashboard opens after approval.',
     }, { status: 201 })
   } catch (error) {
     if (uploadedPaths.length) {
@@ -278,6 +278,6 @@ export async function POST(request: Request) {
         { status: 503 },
       )
     }
-    return NextResponse.json({ error: 'Unable to submit school verification. Please try again.' }, { status: 503 })
+    return NextResponse.json({ error: 'Unable to send school verification documents. Please try again.' }, { status: 503 })
   }
 }

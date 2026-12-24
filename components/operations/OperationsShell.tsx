@@ -7,8 +7,8 @@ import Logo from '@/components/Logo'
 
 const links = [
   { href: '/admin', label: 'Founder overview', icon: LayoutDashboard },
-  { href: '/operations/support', label: 'Support review', icon: ClipboardCheck },
-  { href: '/operations/liaison', label: 'Liaison processing', icon: FileClock },
+  { href: '/operations/support', label: 'Support checks', icon: ClipboardCheck },
+  { href: '/operations/liaison', label: 'Liaison checks', icon: FileClock },
   { href: '/admin/access-logs', label: 'Access logs', icon: ScrollText },
 ]
 

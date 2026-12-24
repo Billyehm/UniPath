@@ -676,12 +676,12 @@ where id in ('personal-details', 'waec-result', 'jamb-profile', 'passport-photog
 
 insert into public.requirements (id, title, description, guidance, accepted_files, display_order, is_active)
 values
-  ('utme-result-slip', 'JAMB Registration Number & UTME Result Slip', 'Upload your JAMB registration number and UTME result slip.', 'Use a clear copy that shows your registration number, name and UTME result.', 'PDF, PNG or JPEG up to 10 MB', 1, true),
-  ('olevel-results', 'O’Level Result(s)', 'Submit WAEC, NECO or NABTEB result(s). A maximum of two sittings is accepted, with five credits including English and Mathematics.', 'Upload every result used for your screening application. Make all subjects and grades readable.', 'PDF, PNG or JPEG up to 10 MB', 2, true),
-  ('jamb-caps-olevel-upload', 'JAMB CAPS O’Level Upload', 'Provide evidence that your O’Level result has been uploaded directly to your JAMB CAPS profile.', 'Upload a clear JAMB CAPS screenshot or confirmation slip showing the O’Level upload.', 'PDF, PNG or JPEG up to 10 MB', 3, true),
-  ('passport-red-background', 'Recent Passport Photograph', 'Submit a clear recent passport photograph on a red background.', 'Your face must be clearly visible, centred and unobstructed.', 'PNG or JPEG up to 10 MB', 4, true),
-  ('active-contact-details', 'Active Email Address & Phone Number', 'Confirm the active email address and phone number used for your application.', 'Upload a clear confirmation document or screenshot containing the contact details you will use for screening updates.', 'PDF, PNG or JPEG up to 10 MB', 5, true),
-  ('uniuyo-screening-slip', 'UNIUYO Screening Exercise Slip', 'Pay the ₦2,000 screening fee through Remita, then upload your completed UNIUYO Screening Exercise Slip.', 'Upload the completed screening exercise slip after payment. Keep your Remita payment record for your reference.', 'PDF, PNG or JPEG up to 10 MB', 6, true)
+  ('utme-result-slip', 'JAMB Registration Number & UTME Result Slip', 'Check your JAMB registration number and UTME result slip are correct.', 'Send a clear copy for checking. It should show your registration number, name and UTME result.', 'PDF, PNG or JPEG up to 10 MB', 1, true),
+  ('olevel-results', 'O’Level Result(s)', 'Check your WAEC, NECO or NABTEB result(s). Maximum two sittings, five credits including English and Mathematics.', 'Send every result you will use for checking. Make all subjects and grades readable.', 'PDF, PNG or JPEG up to 10 MB', 2, true),
+  ('jamb-caps-olevel-upload', 'JAMB CAPS O’Level Upload', 'Check your O’Level result is showing correctly on your JAMB CAPS profile.', 'Send a clear JAMB CAPS screenshot or confirmation for checking. The official CAPS upload is done by you or an accredited centre. UniPath only checks the evidence.', 'PDF, PNG or JPEG up to 10 MB', 3, true),
+  ('passport-red-background', 'Recent Passport Photograph', 'Check your recent passport photograph on a red background is clear and correct.', 'Send a copy for checking. Your face must be clearly visible, centred and unobstructed.', 'PNG or JPEG up to 10 MB', 4, true),
+  ('active-contact-details', 'Active Email Address & Phone Number', 'Confirm the active email address and phone number you will use.', 'Send a clear confirmation screenshot for checking, showing the contact details you will use for screening updates.', 'PDF, PNG or JPEG up to 10 MB', 5, true),
+  ('uniuyo-screening-slip', 'UNIUYO Screening Exercise Slip', 'Check your screening slip after paying through the official school channel.', 'Send the completed slip for checking. Keep your payment record for your reference.', 'PDF, PNG or JPEG up to 10 MB', 6, true)
 on conflict (id) do update
 set title = excluded.title,
     description = excluded.description,
@@ -2024,5 +2024,50 @@ on conflict (id) do update set
   public = excluded.public,
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
+
+-- Check language migration (20261224000004_check_language.sql)
+-- Check language for requirement copy.
+-- UniPath guides the student step by step and only checks documents sent
+-- to it are correct and okay to use. It does not process or submit
+-- documents for the student, so requirement copy must say check/send for
+-- checking, never submit/upload-to-UniPath. Titles are unchanged on
+-- purpose: uploaded document_type is stored as the requirement title and
+-- used to match existing documents. Idempotent: safe to run more than once.
+
+update public.requirements
+set description = 'Check your JAMB registration number and UTME result slip are correct.',
+    guidance = 'Send a clear copy for checking. It should show your registration number, name and UTME result.',
+    updated_at = now()
+where id = 'utme-result-slip';
+
+update public.requirements
+set description = 'Check your WAEC, NECO or NABTEB result(s). Maximum two sittings, five credits including English and Mathematics.',
+    guidance = 'Send every result you will use for checking. Make all subjects and grades readable.',
+    updated_at = now()
+where id = 'olevel-results';
+
+update public.requirements
+set description = 'Check your O’Level result is showing correctly on your JAMB CAPS profile.',
+    guidance = 'Send a clear JAMB CAPS screenshot or confirmation for checking. The official CAPS upload is done by you or an accredited centre. UniPath only checks the evidence.',
+    updated_at = now()
+where id = 'jamb-caps-olevel-upload';
+
+update public.requirements
+set description = 'Check your recent passport photograph on a red background is clear and correct.',
+    guidance = 'Send a copy for checking. Your face must be clearly visible, centred and unobstructed.',
+    updated_at = now()
+where id = 'passport-red-background';
+
+update public.requirements
+set description = 'Confirm the active email address and phone number you will use.',
+    guidance = 'Send a clear confirmation screenshot for checking, showing the contact details you will use for screening updates.',
+    updated_at = now()
+where id = 'active-contact-details';
+
+update public.requirements
+set description = 'Check your screening slip after paying through the official school channel.',
+    guidance = 'Send the completed slip for checking. Keep your payment record for your reference.',
+    updated_at = now()
+where id = 'uniuyo-screening-slip';
 
 -- END OF FULL SCHEMA

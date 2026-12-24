@@ -14,7 +14,7 @@ const titles: Record<string, string> = {
 
 export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { onMenu: () => void; menuOpen: boolean; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
   const pathname = usePathname()
-  const title = titles[pathname] ?? (pathname.startsWith('/dashboard/documents/') ? 'Document Upload' : pathname.startsWith('/dashboard/requirements/') ? 'Requirement Details' : pathname.startsWith('/dashboard/institutions/') ? 'Institution Details' : 'UniPath')
+  const title = titles[pathname] ?? (pathname.startsWith('/dashboard/documents/') ? 'Document Check' : pathname.startsWith('/dashboard/requirements/') ? 'Document Check' : pathname.startsWith('/dashboard/institutions/') ? 'Institution Details' : 'UniPath')
   const primary = isSchool ? (schoolBlocked ? blockedSchoolNav : schoolNav) : studentPrimaryNav
   const initials = name.split(/\s+/).filter(Boolean).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'UP'
   const quick = isSchool && schoolBlocked

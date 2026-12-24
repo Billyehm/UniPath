@@ -26,8 +26,8 @@ export default async function DashboardPage() {
       </div>
 
       <div className="metric-grid">
-        <Link className="metric-card" href="/dashboard/documents"><span className="metric-icon"><FileCheck2 /></span><span><strong>{documents.filter((item) => item.review_status === 'approved').length}/{documents.length}</strong><small>Documents approved</small></span></Link>
-        <Link className="metric-card" href="/dashboard/documents"><span className="metric-icon warning"><CircleAlert /></span><span><strong>{documents.filter((item) => item.review_status === 'resubmission_requested' || item.review_status === 'rejected').length}</strong><small>Documents need action</small></span></Link>
+        <Link className="metric-card" href="/dashboard/documents"><span className="metric-icon"><FileCheck2 /></span><span><strong>{documents.filter((item) => item.review_status === 'approved').length}/{documents.length}</strong><small>Documents checked OK</small></span></Link>
+        <Link className="metric-card" href="/dashboard/documents"><span className="metric-icon warning"><CircleAlert /></span><span><strong>{documents.filter((item) => item.review_status === 'resubmission_requested' || item.review_status === 'rejected').length}</strong><small>Documents to check again</small></span></Link>
         <Link className="metric-card" href="/dashboard/messages"><span className="metric-icon"><MessageCircle /></span><span><strong>{tickets.filter((item) => item.status !== 'resolved').length}</strong><small>Open support chats</small></span></Link>
       </div>
 

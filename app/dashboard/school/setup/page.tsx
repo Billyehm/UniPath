@@ -32,7 +32,7 @@ export default async function SchoolSetupPage({
           <p className="eyebrow-dark">Stage 2 of 2 · School verification</p>
           <h2>Verify your school</h2>
           <p className="helper-note">
-            Finish Stage 1 first. Then choose Private or Public and upload the documents.
+            Finish Stage 1 first. Then choose Private or Public and send the documents for checking.
           </p>
         </section>
       )}

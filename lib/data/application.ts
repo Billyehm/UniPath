@@ -5,6 +5,39 @@ import { listInstitutions, getInstitutionDetail } from '@/lib/institutions-sourc
 import type { Institution, Requirement, University, UniversityUpdate } from '@/lib/models'
 import { typeLabel } from '@/lib/models'
 
+// Display safety until the check-language migration runs on the live
+// database: old requirement copy said "Submit/Upload your document", which
+// wrongly implies UniPath processes documents. UniPath only guides the
+// student and checks documents sent to it are correct and okay to use, so
+// known old phrases are shown in check wording. Deterministic phrases only.
+const checkLanguageReplacements: Array<[RegExp, string]> = [
+  [/^Upload your JAMB registration number and UTME result slip\.?$/i, 'Check your JAMB registration number and UTME result slip are correct.'],
+  [/^Submit WAEC, NECO or NABTEB result\(s\)\./i, 'Check your WAEC, NECO or NABTEB result(s).'],
+  [/A maximum of two sittings is accepted, with five credits/i, 'Maximum two sittings, five credits'],
+  [/^Provide evidence that your O’Level result has been uploaded directly to your JAMB CAPS profile\.?$/i, 'Check your O’Level result is showing correctly on your JAMB CAPS profile.'],
+  [/^Submit a clear recent passport photograph on a red background\.?$/i, 'Check your recent passport photograph on a red background is clear and correct.'],
+  [/^Pay the ₦2,000 screening fee through Remita, then upload your completed UNIUYO Screening Exercise Slip\.?$/i, 'Check your screening slip after paying through the official school channel.'],
+  [/Upload every result used for your screening application\./i, 'Send every result you will use for checking.'],
+  [/Upload a clear JAMB CAPS screenshot or confirmation slip showing the O’Level upload\./i, 'Send a clear JAMB CAPS screenshot or confirmation for checking. The official CAPS upload is done by you or an accredited centre. UniPath only checks the evidence.'],
+  [/Upload a clear confirmation document or screenshot containing the contact details you will use for screening updates\./i, 'Send a clear confirmation screenshot for checking, showing the contact details you will use for screening updates.'],
+  [/Upload the completed screening exercise slip after payment\. Keep your Remita payment record for your reference\./i, 'Send the completed slip for checking. Keep your payment record for your reference.'],
+  [/^Use a clear copy that shows/i, 'Send a clear copy for checking. It should show'],
+  [/^Your face must be clearly visible/i, 'Send a copy for checking. Your face must be clearly visible'],
+  [/\bresubmission requested\b/gi, 'clearer copy requested'],
+  [/\bresubmit\b/gi, 'send a clearer copy'],
+  [/^Submit (?:your )?/i, 'Check your '],
+  [/^Upload (?:your )?/i, 'Check your '],
+  [/\bsubmitted\b/gi, 'sent'],
+  [/\bsubmit\b/gi, 'send'],
+]
+
+function checkLanguage(value: string): string
+function checkLanguage(value: string | null): string | null
+function checkLanguage(value: string | null | undefined): string | null | undefined {
+  if (!value) return value
+  return checkLanguageReplacements.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), value)
+}
+
 export const getRequirements = cache(async (userId: string): Promise<Requirement[]> => {
   const supabase = await createClient()
   const [{ data: definitions, error }, { data: states }, { data: documents }] = await Promise.all([
@@ -23,14 +56,14 @@ export const getRequirements = cache(async (userId: string): Promise<Requirement
     return {
       id: definition.id,
       title: definition.title,
-      description: definition.description,
-      guidance: definition.guidance,
+      description: checkLanguage(definition.description),
+      guidance: checkLanguage(definition.guidance),
       accepted: definition.accepted_files,
       submissionType: definition.submission_type,
       amountKobo: definition.amount_kobo,
       responseText: state?.response_text ?? null,
       status: documentStatus ?? state?.status ?? 'not_started',
-      note: state?.note ?? null,
+      note: checkLanguage(state?.note ?? null),
       updatedAt: state?.updated_at ?? definition.updated_at,
       document: document ? { id: document.id, name: document.original_name, status: document.review_status } : null,
     }

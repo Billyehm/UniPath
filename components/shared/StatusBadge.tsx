@@ -11,8 +11,15 @@ const styles: Record<string, string> = {
   urgent: 'bg-rose-50 text-rose-700 ring-rose-600/20',
 }
 
+const labels: Record<string, string> = {
+  pending: 'Checking',
+  approved: 'Checked OK',
+  rejected: 'Not correct',
+  resubmission_requested: 'Send clearer copy',
+}
+
 export default function StatusBadge({ value }: { value: string }) {
-  return <span className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-bold capitalize ring-1 ring-inset ${styles[value] ?? styles.normal}`}>
-    {value.replaceAll('_', ' ')}
+  return <span className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${styles[value] ?? styles.normal}`}>
+    {labels[value] ?? value.replaceAll('_', ' ')}
   </span>
 }

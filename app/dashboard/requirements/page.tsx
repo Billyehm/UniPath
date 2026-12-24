@@ -5,5 +5,5 @@ import { getRequirements } from '@/lib/data/application'
 export default async function RequirementsPage() {
   const user = await requireUser()
   const requirements = await getRequirements(user.id)
-  return <div className="page-stack"><section className="page-intro"><div><p className="eyebrow-dark">Your checklist</p><h2>Do these one by one.</h2><p className="helper-note page-helper">Action needed: your turn. Processing: checking. Completed: done.</p></div></section><RequirementsBrowser requirements={requirements} /></div>
+  return <div className="page-stack"><section className="page-intro"><div><p className="eyebrow-dark">Your checklist</p><h2>Do these one by one.</h2><p className="helper-note page-helper">Check this: your turn. Checking: UniPath is confirming it is correct. Checked OK: correct and okay to use.</p></div></section><RequirementsBrowser requirements={requirements} /></div>
 }
