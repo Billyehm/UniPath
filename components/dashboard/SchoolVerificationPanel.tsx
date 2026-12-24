@@ -212,7 +212,6 @@ export default function SchoolVerificationPanel() {
           <p className="eyebrow-dark">Stage 2 of 2 · School verification</p>
           <h2>Verify your school</h2>
           <p className="helper-note">
-            This stops one person opening a fake school account to get school pricing.
             UniPath checks the documents before students can be added. This is a UniPath
             review, not automatic government verification.
           </p>
