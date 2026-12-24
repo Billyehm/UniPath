@@ -20,9 +20,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
       (!user.schoolVerificationSchemaNeeded && user.schoolVerificationStatus !== 'approved'))
   if (schoolBlocked) {
     const pathname = (await headers()).get('x-pathname') || ''
-    const allowed = pathname === '/dashboard/school/setup' || pathname === '/dashboard/profile' || pathname === '/dashboard/settings' || pathname === '/dashboard/messages' || pathname === '/dashboard/support' || pathname.startsWith('/dashboard/support/')
+    const allowed = pathname === '/dashboard/school/setup' || pathname === '/dashboard/profile' || pathname === '/dashboard/settings' || pathname === '/dashboard/messages' || pathname === '/dashboard/notifications' || pathname === '/dashboard/support' || pathname.startsWith('/dashboard/support/')
     if (pathname && !allowed) redirect('/dashboard/school/setup')
   }
   const unreadNotifications = await getUnreadNotificationCount(user.id)
-  return <><SessionWatchdog /><DashboardShell name={user.displayName} secondaryLabel={user.secondaryLabel} avatarUrl={user.avatarUrl} unreadNotifications={unreadNotifications} isSchool={user.isSchool}>{children}</DashboardShell></>
+  return <><SessionWatchdog /><DashboardShell name={user.displayName} secondaryLabel={user.secondaryLabel} avatarUrl={user.avatarUrl} unreadNotifications={unreadNotifications} isSchool={user.isSchool} schoolBlocked={schoolBlocked}>{children}</DashboardShell></>
 }

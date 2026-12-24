@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronRight, CircleHelp, Settings, X } from 'lucide-react'
 import LogoutButton from '@/components/dashboard/LogoutButton'
-import { isNavActive, schoolNav, showsUnreadBadge, studentNavGroups } from '@/components/dashboard/nav-items'
+import { blockedSchoolNav, isNavActive, schoolNav, showsUnreadBadge, studentNavGroups } from '@/components/dashboard/nav-items'
 import type { NavItem } from '@/components/dashboard/nav-items'
 
 function DrawerLink({ item, pathname, unreadNotifications, onClose }: { item: NavItem; pathname: string; unreadNotifications: number; onClose: () => void }) {
@@ -22,7 +22,7 @@ function DrawerLink({ item, pathname, unreadNotifications, onClose }: { item: Na
 
 /* Right-side popup menu. Replaces the old fixed left sidebar: the interior
    shell is now a top header, and this panel carries the full navigation. */
-export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool }: { open: boolean; onClose: () => void; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
+export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { open: boolean; onClose: () => void; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
   const pathname = usePathname()
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -63,7 +63,7 @@ export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl
         <nav className="up-menu-nav no-scrollbar" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
           {isSchool ? (
             <div className="up-menu-group">
-              {schoolNav.map((item) => <DrawerLink key={item.href} item={item} pathname={pathname} unreadNotifications={unreadNotifications} onClose={onClose} />)}
+              {(schoolBlocked ? blockedSchoolNav : schoolNav).map((item) => <DrawerLink key={item.href} item={item} pathname={pathname} unreadNotifications={unreadNotifications} onClose={onClose} />)}
             </div>
           ) : studentNavGroups.map((group) => (
             <div className="up-menu-group" key={group.label}>

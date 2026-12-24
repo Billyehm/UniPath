@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import type { Database } from '@/lib/database.types'
 import { isSupabaseConfigured, getSupabaseEnv } from '@/lib/supabase/env'
+import { isSchemaMissingError, schoolRowToProfile } from '@/lib/school-profile'
 
 const authRoutes = ['/dashboard', '/admin', '/operations']
 
@@ -68,6 +69,60 @@ export async function updateSession(request: NextRequest) {
         sameSite: 'lax',
       })
     }
+  }
+
+
+  // School gate, enforced here on every request (including client-side
+  // navigation, where the dashboard layout does not re-run). A school that
+  // has not finished profile setup and verification can only open setup,
+  // profile, notifications, support, messages and settings. Clicking top
+  // navigation or refreshing must not let it into the Student Dashboard.
+  const schoolAllowedPaths = ['/dashboard/school/setup', '/dashboard/profile', '/dashboard/settings', '/dashboard/messages', '/dashboard/notifications']
+  const isDashboardPath = pathname === '/dashboard' || pathname.startsWith('/dashboard/')
+  const isSchoolAllowedPath = schoolAllowedPaths.includes(pathname) || pathname === '/dashboard/support' || pathname.startsWith('/dashboard/support/')
+  if (userId && isDashboardPath && !isSchoolAllowedPath) {
+    const redirectTo = (destinationPath: string) => {
+      const destination = request.nextUrl.clone()
+      destination.pathname = destinationPath
+      destination.search = ''
+      const redirect = NextResponse.redirect(destination)
+      response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+      return redirect
+    }
+    const { data: account, error: accountError } = await supabase
+      .from('users')
+      .select('role,account_type')
+      .eq('id', userId)
+      .maybeSingle()
+    if (!accountError) {
+      const role = account?.role
+      if (role !== 'admin' && role !== 'support_agent') {
+        if (!account || !account.account_type) return redirectTo('/auth/account-type')
+        if (account.account_type === 'school') {
+          const { data: membership } = await supabase
+            .from('school_members')
+            .select('school_id')
+            .eq('user_id', userId)
+            .maybeSingle()
+          if (!membership?.school_id) return redirectTo('/dashboard/school/setup')
+          const extended = await supabase
+            .from('schools')
+            .select('name,address,city,state,contact_name,contact_phone,verification_status')
+            .eq('id', membership.school_id)
+            .maybeSingle()
+          if (!extended.error && extended.data) {
+            const profile = schoolRowToProfile(extended.data as Record<string, unknown>)
+            const verificationStatus = typeof extended.data.verification_status === 'string' ? extended.data.verification_status : 'not_submitted'
+            if (!profile.complete || verificationStatus !== 'approved') return redirectTo('/dashboard/school/setup')
+          } else if (extended.error && isSchemaMissingError(extended.error)) {
+            // Profile/verification columns not migrated yet: do not lock out.
+          }
+          // Unexpected read errors fail open here; the layout check and the
+          // school APIs still enforce the gate on full loads and writes.
+        }
+      }
+    }
+    // account_type column missing (pre-migration) also fails open, as before.
   }
 
   if (userId && (pathname.startsWith('/admin') || pathname.startsWith('/operations'))) {

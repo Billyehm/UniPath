@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from 'react'
 import { Building2, Check, CreditCard, Download, FileUp, Trash2, UserPlus } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import Toast from '@/components/Toast'
 
 type Student = { id: string; email: string; full_name: string | null; user_id: string | null; status: string }
@@ -49,6 +50,7 @@ function statusLabel(status: string) {
 }
 
 export default function SchoolPanel() {
+  const router = useRouter()
   const [summary, setSummary] = useState<Summary | null>(null)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -66,6 +68,7 @@ export default function SchoolPanel() {
     const result = await response.json().catch(() => ({}))
     setLoading(false)
     if (!response.ok) {
+      if (result.setupRequired || result.verificationRequired) { router.replace('/dashboard/school/setup'); return }
       setError(result.error || 'Unable to load student dashboard.')
       return
     }
@@ -91,6 +94,7 @@ export default function SchoolPanel() {
     const result = await response.json().catch(() => ({}))
     setBusy(false)
     if (!response.ok) {
+      if (result.setupRequired || result.verificationRequired) { router.replace('/dashboard/school/setup'); return }
       setError(result.error || 'Unable to create school.')
       return
     }

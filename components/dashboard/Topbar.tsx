@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, GraduationCap, Home, Menu, Newspaper, Route, School, Search, UserRound } from 'lucide-react'
+import { Bell, CircleHelp, GraduationCap, Home, Menu, Newspaper, Route, School, Search, Settings, ShieldCheck, UserRound } from 'lucide-react'
 import Logo from '@/components/Logo'
-import { isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboard/nav-items'
+import { blockedSchoolNav, isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboard/nav-items'
 
 const titles: Record<string, string> = {
   '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
@@ -12,12 +12,19 @@ const titles: Record<string, string> = {
   '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Profile', '/dashboard/school/setup': 'School Setup', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment', '/dashboard/accredited-centres': 'Accredited Centres',
 }
 
-export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool }: { onMenu: () => void; menuOpen: boolean; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
+export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { onMenu: () => void; menuOpen: boolean; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
   const pathname = usePathname()
   const title = titles[pathname] ?? (pathname.startsWith('/dashboard/documents/') ? 'Document Upload' : pathname.startsWith('/dashboard/requirements/') ? 'Requirement Details' : pathname.startsWith('/dashboard/institutions/') ? 'Institution Details' : 'UniPath')
-  const primary = isSchool ? schoolNav : studentPrimaryNav
+  const primary = isSchool ? (schoolBlocked ? blockedSchoolNav : schoolNav) : studentPrimaryNav
   const initials = name.split(/\s+/).filter(Boolean).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'UP'
-  const quick = isSchool
+  const quick = isSchool && schoolBlocked
+    ? [
+        { href: '/dashboard/school/setup', label: 'Setup', icon: ShieldCheck },
+        { href: '/dashboard/profile', label: 'Profile', icon: UserRound },
+        { href: '/dashboard/support', label: 'Support', icon: CircleHelp },
+        { href: '/dashboard/settings', label: 'Settings', icon: Settings },
+      ]
+    : isSchool
     ? [
         { href: '/dashboard/school', label: 'Students', icon: School },
         { href: '/dashboard/institutions', label: 'Institutions', icon: GraduationCap },
@@ -34,7 +41,7 @@ export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarU
     <>
       <header className="adm-topbar up-header">
         <div className="up-header-inner">
-          <Link href={isSchool ? '/dashboard/school' : '/dashboard'} className="up-brand" aria-label="UniPath home">
+          <Link href={isSchool ? (schoolBlocked ? '/dashboard/school/setup' : '/dashboard/school') : '/dashboard'} className="up-brand" aria-label="UniPath home">
             <Logo variant="light" className="h-10 w-auto" />
           </Link>
           <nav className="up-primary-nav" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
@@ -43,7 +50,7 @@ export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarU
             ))}
           </nav>
           <div className="up-header-actions">
-            <Link href="/dashboard/institutions" className="up-search-pill"><Search aria-hidden="true" /><span>Search institutions</span></Link>
+            {!schoolBlocked && <Link href="/dashboard/institutions" className="up-search-pill"><Search aria-hidden="true" /><span>Search institutions</span></Link>}
             <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications"><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
             <Link href="/dashboard/profile" className="up-avatar-link" aria-label={`${name}, ${isSchool ? 'school' : 'student'} profile`}>
               <span className="avatar avatar-small">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : initials}</span>
