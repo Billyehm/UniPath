@@ -1,9 +1,11 @@
 import { Check } from 'lucide-react'
 import SchoolPanel from '@/components/dashboard/SchoolPanel'
+import { redirect } from 'next/navigation'
 import { requireUser } from '@/lib/auth'
 
 export default async function SchoolPage({ searchParams }: { searchParams: Promise<{ profile?: string }> }) {
   const user = await requireUser()
+  if (!user.isSchool) redirect('/dashboard')
   const params = await searchParams
   return (
     <div className="page-stack narrow-page">

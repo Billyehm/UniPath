@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
 import { guidedStages } from '@/lib/guided-journey'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { canUseSchoolAccount } from '@/lib/account-type'
 import { schoolProfileGate } from '@/lib/school-profile'
 
 export const dynamic = 'force-dynamic'
@@ -10,11 +11,16 @@ export async function GET() {
   const { user } = await getApiUser()
   if (!user) return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
   const admin = createAdminClient()
+  if (!(await canUseSchoolAccount(admin, user.id))) {
+    return NextResponse.json({ error: 'School account required' }, { status: 403 })
+  }
   const { data: membership } = await admin.from('school_members').select('school_id').eq('user_id', user.id).maybeSingle()
   if (!membership) return NextResponse.json({ error: 'School account required' }, { status: 403 })
   const gate = await schoolProfileGate(admin, membership.school_id)
   if (gate.blocked) {
-    return NextResponse.json({ error: 'Complete your school profile before using Analysis.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
+    return NextResponse.json(gate.verificationBlocked && !gate.profileBlocked
+      ? { error: 'Verify your school before using Analysis. UniPath must approve your school documents first.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
+      : { error: 'Complete your school profile before using Analysis.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
   }
 
   const { data: roster } = await admin.from('school_students')

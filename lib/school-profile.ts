@@ -16,6 +16,8 @@ export type SchoolProfile = {
   profileCompletedAt: string | null
   complete: boolean
   schemaNeeded: boolean
+  verificationStatus: string | null
+  verificationSchemaNeeded: boolean
   role: string | null
   canEdit: boolean
 }
@@ -72,6 +74,8 @@ export function schoolRowToProfile(row: SchoolRow, fallback: Partial<SchoolProfi
     profileCompletedAt: typeof row?.profile_completed_at === 'string' ? row.profile_completed_at : fallback.profileCompletedAt ?? null,
     complete: false,
     schemaNeeded,
+    verificationStatus: typeof row?.verification_status === 'string' ? row.verification_status : fallback.verificationStatus ?? null,
+    verificationSchemaNeeded: fallback.verificationSchemaNeeded ?? false,
     role: fallback.role ?? null,
     canEdit: fallback.canEdit ?? true,
   }
@@ -91,21 +95,47 @@ export function metadataSchoolFallback(metadata: Record<string, unknown> | undef
 
 type Admin = ReturnType<typeof createAdminClient>
 
-export async function fetchSchoolProfileById(admin: Admin, schoolId: string, fallback: Partial<SchoolProfile> = {}) {
-  const extended = await admin.from('schools').select(SCHOOL_PROFILE_COLUMNS).eq('id', schoolId).maybeSingle()
-  if (!extended.error) return schoolRowToProfile(extended.data as SchoolRow, fallback, false)
-  if (!isSchemaMissingError(extended.error)) throw extended.error
-  const basic = await admin.from('schools').select(SCHOOL_BASIC_COLUMNS).eq('id', schoolId).maybeSingle()
-  if (basic.error) throw basic.error
-  return schoolRowToProfile(basic.data as SchoolRow, fallback, true)
+export async function fetchVerificationState(
+  client: { from: (table: string) => any },
+  schoolId: string,
+): Promise<{ verificationStatus: string | null; verificationSchemaNeeded: boolean }> {
+  const { data, error } = await client.from('schools').select('verification_status').eq('id', schoolId).maybeSingle()
+  if (error) {
+    // Before the verification migration runs, never hard-lock a school out.
+    return { verificationStatus: null, verificationSchemaNeeded: true }
+  }
+  return {
+    verificationStatus: typeof data?.verification_status === 'string' ? data.verification_status : 'not_submitted',
+    verificationSchemaNeeded: false,
+  }
 }
 
-export async function getSchoolProfileForUser(admin: Admin, user: { id: string; email: string }, metadata?: Record<string, unknown>) {
+export async function fetchSchoolProfileById(admin: Admin, schoolId: string, fallback: Partial<SchoolProfile> = {}) {
+  const extended = await admin.from('schools').select(SCHOOL_PROFILE_COLUMNS).eq('id', schoolId).maybeSingle()
+  let profile: SchoolProfile
+  if (!extended.error) {
+    profile = schoolRowToProfile(extended.data as SchoolRow, fallback, false)
+  } else if (isSchemaMissingError(extended.error)) {
+    const basic = await admin.from('schools').select(SCHOOL_BASIC_COLUMNS).eq('id', schoolId).maybeSingle()
+    if (basic.error) throw basic.error
+    profile = schoolRowToProfile(basic.data as SchoolRow, fallback, true)
+  } else {
+    throw extended.error
+  }
+  const verification = await fetchVerificationState(admin, schoolId)
+  profile.verificationStatus = verification.verificationStatus
+  profile.verificationSchemaNeeded = verification.verificationSchemaNeeded
+  return profile
+}
+
+export async function getSchoolProfileForUser(admin: Admin, user: { id: string; email: string }, metadata?: Record<string, unknown>, accountType?: string | null) {
   const fallback = metadataSchoolFallback(metadata, user.email)
   const { data: membership, error } = await admin.from('school_members').select('school_id,role').eq('user_id', user.id).maybeSingle()
   if (error) throw error
   if (!membership) {
-    if (metadata?.account_type !== 'school') return null
+    // A user converted to 'school' in public.users may have no workspace or
+    // school signup metadata yet; the setup form creates it on save.
+    if (metadata?.account_type !== 'school' && accountType !== 'school') return null
     const profile = schoolRowToProfile(null, { ...fallback, role: 'owner', canEdit: true })
     return profile
   }
@@ -115,11 +145,19 @@ export async function getSchoolProfileForUser(admin: Admin, user: { id: string; 
 
 export async function schoolProfileGate(admin: Admin, schoolId: string) {
   const profile = await fetchSchoolProfileById(admin, schoolId)
+  const profileBlocked = !profile.schemaNeeded && !profile.complete
+  // Full school use needs BOTH a complete profile and approved verification.
+  // Do not lock schools out before either migration has run live.
+  const verificationBlocked =
+    !profile.verificationSchemaNeeded && profile.verificationStatus !== 'approved'
   return {
     profile,
     schemaNeeded: profile.schemaNeeded,
     complete: profile.complete,
-    // Do not lock schools out before the profile migration has run live.
-    blocked: !profile.schemaNeeded && !profile.complete,
+    profileBlocked,
+    verificationStatus: profile.verificationStatus,
+    verificationSchemaNeeded: profile.verificationSchemaNeeded,
+    verificationBlocked,
+    blocked: profileBlocked || verificationBlocked,
   }
 }

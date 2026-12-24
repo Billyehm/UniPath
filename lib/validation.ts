@@ -129,7 +129,7 @@ export const schoolProfileSchema = z.object({
   contactName: z.string().trim().min(2, 'Enter the contact person.').max(120),
   contactPhone: nigerianPhoneSchema,
   whatsapp: z.union([z.literal(''), nigerianPhoneSchema]).optional().default(''),
-  schoolType: z.enum(['', 'public', 'private', 'other']).optional().default(''),
+  schoolType: z.enum(['', 'public', 'private', 'faith', 'community', 'other']).optional().default(''),
   website: z.string().trim().max(240).optional().default('').transform((value) => {
     if (!value) return ''
     return /^https?:\/\//i.test(value) ? value : `https://${value}`

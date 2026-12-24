@@ -4,6 +4,7 @@ import { getApiUser } from '@/lib/api-auth'
 import { ensureReferralCode } from '@/lib/referrals'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { schoolPaySchema, zodErrorMessage } from '@/lib/validation'
+import { canUseSchoolAccount } from '@/lib/account-type'
 import { schoolProfileGate } from '@/lib/school-profile'
 
 export async function POST(request: Request) {
@@ -18,12 +19,17 @@ export async function POST(request: Request) {
 
   const admin = createAdminClient()
   try {
+    if (!(await canUseSchoolAccount(admin, user.id))) {
+      return NextResponse.json({ error: 'School account required.' }, { status: 403 })
+    }
     const { data: member } = await admin.from('school_members').select('role')
       .eq('school_id', parsed.data.schoolId).eq('user_id', user.id).maybeSingle()
     if (!member) return NextResponse.json({ error: 'School access required.' }, { status: 403 })
     const gate = await schoolProfileGate(admin, parsed.data.schoolId)
     if (gate.blocked) {
-      return NextResponse.json({ error: 'Complete your school profile before school payment.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
+      return NextResponse.json(gate.verificationBlocked && !gate.profileBlocked
+        ? { error: 'Verify your school before school payment. UniPath must approve your school documents first.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
+        : { error: 'Complete your school profile before school payment.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
     }
 
     const [{ data: school }, { data: students }] = await Promise.all([

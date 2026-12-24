@@ -1,6 +1,9 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type AppRole = 'admin' | 'support_agent' | 'applicant'
+/** public.users.account_type — blank (null) means the user must choose on next login. */
+export type AccountType = 'student' | 'school'
+export type SchoolVerificationStatus = 'not_submitted' | 'pending_review' | 'approved' | 'rejected' | 'needs_more_info'
 export type TicketStatus = 'open' | 'pending' | 'resolved'
 export type TicketPriority = 'low' | 'normal' | 'high' | 'urgent'
 export type ReviewStatus = 'pending' | 'approved' | 'rejected' | 'resubmission_requested'
@@ -27,9 +30,9 @@ export interface Database {
         Relationships: []
       }
       users: {
-        Row: { id: string; email: string; role: AppRole; is_active: boolean; created_at: string; updated_at: string }
-        Insert: { id: string; email: string; role?: AppRole; is_active?: boolean; created_at?: string; updated_at?: string }
-        Update: { email?: string; role?: AppRole; is_active?: boolean; updated_at?: string }
+        Row: { id: string; email: string; role: AppRole; account_type: AccountType | null; is_active: boolean; created_at: string; updated_at: string }
+        Insert: { id: string; email: string; role?: AppRole; account_type?: AccountType | null; is_active?: boolean; created_at?: string; updated_at?: string }
+        Update: { email?: string; role?: AppRole; account_type?: AccountType | null; is_active?: boolean; updated_at?: string }
         Relationships: []
       }
       user_profiles: {
@@ -177,9 +180,15 @@ export interface Database {
         Relationships: Relationship[]
       }
       schools: {
-        Row: { id: string; name: string; contact_email: string; contact_phone: string | null; state: string | null; address: string | null; city: string | null; contact_name: string | null; whatsapp: string | null; school_type: string | null; website: string | null; estimated_final_year_students: number | null; profile_completed_at: string | null; price_per_student_kobo: number; status: string; created_at: string; updated_at: string }
-        Insert: { id?: string; name: string; contact_email: string; contact_phone?: string | null; state?: string | null; address?: string | null; city?: string | null; contact_name?: string | null; whatsapp?: string | null; school_type?: string | null; website?: string | null; estimated_final_year_students?: number | null; profile_completed_at?: string | null; price_per_student_kobo?: number; status?: string; created_at?: string; updated_at?: string }
-        Update: { name?: string; contact_email?: string; contact_phone?: string | null; state?: string | null; address?: string | null; city?: string | null; contact_name?: string | null; whatsapp?: string | null; school_type?: string | null; website?: string | null; estimated_final_year_students?: number | null; profile_completed_at?: string | null; price_per_student_kobo?: number; status?: string; updated_at?: string }
+        Row: { id: string; name: string; contact_email: string; contact_phone: string | null; state: string | null; address: string | null; city: string | null; contact_name: string | null; whatsapp: string | null; school_type: string | null; website: string | null; estimated_final_year_students: number | null; profile_completed_at: string | null; verification_status: SchoolVerificationStatus; verification_reviewed_at: string | null; verification_review_note: string | null; price_per_student_kobo: number; status: string; created_at: string; updated_at: string }
+        Insert: { id?: string; name: string; contact_email: string; contact_phone?: string | null; state?: string | null; address?: string | null; city?: string | null; contact_name?: string | null; whatsapp?: string | null; school_type?: string | null; website?: string | null; estimated_final_year_students?: number | null; profile_completed_at?: string | null; verification_status?: SchoolVerificationStatus; verification_reviewed_at?: string | null; verification_review_note?: string | null; price_per_student_kobo?: number; status?: string; created_at?: string; updated_at?: string }
+        Update: { name?: string; contact_email?: string; contact_phone?: string | null; state?: string | null; address?: string | null; city?: string | null; contact_name?: string | null; whatsapp?: string | null; school_type?: string | null; website?: string | null; estimated_final_year_students?: number | null; profile_completed_at?: string | null; verification_status?: SchoolVerificationStatus; verification_reviewed_at?: string | null; verification_review_note?: string | null; price_per_student_kobo?: number; status?: string; updated_at?: string }
+        Relationships: Relationship[]
+      }
+      school_verifications: {
+        Row: { id: string; school_id: string; submitted_by: string | null; ownership_type: string; approval_number: string | null; issuing_body: string | null; approval_expiry_date: string | null; cac_number: string | null; waec_centre_number: string | null; neco_centre_number: string | null; state_school_code: string | null; napps_id: string | null; notes: string | null; documents: Json; status: string; review_note: string | null; review_checklist: Json; reviewed_by: string | null; reviewed_at: string | null; created_at: string; updated_at: string }
+        Insert: { id?: string; school_id: string; submitted_by?: string | null; ownership_type: string; approval_number?: string | null; issuing_body?: string | null; approval_expiry_date?: string | null; cac_number?: string | null; waec_centre_number?: string | null; neco_centre_number?: string | null; state_school_code?: string | null; napps_id?: string | null; notes?: string | null; documents?: Json; status?: string; review_note?: string | null; review_checklist?: Json; reviewed_by?: string | null; reviewed_at?: string | null; created_at?: string; updated_at?: string }
+        Update: { ownership_type?: string; approval_number?: string | null; issuing_body?: string | null; approval_expiry_date?: string | null; cac_number?: string | null; waec_centre_number?: string | null; neco_centre_number?: string | null; state_school_code?: string | null; napps_id?: string | null; notes?: string | null; documents?: Json; status?: string; review_note?: string | null; review_checklist?: Json; reviewed_by?: string | null; reviewed_at?: string | null; updated_at?: string }
         Relationships: Relationship[]
       }
       school_members: {

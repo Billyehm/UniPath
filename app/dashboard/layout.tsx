@@ -10,9 +10,15 @@ export const dynamic = 'force-dynamic'
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser()
-  if (user.role === 'admin') redirect('/admin')
-  if (user.role === 'support_agent') redirect('/admin/support')
-  if (user.isSchool && !user.schoolProfileComplete && !user.schoolSchemaNeeded) {
+  if (user.staffRole === 'admin' || user.role === 'admin') redirect('/admin')
+  if (user.staffRole === 'support_agent' || user.role === 'support_agent') redirect('/admin/support')
+  // Blank account_type in the database: choose Student or School first.
+  if (user.needsAccountType) redirect('/auth/account-type')
+  const schoolBlocked =
+    user.isSchool &&
+    ((!user.schoolProfileComplete && !user.schoolSchemaNeeded) ||
+      (!user.schoolVerificationSchemaNeeded && user.schoolVerificationStatus !== 'approved'))
+  if (schoolBlocked) {
     const pathname = (await headers()).get('x-pathname') || ''
     const allowed = pathname === '/dashboard/school/setup' || pathname === '/dashboard/profile' || pathname === '/dashboard/settings' || pathname === '/dashboard/messages' || pathname === '/dashboard/support' || pathname.startsWith('/dashboard/support/')
     if (pathname && !allowed) redirect('/dashboard/school/setup')

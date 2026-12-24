@@ -1548,3 +1548,65 @@ img, video { max-width: 100%; }
   .otp-box { transition: none; }
   .otp-box:focus { transform: none; }
 }
+
+/* Student / School chooser (blank public.users.account_type) */
+.account-type-shell { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 28px 18px 40px; background: var(--adm-canvas); color: var(--adm-text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.account-type-wrap { width: min(100%, 680px); }
+.account-type-brand { display: inline-flex; margin-bottom: 34px; }
+.account-type-wrap h1 { margin: 7px 0 10px; font-size: clamp(30px, 6vw, 42px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; }
+.account-type-helper { margin: 0 0 24px; color: var(--adm-muted); font-size: 15px; line-height: 1.55; }
+.account-type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.account-type-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 190px; padding: 22px; border: 1px solid var(--adm-border); border-radius: 22px; background: var(--adm-panel); color: var(--adm-text); text-align: left; box-shadow: var(--adm-shadow); cursor: pointer; transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease; font: inherit; }
+.account-type-card:hover { border-color: #8ea992; }
+.account-type-card:active { transform: scale(.98); }
+.account-type-card:focus-visible { outline: 3px solid rgba(84,114,93,.45); outline-offset: 2px; }
+.account-type-card:disabled { opacity: .65; cursor: wait; }
+.account-type-card-icon { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 16px; background: var(--adm-forest); color: var(--adm-lime); }
+.account-type-card-icon svg { width: 26px; height: 26px; }
+.account-type-card strong { font-size: 22px; letter-spacing: -.02em; }
+.account-type-card small { color: var(--adm-muted); font-size: 14px; line-height: 1.5; }
+.account-type-card-action { margin-top: auto; font-size: 14px; font-weight: 800; color: #31583b; }
+.account-type-note { margin: 18px 0 0; color: var(--adm-muted); font-size: 13px; line-height: 1.55; }
+.account-type-error { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--adm-danger-bg); color: var(--adm-danger); font-size: 14px; font-weight: 650; }
+.account-type-signout { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; padding: 10px 4px; border: 0; background: transparent; color: var(--adm-muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .12s ease; }
+.account-type-signout:active { transform: scale(.97); }
+.account-type-signout svg { width: 16px; height: 16px; }
+@media (max-width: 560px) {
+  .account-type-cards { grid-template-columns: 1fr; }
+  .account-type-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-type-card, .account-type-signout { transition: none; }
+}
+
+/* School verification (stage 2) */
+.school-ownership-toggle { margin: 10px 0; }
+.school-ownership-toggle.public .account-type-thumb { transform: translateX(calc(100% + 4px)); }
+.school-verification-choice-label { font-size: 15px; font-weight: 800; color: var(--adm-text); }
+.school-requirements-box { padding: 16px; border: 1px solid var(--adm-border); border-radius: 16px; background: var(--adm-soft); }
+.school-requirements-box strong { font-size: 15px; }
+.school-requirements-box ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.school-requirements-box li { display: flex; gap: 8px; align-items: flex-start; color: #3f4f44; font-size: 14px; line-height: 1.5; }
+.school-requirements-box li svg { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; color: #31583b; }
+.school-verification-state { display: flex; gap: 14px; padding: 18px; border-radius: 16px; margin-bottom: 18px; }
+.school-verification-state > svg { width: 28px; height: 28px; flex-shrink: 0; }
+.school-verification-state.approved { background: var(--adm-lime-soft); color: var(--adm-forest); }
+.school-verification-state.pending { background: var(--adm-warning-bg); color: #7a4a12; }
+.school-verification-state.attention { background: var(--adm-danger-bg); color: #7c2d28; }
+.school-verification-state strong { font-size: 16px; }
+.school-verification-state .adm-button { margin-top: 10px; }
+.school-verification-docs { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.school-verification-docs li { display: flex; gap: 8px; align-items: flex-start; }
+.school-verification-docs svg { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.school-upload-field > span:first-child { font-weight: 700; }
+.required-label { color: #a63c36; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.school-upload-box { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 14px; border: 1.5px dashed #b9c8b4; border-radius: 14px; background: white; color: #465248; font-size: 14px; font-weight: 650; cursor: pointer; transition: transform .12s ease, border-color .15s ease; }
+.school-upload-box:hover { border-color: #6c8d75; }
+.school-upload-box:active { transform: scale(.99); }
+.school-upload-box svg { width: 20px; height: 20px; flex-shrink: 0; color: #31583b; }
+.school-upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.school-verification-form textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--adm-border); border-radius: 10px; outline: 0; background: white; color: var(--adm-text); font: inherit; font-size: 14px; resize: vertical; }
+.school-verification-form textarea:focus { border-color: #6c8d75; box-shadow: 0 0 0 3px rgba(84,114,93,.1); }
+@media (prefers-reduced-motion: reduce) {
+  .school-upload-box { transition: none; }
+}

@@ -88,6 +88,14 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
       setMessage(result.message || 'Basic school details saved.')
       return
     }
+    const verificationStatus = result.profile?.verificationStatus ?? result.verificationStatus
+    const verificationSchemaNeeded = result.profile?.verificationSchemaNeeded ?? result.verificationSchemaNeeded
+    if (!verificationSchemaNeeded && verificationStatus && verificationStatus !== 'approved') {
+      setMessage('School profile complete. Next, verify your school so you can add students.')
+      router.push('/dashboard/school/setup?stage=verify')
+      router.refresh()
+      return
+    }
     setMessage('School profile complete.')
     router.push('/dashboard/school?profile=complete')
     router.refresh()
@@ -123,13 +131,21 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
             {profile.website && <p><Building2 aria-hidden="true" /><span><a href={profile.website} target="_blank" rel="noreferrer">{profile.website.replace(/^https?:\/\//, '')}</a></span></p>}
           </div>
 
+          {!profile.verificationSchemaNeeded && (
+            <p className="helper-note school-setup-alert">
+              School verification: <strong>{profile.verificationStatus === 'approved' ? 'Approved' : profile.verificationStatus === 'pending_review' ? 'Under review' : profile.verificationStatus === 'needs_more_info' ? 'More information needed' : profile.verificationStatus === 'rejected' ? 'Not approved' : 'Not submitted'}</strong>.
+              {profile.verificationStatus !== 'approved' ? ' Your Student Dashboard opens after UniPath approves your school documents.' : ' You can add students and give them free passes.'}
+            </p>
+          )}
           {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full school profile saving is waiting for the school profile database update. Your basic school details are safe.</p>}
           {!profile.complete && !profile.schemaNeeded && <p className="helper-note school-setup-alert">Complete the school profile to add students, import your list, pay for free passes and use Analysis.</p>}
           {!profile.canEdit && <p className="helper-note">Only the school owner or admin can edit this profile.</p>}
 
           <div className="school-profile-actions">
             <Link className="adm-button button-primary" href="/dashboard/school/setup?edit=1"><Pencil aria-hidden="true" />{profile.complete ? 'Edit school profile' : 'Complete school profile'}</Link>
-            {profile.complete && <Link className="adm-button" href="/dashboard/school">Student Dashboard</Link>}
+            {profile.complete && (profile.verificationSchemaNeeded || profile.verificationStatus === 'approved'
+              ? <Link className="adm-button" href="/dashboard/school">Student Dashboard</Link>
+              : <Link className="adm-button" href="/dashboard/school/setup?stage=verify">Verify your school</Link>)}
           </div>
           {error && <Toast message={error} onDismiss={() => setError('')} />}
         </section>
@@ -144,7 +160,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
         <div>
           <p className="eyebrow-dark">School setup</p>
           <h2>{profile.complete ? 'Edit your school profile' : 'Set up your school profile'}</h2>
-          <p className="helper-note">Add a few school details once. After this, you can add students and give them free passes.</p>
+          <p className="helper-note">Stage 1 of 2: add a few school details. Stage 2 is school verification. After both, you can add students and give them free passes.</p>
         </div>
         <span className="badge">{doneCount}/{checks.length} done</span>
       </div>
@@ -170,7 +186,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
         <label>Contact phone<input value={form.contactPhone} onChange={(e) => update('contactPhone', e.target.value)} type="tel" autoComplete="tel" placeholder="08012345678" required disabled={!profile.canEdit} /></label>
         <label>School email<input value={profile.contactEmail} readOnly aria-readonly="true" /><small className="helper-note">This is the account email. Students do not see it as the school name.</small></label>
         <label>WhatsApp number <span className="optional-label">Optional</span><input value={form.whatsapp} onChange={(e) => update('whatsapp', e.target.value)} type="tel" autoComplete="tel" placeholder="08012345678" disabled={!profile.canEdit} /></label>
-        <label>School type <span className="optional-label">Optional</span><select value={form.schoolType} onChange={(e) => update('schoolType', e.target.value)} disabled={!profile.canEdit}><option value="">Choose type</option><option value="public">Public</option><option value="private">Private</option><option value="other">Other</option></select></label>
+        <label>School type <span className="optional-label">Optional</span><select value={form.schoolType} onChange={(e) => update('schoolType', e.target.value)} disabled={!profile.canEdit}><option value="">Choose type</option><option value="public">Public (government)</option><option value="private">Private</option><option value="faith">Faith-based</option><option value="community">Community</option><option value="other">Other</option></select></label>
         <label>Estimated final-year students <span className="optional-label">Optional</span><input value={form.estimatedFinalYearStudents} onChange={(e) => update('estimatedFinalYearStudents', e.target.value.replace(/[^\d]/g, ''))} inputMode="numeric" placeholder="e.g. 120" disabled={!profile.canEdit} /></label>
         <label className="school-field-wide">School website <span className="optional-label">Optional</span><input value={form.website} onChange={(e) => update('website', e.target.value)} inputMode="url" placeholder="schoolwebsite.edu.ng" disabled={!profile.canEdit} /></label>
         <button className="adm-button button-primary full-button" disabled={busy || !profile.canEdit} type="submit">{busy ? <><span className="spinner" />Saving…</> : profile.complete ? 'Save school profile' : 'Complete setup and continue'}</button>

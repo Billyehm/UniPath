@@ -87,9 +87,27 @@ export default function AuthPage() {
     if (error || !data.user) { showMessage(error?.message || 'Unable to sign in', 'error'); setLoading(false); return }
     const { data: staff } = await supabase.from('admin_users').select('user_id, roles(name)').eq('user_id', data.user.id).eq('is_active', true).maybeSingle()
     const roleName = (staff?.roles as unknown as { name: string } | null)?.name
-    const { data: schoolMember } = staff ? { data: null } : await supabase.from('school_members').select('school_id').eq('user_id', data.user.id).limit(1).maybeSingle()
     stampSession()
-    window.location.href = staff ? roleName === 'support_agent' ? '/admin/support' : '/admin' : schoolMember || data.user.user_metadata?.account_type === 'school' ? '/dashboard/school/setup' : '/dashboard'
+    if (staff) {
+      window.location.href = roleName === 'support_agent' ? '/admin/support' : '/admin'
+      return
+    }
+    // public.users.account_type is authoritative: school -> school setup,
+    // student -> student dashboard, blank -> Student / School chooser.
+    const { data: accountRow, error: accountError } = await supabase
+      .from('users').select('account_type').eq('id', data.user.id).maybeSingle()
+    if (!accountError) {
+      window.location.href =
+        accountRow?.account_type === 'school'
+          ? '/dashboard/school/setup'
+          : accountRow?.account_type === 'student'
+            ? '/dashboard'
+            : '/auth/account-type'
+      return
+    }
+    // Before the account_type migration runs, keep the old detection.
+    const { data: schoolMember } = await supabase.from('school_members').select('school_id').eq('user_id', data.user.id).limit(1).maybeSingle()
+    window.location.href = schoolMember || data.user.user_metadata?.account_type === 'school' ? '/dashboard/school/setup' : '/dashboard'
   }
 
   return <main className="auth-shell">

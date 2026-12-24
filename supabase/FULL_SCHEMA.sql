@@ -1768,4 +1768,261 @@ alter table public.schools
 create index if not exists schools_profile_completed_idx
   on public.schools (profile_completed_at);
 
+
+-- Editable account kind (student / school / blank = chooser)
+-- Editable account kind: student vs school.
+--
+-- HOW TO CHANGE A USER BY HAND:
+--   Supabase Dashboard -> Table Editor -> public.users -> account_type
+--   Allowed values: 'student', 'school', or blank (NULL).
+--   - 'student' -> the user enters UniPath as a student on next login/refresh.
+--   - 'school'  -> the user enters the school flow (profile setup first if
+--                  incomplete), even without school signup metadata.
+--   - blank     -> on next login the user is shown the Student / School
+--                  chooser and must pick one before using the dashboard.
+-- Staff access is separate: public.users.role (admin/support_agent) and
+-- public.admin_users still control admin/support routing, so staff rows
+-- keep account_type blank.
+
+alter table public.users
+  add column if not exists account_type text;
+
+comment on column public.users.account_type is
+  'Account kind: student, school, or NULL (blank = user must choose Student or School on next login). Editable in Table Editor to convert a user between student and school. Staff routing stays in role/admin_users.';
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'users_account_type_check'
+      and conrelid = 'public.users'::regclass
+  ) then
+    alter table public.users
+      add constraint users_account_type_check
+      check (account_type is null or account_type in ('student', 'school'));
+  end if;
+end $$;
+
+create index if not exists users_account_type_idx
+  on public.users (account_type);
+
+-- Backfill only where the kind is already known. Anything still blank after
+-- this is a manual/unknown account and will get the Student / School chooser.
+-- Staff (role admin/support_agent or an active admin_users row) stay blank.
+
+-- 1) Anyone already in a school workspace is a school account.
+update public.users u
+set account_type = 'school', updated_at = now()
+where u.account_type is null
+  and u.role = 'applicant'
+  and exists (select 1 from public.school_members m where m.user_id = u.id)
+  and not exists (
+    select 1 from public.admin_users a
+    where a.user_id = u.id and a.is_active
+  );
+
+-- 2) Normal signups recorded their choice in auth metadata.
+update public.users u
+set account_type = a.raw_user_meta_data ->> 'account_type', updated_at = now()
+from auth.users a
+where a.id = u.id
+  and u.account_type is null
+  and u.role = 'applicant'
+  and a.raw_user_meta_data ->> 'account_type' in ('student', 'school')
+  and not exists (
+    select 1 from public.admin_users au
+    where au.user_id = u.id and au.is_active
+  );
+
+-- New confirmed signups: copy the chosen kind from signup metadata.
+-- No metadata choice -> NULL, so the chooser appears on first login.
+-- A value already set by hand in the table is never overwritten.
+create or replace function public.create_confirmed_auth_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.email_confirmed_at is null then
+    return new;
+  end if;
+
+  insert into public.users (id, email, account_type)
+  values (
+    new.id,
+    coalesce(new.email, new.id::text || '@unknown.local'),
+    case
+      when new.raw_user_meta_data ->> 'account_type' in ('student', 'school')
+        then new.raw_user_meta_data ->> 'account_type'
+      else null
+    end
+  )
+  on conflict (id) do update
+  set email = excluded.email,
+      account_type = coalesce(public.users.account_type, excluded.account_type),
+      updated_at = now();
+
+  insert into public.user_profiles (user_id, full_name)
+  values (new.id, coalesce(new.raw_user_meta_data ->> 'full_name', ''))
+  on conflict (user_id) do nothing;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_confirmed on auth.users;
+create trigger on_auth_user_confirmed
+after insert or update of email_confirmed_at on auth.users
+for each row execute function public.create_confirmed_auth_user();
+
+-- Accounts created by hand in Auth (dashboard/SQL) may have no public.users
+-- row yet. Create it now; blank account_type means they get the chooser.
+insert into public.users (id, email, account_type)
+select
+  id,
+  coalesce(email, id::text || '@unknown.local'),
+  case
+    when raw_user_meta_data ->> 'account_type' in ('student', 'school')
+      then raw_user_meta_data ->> 'account_type'
+    else null
+  end
+from auth.users
+where email_confirmed_at is not null
+on conflict (id) do nothing;
+
+insert into public.user_profiles (user_id, full_name)
+select id, coalesce(raw_user_meta_data ->> 'full_name', '')
+from auth.users
+where email_confirmed_at is not null
+on conflict (user_id) do nothing;
+
+
+-- School verification gate
+-- School verification: a school account cannot fully use UniPath (add/import
+-- students, pay, Analysis) until UniPath staff approve its documents.
+--
+-- Why: CAC registration alone does not prove a real school, and there is no
+-- single national school number. The strongest proof is the State Ministry
+-- of Education / SUBEB / state quality-assurance approval letter or
+-- certificate of registration for that school at that address, checked by a
+-- person. WAEC/NECO centre numbers and state EMIS codes are supporting
+-- identifiers only. This is a UniPath review, not automatic government
+-- verification.
+--
+-- Current status lives on public.schools.verification_status for gating:
+--   not_submitted | pending_review | approved | rejected | needs_more_info
+-- Every submission/review is kept in public.school_verifications.
+-- Documents live in the PRIVATE 'school-verification' storage bucket and are
+-- only reached through authenticated server APIs (service role + signed URLs).
+
+alter table public.schools
+  add column if not exists verification_status text not null default 'not_submitted',
+  add column if not exists verification_reviewed_at timestamptz,
+  add column if not exists verification_review_note text;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'schools_verification_status_check'
+      and conrelid = 'public.schools'::regclass
+  ) then
+    alter table public.schools
+      add constraint schools_verification_status_check
+      check (verification_status in ('not_submitted', 'pending_review', 'approved', 'rejected', 'needs_more_info'));
+  end if;
+end $$;
+
+-- Ownership types used by verification (public = government).
+alter table public.schools
+  drop constraint if exists schools_school_type_check;
+alter table public.schools
+  add constraint schools_school_type_check
+    check (school_type is null or school_type in ('public', 'private', 'faith', 'community', 'other'));
+
+create index if not exists schools_verification_status_idx
+  on public.schools (verification_status);
+
+create table if not exists public.school_verifications (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id) on delete cascade,
+  submitted_by uuid references public.users(id) on delete set null,
+  ownership_type text not null check (ownership_type in ('public', 'private', 'faith', 'community', 'other')),
+  approval_number text,
+  issuing_body text,
+  approval_expiry_date date,
+  cac_number text,
+  waec_centre_number text,
+  neco_centre_number text,
+  state_school_code text,
+  napps_id text,
+  notes text,
+  -- [{slot, path, name, mime, size, uploaded_at}] in the private bucket.
+  documents jsonb not null default '[]'::jsonb,
+  status text not null default 'pending_review'
+    check (status in ('pending_review', 'approved', 'rejected', 'needs_more_info')),
+  review_note text,
+  review_checklist jsonb not null default '{}'::jsonb,
+  reviewed_by uuid references public.users(id) on delete set null,
+  reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists school_verifications_school_idx
+  on public.school_verifications (school_id, created_at desc);
+create index if not exists school_verifications_status_idx
+  on public.school_verifications (status, created_at);
+create index if not exists school_verifications_cac_idx
+  on public.school_verifications (lower(cac_number)) where cac_number is not null;
+create index if not exists school_verifications_approval_idx
+  on public.school_verifications (lower(approval_number)) where approval_number is not null;
+create index if not exists school_verifications_waec_idx
+  on public.school_verifications (lower(waec_centre_number)) where waec_centre_number is not null;
+create index if not exists school_verifications_neco_idx
+  on public.school_verifications (lower(neco_centre_number)) where neco_centre_number is not null;
+
+drop trigger if exists school_verifications_set_updated_at on public.school_verifications;
+create trigger school_verifications_set_updated_at
+before update on public.school_verifications
+for each row execute function public.set_updated_at();
+
+alter table public.school_verifications enable row level security;
+
+grant select on public.school_verifications to authenticated;
+grant all on public.school_verifications to service_role;
+
+drop policy if exists "school members read own verifications" on public.school_verifications;
+create policy "school members read own verifications"
+on public.school_verifications
+for select to authenticated
+using (
+  public.is_staff()
+  or exists (
+    select 1 from public.school_members m
+    where m.school_id = school_verifications.school_id
+      and m.user_id = (select auth.uid())
+  )
+);
+-- No insert/update/delete policies for authenticated: writes go through the
+-- server APIs with the service role after membership/staff checks.
+
+-- Private document bucket: PDF/JPG/PNG/WebP, max 10MB per file.
+-- No storage policies are created for authenticated users, so documents are
+-- never publicly readable; the APIs upload with the service role and hand
+-- staff short-lived signed URLs.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'school-verification',
+  'school-verification',
+  false,
+  10485760,
+  array['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+)
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
 -- END OF FULL SCHEMA

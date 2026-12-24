@@ -133,6 +133,7 @@ export type StudentDirectoryItem = {
   id: string
   name: string
   email: string
+  accountType: 'student' | 'school' | null
   avatarUrl?: string | null
   applicationNumber: string | null
   active: boolean

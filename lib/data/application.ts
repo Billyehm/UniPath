@@ -1,3 +1,4 @@
+import { isAccountTypeSchemaMissing } from '@/lib/account-type'
 import { createClient } from '@/lib/supabase/server'
 import { cache } from 'react'
 import { listInstitutions, getInstitutionDetail } from '@/lib/institutions-source'
@@ -169,12 +170,20 @@ export const getUnreadNotificationCount = cache(async (userId: string) => {  con
 
 export async function getApplicantAccount(userId: string) {
   const supabase = await createClient()
-  const [{ data: user, error }, { data: profile }, { data: application }] = await Promise.all([
-    supabase.from('users').select('id,email,role,is_active,created_at,updated_at').eq('id', userId).single(),
+  const [extendedUser, { data: profile }, { data: application }] = await Promise.all([
+    supabase.from('users').select('id,email,role,account_type,is_active,created_at,updated_at').eq('id', userId).single(),
     supabase.from('user_profiles').select('user_id,full_name,phone,date_of_birth,application_number,avatar_path,created_at,updated_at').eq('user_id', userId).single(),
     supabase.from('applications').select('id,user_id,jamb_registration_number,state_of_residence,status,payment_status,payment_amount,created_at,updated_at').eq('user_id', userId).maybeSingle(),
   ])
-  if (error) throw error
+  let user = extendedUser.data
+  if (extendedUser.error) {
+    if (!isAccountTypeSchemaMissing(extendedUser.error)) throw extendedUser.error
+    // Pre-migration fallback: account_type column does not exist yet.
+    const basic = await supabase.from('users').select('id,email,role,is_active,created_at,updated_at').eq('id', userId).single()
+    if (basic.error) throw basic.error
+    user = { ...basic.data, account_type: null }
+  }
+  if (!user) throw new Error('Account not found.')
   return { user, profile, application }
 }
 

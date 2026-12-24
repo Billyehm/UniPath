@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { schoolStudentRemoveSchema, schoolStudentsSchema, zodErrorMessage } from '@/lib/validation'
+import { canUseSchoolAccount } from '@/lib/account-type'
 import { schoolProfileGate } from '@/lib/school-profile'
 
 async function requireSchoolMember(admin: ReturnType<typeof createAdminClient>, userId: string, schoolId: string) {
@@ -34,12 +35,17 @@ export async function POST(request: Request) {
 
   const admin = createAdminClient()
   try {
+    if (!(await canUseSchoolAccount(admin, user.id))) {
+      return NextResponse.json({ error: 'School account required.' }, { status: 403 })
+    }
     if (!(await requireSchoolMember(admin, user.id, parsedBody.data.schoolId))) {
       return NextResponse.json({ error: 'School access required.' }, { status: 403 })
     }
     const gate = await schoolProfileGate(admin, parsedBody.data.schoolId)
     if (gate.blocked) {
-      return NextResponse.json({ error: 'Complete your school profile before adding students.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
+      return NextResponse.json(gate.verificationBlocked && !gate.profileBlocked
+        ? { error: 'Verify your school before adding students. UniPath must approve your school documents first.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
+        : { error: 'Complete your school profile before adding students.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
     }
     const { parsed, invalid } = parseStudents(parsedBody.data.students)
     if (!parsed.length) return NextResponse.json({ error: 'No valid student email found.', invalid }, { status: 400 })
@@ -72,6 +78,9 @@ export async function DELETE(request: Request) {
 
   const admin = createAdminClient()
   try {
+    if (!(await canUseSchoolAccount(admin, user.id))) {
+      return NextResponse.json({ error: 'School account required.' }, { status: 403 })
+    }
     if (!(await requireSchoolMember(admin, user.id, parsed.data.schoolId))) {
       return NextResponse.json({ error: 'School access required.' }, { status: 403 })
     }

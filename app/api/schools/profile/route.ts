@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { canUseSchoolAccount, getDbAccountType } from '@/lib/account-type'
 import { getApiUser } from '@/lib/api-auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { schoolProfileSchema, zodErrorMessage } from '@/lib/validation'
@@ -24,9 +25,20 @@ export async function GET() {
   if (!user) return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
   try {
     const admin = createAdminClient()
-    const profile = await getSchoolProfileForUser(admin, user, metadata)
+    if (!(await canUseSchoolAccount(admin, user.id))) {
+      return NextResponse.json({ error: 'School account required.' }, { status: 403 })
+    }
+    const { accountType } = await getDbAccountType(admin, user.id).catch(() => ({ accountType: null }))
+    const profile = await getSchoolProfileForUser(admin, user, metadata, accountType)
     if (!profile) return NextResponse.json({ error: 'School account required.' }, { status: 403 })
-    return NextResponse.json({ profile, setupRequired: !profile.complete && !profile.schemaNeeded, schemaNeeded: profile.schemaNeeded })
+    return NextResponse.json({
+      profile,
+      setupRequired: !profile.complete && !profile.schemaNeeded,
+      schemaNeeded: profile.schemaNeeded,
+      verificationStatus: profile.verificationStatus,
+      verificationSchemaNeeded: profile.verificationSchemaNeeded,
+      verificationRequired: !profile.verificationSchemaNeeded && profile.verificationStatus !== 'approved',
+    })
   } catch {
     return NextResponse.json({ error: 'Unable to load the school profile.' }, { status: 503 })
   }
@@ -63,6 +75,9 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (!(await canUseSchoolAccount(admin, user.id))) {
+      return NextResponse.json({ error: 'School account required.' }, { status: 403 })
+    }
     const { data: membership, error: membershipError } = await admin
       .from('school_members').select('school_id,role').eq('user_id', user.id).maybeSingle()
     if (membershipError) throw membershipError
@@ -80,10 +95,11 @@ export async function POST(request: Request) {
       }
       if (updated.error) throw updated.error
       const profile = await fetchSchoolProfileById(admin, membership.school_id, { ...fallback, role: membership.role, canEdit: true })
-      return NextResponse.json({ profile, setupRequired: false, schemaNeeded: false, message: 'School profile complete.' })
+      return NextResponse.json({ profile, setupRequired: false, schemaNeeded: false, verificationStatus: profile.verificationStatus, verificationSchemaNeeded: profile.verificationSchemaNeeded, message: 'School profile complete.' })
     }
 
-    if (metadata?.account_type !== 'school') {
+    const { accountType } = await getDbAccountType(admin, user.id).catch(() => ({ accountType: null }))
+    if (metadata?.account_type !== 'school' && accountType !== 'school') {
       return NextResponse.json({ error: 'School account required.' }, { status: 403 })
     }
 
