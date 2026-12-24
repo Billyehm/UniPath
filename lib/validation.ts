@@ -1,5 +1,10 @@
 import { z } from 'zod'
 
+// Optional text fields accept null (for example a form field that is not on
+// the page sends null) and treat it as empty instead of failing validation.
+const optionalText = (max: number) =>
+  z.string().trim().max(max).nullable().optional().transform((value) => value ?? '')
+
 export const createTicketSchema = z.object({
   subject: z.string().trim().min(4).max(160),
   message: z.string().trim().min(1).max(5000),
@@ -14,8 +19,8 @@ export const replyToTicketSchema = z.object({
 
 export const reviewDocumentSchema = z.object({
   status: z.enum(['approved', 'rejected', 'resubmission_requested']),
-  internalNotes: z.string().trim().max(3000).optional().default(''),
-  applicantMessage: z.string().trim().max(3000).optional().default(''),
+  internalNotes: optionalText(3000),
+  applicantMessage: optionalText(3000),
 })
 
 export const uploadDocumentSchema = z.object({
@@ -31,10 +36,10 @@ export const uploadDocumentSchema = z.object({
 
 export const profileSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
-  phone: z.string().trim().max(30).optional().default(''),
-  dateOfBirth: z.string().date().optional().or(z.literal('')),
-  jambRegistrationNumber: z.string().trim().max(40).optional().default(''),
-  stateOfResidence: z.string().trim().max(80).optional().default(''),
+  phone: optionalText(30),
+  dateOfBirth: z.union([z.string().date(), z.literal(''), z.null()]).optional().transform((value) => value ?? ''),
+  jambRegistrationNumber: optionalText(40),
+  stateOfResidence: optionalText(80),
 })
 
 export const notificationReadSchema = z.object({ ids: z.array(z.string().uuid()).optional() })
@@ -80,7 +85,7 @@ export const epinStatusSchema = z.object({
 
 export const referralAttachSchema = z.object({
   code: z.string().trim().min(6).max(24),
-  phone: z.string().trim().max(30).optional().default(''),
+  phone: optionalText(30),
 })
 
 export const referralClaimSchema = z.object({
@@ -96,8 +101,8 @@ export const referralStatusSchema = z.object({
 export const schoolCreateSchema = z.object({
   name: z.string().trim().min(2).max(160),
   contactEmail: z.string().trim().email().max(160),
-  contactPhone: z.string().trim().max(30).optional().default(''),
-  state: z.string().trim().max(80).optional().default(''),
+  contactPhone: optionalText(30),
+  state: optionalText(80),
 })
 
 export const schoolStudentsSchema = z.object({
@@ -128,9 +133,9 @@ export const schoolProfileSchema = z.object({
   state: z.string().trim().min(2, 'Choose the state.').max(80),
   contactName: z.string().trim().min(2, 'Enter the contact person.').max(120),
   contactPhone: nigerianPhoneSchema,
-  whatsapp: z.union([z.literal(''), nigerianPhoneSchema]).optional().default(''),
-  schoolType: z.enum(['', 'public', 'private', 'faith', 'community', 'other']).optional().default(''),
-  website: z.string().trim().max(240).optional().default('').transform((value) => {
+  whatsapp: z.union([z.literal(''), nigerianPhoneSchema, z.null()]).optional().transform((value) => value ?? ''),
+  schoolType: z.enum(['', 'public', 'private', 'faith', 'community', 'other']).nullable().optional().transform((value) => value ?? ''),
+  website: z.string().trim().max(240).nullable().optional().transform((value) => {
     if (!value) return ''
     return /^https?:\/\//i.test(value) ? value : `https://${value}`
   }).refine((value) => {
@@ -139,11 +144,17 @@ export const schoolProfileSchema = z.object({
   }, 'Enter a valid school website.'),
   estimatedFinalYearStudents: z.union([
     z.literal(''),
+    z.null(),
     z.number().int().min(0).max(100000),
     z.string().trim().regex(/^\d+$/).transform(Number),
-  ]).optional().default('').transform((value) => value === '' ? null : value),
+  ]).optional().transform((value) => value === '' || value == null ? null : value),
 })
 
 export function zodErrorMessage(error: z.ZodError) {
-  return error.issues.map((issue) => issue.message).join(', ')
+  const messages = error.issues.map((issue) =>
+    /^Invalid input/i.test(issue.message) || /expected .* received/i.test(issue.message)
+      ? 'Check the form and try again.'
+      : issue.message,
+  )
+  return [...new Set(messages)].join(', ')
 }

@@ -27,7 +27,7 @@ export default function ProfileForm({ user, profile, application, avatarUrl }: {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setSaved(false); setError(''); setSaving(true)
     const form = new FormData(event.currentTarget)
-    const response = await fetch('/api/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fullName: form.get('fullName'), phone: form.get('phone'), dateOfBirth: form.get('dateOfBirth'), jambRegistrationNumber: form.get('jambRegistrationNumber'), stateOfResidence: form.get('stateOfResidence') }) })
+    const response = await fetch('/api/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fullName: form.get('fullName') ?? '', phone: form.get('phone') ?? '', dateOfBirth: form.get('dateOfBirth') ?? '', jambRegistrationNumber: form.get('jambRegistrationNumber') ?? '', stateOfResidence: form.get('stateOfResidence') ?? '' }) })
     const result = await response.json()
     setSaving(false)
     if (!response.ok) { setError(result.error || 'Unable to save profile'); return }

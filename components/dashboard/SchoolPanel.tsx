@@ -82,10 +82,10 @@ export default function SchoolPanel() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: form.get('name'),
-        contactEmail: form.get('contactEmail'),
-        contactPhone: form.get('contactPhone'),
-        state: form.get('state'),
+        name: form.get('name') ?? '',
+        contactEmail: form.get('contactEmail') ?? '',
+        contactPhone: form.get('contactPhone') ?? '',
+        state: form.get('state') ?? '',
       }),
     })
     const result = await response.json().catch(() => ({}))
@@ -105,7 +105,7 @@ export default function SchoolPanel() {
     const response = await fetch('/api/schools/students', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ schoolId: summary.school.id, students: form.get('students') }),
+      body: JSON.stringify({ schoolId: summary.school.id, students: form.get('students') ?? '' }),
     })
     const result = await response.json().catch(() => ({}))
     setBusy(false)
