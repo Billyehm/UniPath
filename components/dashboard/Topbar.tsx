@@ -2,28 +2,65 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, Menu, Search } from 'lucide-react'
+import { Bell, GraduationCap, Home, Menu, Newspaper, Route, School, Search, UserRound } from 'lucide-react'
+import Logo from '@/components/Logo'
+import { isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboard/nav-items'
 
 const titles: Record<string, string> = {
   '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
-  '/dashboard/my-institutions': 'My Institutions', '/dashboard/updates': 'News', '/dashboard/messages': 'Support Messages',
+  '/dashboard/my-institutions': 'My Institutions', '/dashboard/institutions': 'All Institutions', '/dashboard/updates': 'News', '/dashboard/messages': 'Support Messages',
   '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Student Profile', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment',
 }
 
-export default function Topbar({ onMenu, name, unreadNotifications }: { onMenu: () => void; name: string; unreadNotifications: number }) {
+export default function Topbar({ onMenu, menuOpen, name, avatarUrl, unreadNotifications, isSchool }: { onMenu: () => void; menuOpen: boolean; name: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
   const pathname = usePathname()
   const title = titles[pathname] ?? (pathname.startsWith('/dashboard/documents/') ? 'Document Upload' : pathname.startsWith('/dashboard/requirements/') ? 'Requirement Details' : pathname.startsWith('/dashboard/institutions/') ? 'Institution Details' : 'UniPath')
+  const primary = isSchool ? schoolNav : studentPrimaryNav
+  const initials = name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()
+  const quick = isSchool
+    ? [
+        { href: '/dashboard/school', label: 'Students', icon: School },
+        { href: '/dashboard/institutions', label: 'Institutions', icon: GraduationCap },
+        { href: '/dashboard/analysis', label: 'Analysis', icon: Route },
+        { href: '/dashboard/profile', label: 'Profile', icon: UserRound },
+      ]
+    : [
+        { href: '/dashboard', label: 'Home', icon: Home },
+        { href: '/dashboard/guided', label: 'Journey', icon: Route },
+        { href: '/dashboard/institutions', label: 'Institutions', icon: GraduationCap },
+        { href: '/dashboard/updates', label: 'News', icon: Newspaper },
+      ]
   return (
-    <header className="adm-topbar">
-      <div className="topbar-heading">
-        <button className="mobile-menu" aria-label="Open navigation" onClick={onMenu}><Menu /></button>
-        <div><p className="topbar-kicker">Student application</p><h1>{title}</h1></div>
-      </div>
-      <div className="topbar-actions">
-        <button className="icon-btn topbar-search" aria-label="Search"><Search /></button>
-        <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications"><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
-        <Link href="/dashboard/profile" className="topbar-user"><span className="avatar avatar-small">{name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()}</span><span><strong>{name.split(' ')[0]}</strong><small>Student</small></span></Link>
-      </div>
-    </header>
+    <>
+      <header className="adm-topbar up-header">
+        <div className="up-header-inner">
+          <Link href={isSchool ? '/dashboard/school' : '/dashboard'} className="up-brand" aria-label="UniPath home">
+            <Logo variant="light" className="h-10 w-auto" />
+          </Link>
+          <nav className="up-primary-nav" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
+            {primary.map(({ href, label }) => (
+              <Link key={href} href={href} className={isNavActive(pathname, href) ? 'active' : ''} aria-current={isNavActive(pathname, href) ? 'page' : undefined}>{label}</Link>
+            ))}
+          </nav>
+          <div className="up-header-actions">
+            <Link href="/dashboard/institutions" className="up-search-pill"><Search aria-hidden="true" /><span>Search institutions</span></Link>
+            <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications"><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
+            <Link href="/dashboard/profile" className="up-avatar-link" aria-label={`${name}, ${isSchool ? 'school' : 'student'} profile`}>
+              <span className="avatar avatar-small">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : initials}</span>
+              <span className="up-avatar-name"><strong>{name.split(' ')[0]}</strong><small>{isSchool ? 'School' : title}</small></span>
+            </Link>
+            <button id="up-menu-button" type="button" className="up-hamburger" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="up-menu-panel" onClick={onMenu}><Menu aria-hidden="true" /></button>
+          </div>
+        </div>
+      </header>
+      <nav className="up-quickbar" aria-label="Quick navigation">
+        {quick.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} className={isNavActive(pathname, href) ? 'active' : ''} aria-current={isNavActive(pathname, href) ? 'page' : undefined}>
+            <Icon aria-hidden="true" /><span>{label}</span>
+            {href === '/dashboard/analysis' && unreadNotifications > 0 ? <i>{unreadNotifications > 99 ? '99+' : unreadNotifications}</i> : null}
+          </Link>
+        ))}
+      </nav>
+    </>
   )
 }
