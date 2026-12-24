@@ -1158,8 +1158,8 @@ img, video { max-width: 100%; }
 .up-quickbar { display: none; }
 
 /* Right popup menu */
-.up-menu-scrim { position: fixed; inset: 0; z-index: 60; border: 0; background: rgba(16,39,25,.48); backdrop-filter: blur(3px); animation: up-fade .18s ease; cursor: pointer; }
-.up-menu-panel { position: fixed; top: 12px; right: 12px; bottom: 12px; z-index: 61; display: flex; width: min(384px, calc(100vw - 24px)); flex-direction: column; overflow: hidden; border: 1px solid var(--adm-border); border-radius: 28px; background: var(--adm-panel); box-shadow: 0 30px 80px rgba(16,39,25,.32); animation: up-pop .24s cubic-bezier(.22,1,.36,1); transform-origin: top right; }
+.up-menu-scrim { position: fixed; inset: 0; z-index: 60; border: 0; background: rgba(16,39,25,.36); backdrop-filter: blur(9px) saturate(1.1); -webkit-backdrop-filter: blur(9px) saturate(1.1); animation: up-fade .18s ease; cursor: pointer; }
+.up-menu-panel { position: fixed; top: 76px; right: 12px; z-index: 61; display: flex; width: min(340px, calc(100vw - 40px)); max-height: calc(100dvh - 164px); flex-direction: column; overflow: hidden; border: 1px solid var(--adm-border); border-radius: 26px; background: var(--adm-panel); box-shadow: 0 30px 80px rgba(16,39,25,.32); animation: up-pop .24s cubic-bezier(.22,1,.36,1); transform-origin: top right; }
 @keyframes up-fade { from { opacity: 0; } }
 @keyframes up-pop { from { opacity: 0; transform: translateX(26px) scale(.98); } }
 .up-menu-head { display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; }
@@ -1357,7 +1357,18 @@ img, video { max-width: 100%; }
   .up-shell .metric-grid { grid-template-columns: 1fr 1fr; }
   .up-shell .metric-card { flex-direction: column; align-items: flex-start; gap: 11px; padding: 16px; }
   .up-shell .progress-kpi strong { font-size: 54px; }
-  .up-menu-panel { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); border-radius: 25px; }
+  .up-menu-panel { top: 70px; right: 10px; width: min(318px, calc(100vw - 36px)); max-height: calc(100dvh - 158px); border-radius: 24px; }
+  .up-menu-head { gap: 8px; padding: 12px 12px 8px; }
+  .up-menu-profile { min-height: 56px; padding: 8px 12px; border-radius: 18px; }
+  .up-menu-avatar { width: 40px; height: 40px; }
+  .up-menu-close { width: 40px; height: 40px; }
+  .up-menu-nav { padding: 2px 12px 12px; }
+  .up-menu-group { padding: 8px 0 2px; }
+  .up-drawer-link { min-height: 48px; padding: 5px 8px; border-radius: 16px; font-size: 15px; }
+  .up-drawer-icon { width: 36px; height: 36px; border-radius: 12px; }
+  .up-menu-logout { padding: 4px 12px 10px; }
+  .up-menu-logout > button { min-height: 48px; border-radius: 16px; padding: 5px 8px; }
+  .up-menu-logout > button > span { width: 36px; height: 36px; border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .up-menu-panel, .up-menu-scrim { animation: none; }
