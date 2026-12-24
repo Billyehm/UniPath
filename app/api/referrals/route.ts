@@ -47,7 +47,7 @@ export async function GET(request: Request) {
       },
     })
   } catch {
-    return NextResponse.json({ error: 'Referral rewards are not ready yet. Run the referral migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Referral rewards are not available yet. Try again later.' }, { status: 503 })
   }
 }
 
@@ -67,6 +67,6 @@ export async function POST(request: Request) {
     await qualifyReferralBestEffort(admin, user.id)
     return NextResponse.json(result, { status: result.attached ? 201 : 200 })
   } catch {
-    return NextResponse.json({ error: 'Referral rewards are not ready yet. Run the referral migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Referral rewards are not available yet. Try again later.' }, { status: 503 })
   }
 }

@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     const gate = await schoolProfileGate(admin, parsedBody.data.schoolId)
     if (gate.blocked) {
       return NextResponse.json(gate.verificationBlocked && !gate.profileBlocked
-        ? { error: 'Verify your school before adding students. UniPath must approve your school documents first.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
+        ? { error: 'Verify your school before adding students.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
         : { error: 'Complete your school profile before adding students.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
     }
     const { parsed, invalid } = parseStudents(parsedBody.data.students)
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ added, skipped, invalid })
   } catch {
-    return NextResponse.json({ error: 'School dashboard is not ready yet. Run the school migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Student Dashboard is not available yet. Try again later.' }, { status: 503 })
   }
 }
 
@@ -97,6 +97,6 @@ export async function DELETE(request: Request) {
     }
     return NextResponse.json({ ok: true })
   } catch {
-    return NextResponse.json({ error: 'School dashboard is not ready yet. Run the school migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Student Dashboard is not available yet. Try again later.' }, { status: 503 })
   }
 }

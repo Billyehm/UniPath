@@ -238,7 +238,7 @@ export default function SchoolPanel() {
   if (!summary) {
     return (
       <section className="adm-card school-card">
-        <div className="school-heading"><span className="school-icon"><Building2 /></span><div><p className="eyebrow-dark">Student Dashboard</p><h2>Create your school list</h2><p className="helper-note">Use the school contact email and phone. Next, you will add students by name and email.</p></div></div>
+        <div className="school-heading"><span className="school-icon"><Building2 /></span><div><p className="eyebrow-dark">Student Dashboard</p><h2>Create your school list</h2></div></div>
         <form className="school-form" onSubmit={createSchool}>
           <label>School name<input name="name" required /></label>
           <label>Contact email<input name="contactEmail" type="email" required /></label>
@@ -258,14 +258,14 @@ export default function SchoolPanel() {
           <div><p className="eyebrow-dark">Student Dashboard</p><h2>{summary.school.name}</h2><p className="helper-note">{[summary.school.address, summary.school.city, summary.school.state].filter(Boolean).join(', ') || summary.school.contact_name || summary.school.contact_email}</p></div>
           <span className="badge">{summary.totals.paid ? 'Paid' : 'Payment pending'}</span>
         </div>
-        {summary.school.schema_needed ? <p className="helper-note school-setup-alert">School profile setup is waiting for the database update. You can keep working, and full setup will open after that update.</p> : summary.school.profile_complete === false ? <p className="helper-note school-setup-alert">Complete your school profile before adding students or paying. <Link href="/dashboard/school/setup">Complete school profile</Link></p> : null}
+        {summary.school.schema_needed ? <p className="helper-note school-setup-alert">School profile setup is not available yet. You can keep working.</p> : summary.school.profile_complete === false ? <p className="helper-note school-setup-alert">Complete your school profile before adding students or paying. <Link href="/dashboard/school/setup">Complete school profile</Link></p> : null}
         <div className="referral-stats">
           <div><small>Students</small><strong>{summary.totals.students}</strong></div>
           <div><small>Registered</small><strong>{summary.totals.registered}</strong></div>
           <div><small>Free pass</small><strong>{summary.totals.freePass}</strong></div>
           <div><small>Total</small><strong>{naira(summary.totals.amountKobo)}</strong></div>
         </div>
-        <p className="helper-note">Registered means the student has signed up with an email on this list. Free pass means the student can use UniPath without paying again. Total is price per student multiplied by students on the list. “Pay in sandbox” is a test payment only; it does not collect real money.</p>
+        <p className="helper-note">Total = price per student × students on the list. Sandbox payment collects no real money.</p>
         <div className="school-payment-row">
           <span><small>Per student</small><strong>{naira(summary.totals.pricePerStudentKobo)}</strong></span>
           <button className="adm-button button-primary" type="button" disabled={busy || !summary.totals.students} onClick={pay}>
@@ -276,7 +276,7 @@ export default function SchoolPanel() {
       </section>
 
       <section className="adm-card school-card">
-        <h2>Add your students</h2><p className="helper-note">Add one student at a time, or import a CSV file. The email must match the email the student will use to create the UniPath account. If the email is wrong, the free pass will not connect.</p>
+        <h2>Add your students</h2><p className="helper-note">Email must match the student sign-up email, or the free pass will not connect.</p>
         <form className="school-single-form" onSubmit={addOneStudent}>
           <label>Student name<input name="studentName" autoComplete="name" placeholder="Adaeze Okafor" required /></label>
           <label>Student email<input name="studentEmail" type="email" autoComplete="email" placeholder="adaeze@example.com" required /></label>
@@ -308,12 +308,12 @@ export default function SchoolPanel() {
             </div>
             <div className="school-csv-preview">
               {csvRows.slice(0, 5).map((row, index) => <div key={index}><span>{nameColumn === '' ? '—' : row[Number(nameColumn)] || '—'}</span><span>{emailColumn === '' ? '—' : row[Number(emailColumn)] || '—'}</span></div>)}
-              <small>{csvRows.length} student rows found. Check the preview names and emails before you import.</small>
+              <small>{csvRows.length} student rows found. Check names and emails before importing.</small>
             </div>
             <button className="adm-button button-primary" type="button" disabled={busy || emailColumn === ''} onClick={importCsv}>{busy ? <><span className="spinner" />Importing…</> : 'Import students'}</button>
           </>}
         </div>
-        {!summary.students.length && <div className="no-file">No students added yet. Add the first student above, or download the template and import your list.</div>}
+        {!summary.students.length && <div className="no-file">No students yet. Add one above or import a CSV list.</div>}
         <div className="school-student-list">
           {summary.students.map((student) => (
             <article className="school-student" key={student.id}>

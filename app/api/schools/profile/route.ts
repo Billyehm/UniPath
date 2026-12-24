@@ -91,7 +91,7 @@ export async function POST(request: Request) {
         const basic = await admin.from('schools').update(basicValues).eq('id', membership.school_id)
         if (basic.error) throw basic.error
         const profile = await fetchSchoolProfileById(admin, membership.school_id, { ...fallback, ...parsed.data, role: membership.role, canEdit: true })
-        return NextResponse.json({ profile, schemaNeeded: true, setupRequired: false, message: 'Basic school details saved. Full profile setup will finish after the school profile migration is run.' })
+        return NextResponse.json({ profile, schemaNeeded: true, setupRequired: false, message: 'Basic school details saved.' })
       }
       if (updated.error) throw updated.error
       const profile = await fetchSchoolProfileById(admin, membership.school_id, { ...fallback, role: membership.role, canEdit: true })
@@ -134,7 +134,7 @@ export async function POST(request: Request) {
       schemaNeeded,
       setupRequired: false,
       message: schemaNeeded
-        ? 'Basic school details saved. Full profile setup will finish after the school profile migration is run.'
+        ? 'Basic school details saved.'
         : 'School profile complete.',
     }, { status: 201 })
   } catch {

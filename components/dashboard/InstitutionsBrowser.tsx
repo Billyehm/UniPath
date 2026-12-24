@@ -37,7 +37,7 @@ export default function InstitutionsBrowser({ initialInstitutions }: { initialIn
     <section className="page-intro">
       <div>
         <p className="eyebrow-dark">Institution directory</p>
-        <h2>Find a school that fits you.</h2><p className="helper-note page-helper">Search by school name, short name like UNILAG or UNIUYO, state, or type. Open a school to see courses, then add it in My Institutions if you want news from that school.</p>
+        <h2>Find a school that fits you.</h2><p className="helper-note page-helper">Search by name, short name like UNILAG or UNIUYO, state, or type.</p>
         
       </div>
       <div className="selection-counter"><strong>{initialInstitutions.length}</strong><span>institutions listed</span></div>

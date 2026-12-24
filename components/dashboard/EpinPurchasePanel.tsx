@@ -105,7 +105,7 @@ export default function EpinPurchasePanel({ onDelivered }: { onDelivered: () => 
     <div className="epin-panel">
       <div className="epin-panel-heading">
         <span className="epin-panel-icon"><TicketCheck /></span>
-        <div><h3>Buy e-PIN in UniPath</h3><p className="helper-note">This is still sandbox test mode. It does not buy a real JAMB e-PIN and no real PIN will be sent. For a real e-PIN, use an authorised seller and confirm your profile name before paying.</p><span className="status-badge status-processing"><ShieldCheck />{simulated ? 'Sandbox simulation' : 'VTpass sandbox'}</span></div>
+        <div><h3>Buy e-PIN in UniPath</h3><p className="helper-note">Sandbox test only. No real e-PIN is bought or sent. For a real e-PIN, use an authorised seller and confirm your profile name before paying.</p><span className="status-badge status-processing"><ShieldCheck />{simulated ? 'Sandbox simulation' : 'VTpass sandbox'}</span></div>
       </div>
 
       <div className="epin-options" role="radiogroup" aria-label="e-PIN type">

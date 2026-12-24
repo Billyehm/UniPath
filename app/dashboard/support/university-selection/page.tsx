@@ -18,14 +18,13 @@ export default function UniversitySelectionGuide() {
           <li>Open <strong>My Institutions</strong> from the sidebar.</li>
           <li>Browse or search the full directory of institutions: universities, polytechnics, and colleges of education.</li>
           <li>Tap an institution to add it to your picks. You can pick up to <strong>three</strong>.</li>
-          <li>Your picks appear in a pinned list at the top so you always see them first.</li>
         </ol>
         <h3>Changing your picks</h3>
-        <p>Tap the <strong>x</strong> on any pick to remove it, then choose another. You can change your selections any time when your plans change.</p>
+        <p>Tap the <strong>x</strong> on any pick to remove it, then choose another.</p>
         <h3>Exploring institutions</h3>
-        <p>Tap any institution name to open its profile: courses offered, institution type, and location. Use the course search to check whether your intended course is available before you pick the school.</p>
+        <p>Tap an institution to see its courses, type and location. Check your course is listed before you pick it.</p>
         <h3>What your picks are used for</h3>
-        <p>Your picks tell UniPath which school news to show you. Picking a school here does not apply to that school and does not change your JAMB choices. You still apply through JAMB and the school official portal.</p>
+        <p>Picking a school here does not apply to it and does not change your JAMB choices. Apply through JAMB and the school official portal.</p>
       </div>
     </section>
   </div>

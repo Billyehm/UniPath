@@ -91,7 +91,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
     const verificationStatus = result.profile?.verificationStatus ?? result.verificationStatus
     const verificationSchemaNeeded = result.profile?.verificationSchemaNeeded ?? result.verificationSchemaNeeded
     if (!verificationSchemaNeeded && verificationStatus && verificationStatus !== 'approved') {
-      setMessage('School profile complete. Next, verify your school so you can add students.')
+      setMessage('School profile complete. Next: verify your school.')
       router.push('/dashboard/school/setup?stage=verify')
       router.refresh()
       return
@@ -134,11 +134,11 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
           {!profile.verificationSchemaNeeded && (
             <p className="helper-note school-setup-alert">
               School verification: <strong>{profile.verificationStatus === 'approved' ? 'Approved' : profile.verificationStatus === 'pending_review' ? 'Under review' : profile.verificationStatus === 'needs_more_info' ? 'More information needed' : profile.verificationStatus === 'rejected' ? 'Not approved' : 'Not submitted'}</strong>.
-              {profile.verificationStatus !== 'approved' ? ' Your Student Dashboard opens after UniPath approves your school documents.' : ' You can add students and give them free passes.'}
+              {profile.verificationStatus !== 'approved' ? ' Student Dashboard opens after approval.' : ''}
             </p>
           )}
-          {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full school profile saving is waiting for the school profile database update. Your basic school details are safe.</p>}
-          {!profile.complete && !profile.schemaNeeded && <p className="helper-note school-setup-alert">Complete the school profile to add students, import your list, pay for free passes and use Analysis.</p>}
+          {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full profile saving is not available yet. Your basic school details are safe.</p>}
+          {!profile.complete && !profile.schemaNeeded && <p className="helper-note school-setup-alert">Complete the school profile to continue.</p>}
           {!profile.canEdit && <p className="helper-note">Only the school owner or admin can edit this profile.</p>}
 
           <div className="school-profile-actions">
@@ -160,7 +160,6 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
         <div>
           <p className="eyebrow-dark">School setup</p>
           <h2>{profile.complete ? 'Edit your school profile' : 'Set up your school profile'}</h2>
-          <p className="helper-note">Stage 1 of 2: add a few school details. Stage 2 is school verification. After both, you can add students and give them free passes.</p>
         </div>
         <span className="badge">{doneCount}/{checks.length} done</span>
       </div>
@@ -174,7 +173,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
         ))}
       </ul>
 
-      {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full profile saving is waiting for the school profile database update. You can save the basic school name, state and phone now, and you will not be locked out.</p>}
+      {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full profile saving is not available yet. You can save the basic school name, state and phone now.</p>}
       {!profile.canEdit && <p className="helper-note school-setup-alert">Only the school owner or admin can complete this profile. Ask them to sign in and finish setup.</p>}
 
       <form className="school-form school-setup-form" onSubmit={submit}>
@@ -184,7 +183,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
         <label>State<select value={form.state} onChange={(e) => update('state', e.target.value)} required disabled={!profile.canEdit}><option value="">Choose state</option>{states.map((state) => <option key={state} value={state}>{state}</option>)}</select></label>
         <label>Contact person<input value={form.contactName} onChange={(e) => update('contactName', e.target.value)} autoComplete="name" placeholder="Person UniPath can reach" required disabled={!profile.canEdit} /></label>
         <label>Contact phone<input value={form.contactPhone} onChange={(e) => update('contactPhone', e.target.value)} type="tel" autoComplete="tel" placeholder="08012345678" required disabled={!profile.canEdit} /></label>
-        <label>School email<input value={profile.contactEmail} readOnly aria-readonly="true" /><small className="helper-note">This is the account email. Students do not see it as the school name.</small></label>
+        <label>School email<input value={profile.contactEmail} readOnly aria-readonly="true" /></label>
         <label>WhatsApp number <span className="optional-label">Optional</span><input value={form.whatsapp} onChange={(e) => update('whatsapp', e.target.value)} type="tel" autoComplete="tel" placeholder="08012345678" disabled={!profile.canEdit} /></label>
         <label>School type <span className="optional-label">Optional</span><select value={form.schoolType} onChange={(e) => update('schoolType', e.target.value)} disabled={!profile.canEdit}><option value="">Choose type</option><option value="public">Public (government)</option><option value="private">Private</option><option value="faith">Faith-based</option><option value="community">Community</option><option value="other">Other</option></select></label>
         <label>Estimated final-year students <span className="optional-label">Optional</span><input value={form.estimatedFinalYearStudents} onChange={(e) => update('estimatedFinalYearStudents', e.target.value.replace(/[^\d]/g, ''))} inputMode="numeric" placeholder="e.g. 120" disabled={!profile.canEdit} /></label>

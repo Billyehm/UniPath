@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     .eq('id', parsed.data.rewardId)
     .eq('referrer_id', user.id)
     .maybeSingle()
-  if (error) return NextResponse.json({ error: 'Referral rewards are not ready yet. Run the referral migration in Supabase.' }, { status: 503 })
+  if (error) return NextResponse.json({ error: 'Referral rewards are not available yet. Try again later.' }, { status: 503 })
   if (!reward) return NextResponse.json({ error: 'Reward not found.' }, { status: 404 })
   if (['available', 'delivered', 'failed'].includes(reward.status) || !reward.provider_request_id) {
     return NextResponse.json({ rewardId: reward.id, status: reward.status, amountKobo: reward.amount_kobo, environment: reward.environment })

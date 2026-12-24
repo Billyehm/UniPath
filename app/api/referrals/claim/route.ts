@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     .select('id,referral_id,amount_kobo,status')
     .maybeSingle()
 
-  if (claimError) return NextResponse.json({ error: 'Referral rewards are not ready yet. Run the referral migration in Supabase.' }, { status: 503 })
+  if (claimError) return NextResponse.json({ error: 'Referral rewards are not available yet. Try again later.' }, { status: 503 })
   if (!reward) return NextResponse.json({ error: 'This reward is not available to claim.' }, { status: 409 })
 
   try {

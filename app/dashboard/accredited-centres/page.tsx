@@ -9,7 +9,7 @@ export default async function AccreditedCentresPage() {
         <div>
           <p className="eyebrow-dark">Accredited centres</p>
           <h2>Find a centre near you.</h2>
-          <p className="helper-note page-helper">This is where biometric registration and the UTME happen. UniPath cannot do biometrics for you, and a cyber café cannot replace an accredited centre.</p>
+          <p className="helper-note page-helper">Biometric registration and the UTME happen at accredited centres, not cyber cafés.</p>
         </div>
       </section>
       <AccreditedCentresPanel />

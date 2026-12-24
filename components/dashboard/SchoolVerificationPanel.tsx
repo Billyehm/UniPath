@@ -211,23 +211,19 @@ export default function SchoolVerificationPanel() {
         <div>
           <p className="eyebrow-dark">Stage 2 of 2 · School verification</p>
           <h2>Verify your school</h2>
-          <p className="helper-note">
-            UniPath checks the documents before students can be added. This is a UniPath
-            review, not automatic government verification.
-          </p>
         </div>
         <span className={`badge ${status === 'approved' ? 'badge-success' : ''}`}>{statusLabel}</span>
       </div>
 
       {state.schemaNeeded && (
         <p className="helper-note school-setup-alert">
-          School verification is waiting for the database update. You will not be locked out before it runs.
+          School verification is not available yet. You can keep using your account.
         </p>
       )}
 
       {!state.profileComplete && !state.schemaNeeded && (
         <p className="helper-note school-setup-alert">
-          Finish Stage 1, your school profile above, then come back here to verify the school.
+          Finish Stage 1 above first.
         </p>
       )}
 
@@ -236,7 +232,6 @@ export default function SchoolVerificationPanel() {
           <BadgeCheck aria-hidden="true" />
           <div>
             <strong>Your school is verified.</strong>
-            <p className="helper-note">You can now add students, import your list, pay for free passes and use Analysis.</p>
             <Link className="adm-button button-primary" href="/dashboard/school">Open Student Dashboard</Link>
           </div>
         </div>
@@ -248,8 +243,7 @@ export default function SchoolVerificationPanel() {
           <div>
             <strong>Documents under review.</strong>
             <p className="helper-note">
-              UniPath is checking your documents. Your Student Dashboard opens after approval.
-              We may call the school phone number to confirm the contact person.
+              Student Dashboard opens after approval. We may call the school phone to confirm the contact person.
             </p>
             {state.submission?.documents?.length ? (
               <ul className="school-verification-docs">
@@ -268,7 +262,7 @@ export default function SchoolVerificationPanel() {
           <div>
             <strong>{status === 'rejected' ? 'Verification was not approved.' : 'UniPath needs more information.'}</strong>
             <p className="helper-note">{state.reviewNote || state.submission?.reviewNote || 'Check your documents and submit again.'}</p>
-            <p className="helper-note">Correct the issue below and submit again. Your earlier submission is kept in the review history.</p>
+            <p className="helper-note">Correct the issue below and submit again.</p>
           </div>
         </div>
       )}
@@ -299,8 +293,7 @@ export default function SchoolVerificationPanel() {
               </button>
             </div>
             <p className="helper-note">
-              Choose the type that matches your approval document. You can change it before you submit.
-              Faith-based and community schools choose Private.
+              Faith-based and community schools choose Private. You can change this before you submit.
             </p>
             {requirementsNote && <p className="helper-note school-setup-alert" role="status">{requirementsNote}</p>}
           </div>
@@ -330,7 +323,7 @@ export default function SchoolVerificationPanel() {
               <li>
                 <Check aria-hidden="true" />
                 Optional if you have them: WAEC centre number, NECO centre number, state EMIS/school code
-                {mainChoice === 'private' ? ', NAPPS membership ID' : ''}. These support the check but do not replace the approval document.
+                {mainChoice === 'private' ? ', NAPPS membership ID' : ''}.
               </li>
             </ul>
           </div>
@@ -354,7 +347,6 @@ export default function SchoolVerificationPanel() {
               required
               disabled={!state.canEdit}
             />
-            <small className="helper-note">The ministry, SUBEB or quality-assurance body that issued the approval.</small>
           </label>
           <label>
             Approval expiry / renewal date <span className="optional-label">If shown</span>
@@ -422,7 +414,7 @@ export default function SchoolVerificationPanel() {
                 </span>
                 <small className="helper-note">
                   {keptExtra
-                    ? 'Kept from your Private selection. It is not required for a public school and will be sent as an extra supporting document.'
+                    ? 'Not required for a public school. Sent as an extra document.'
                     : item.helper}
                 </small>
               </label>
@@ -441,8 +433,8 @@ export default function SchoolVerificationPanel() {
           </label>
 
           <p className="helper-note school-field-wide">
-            Documents are private. Only the UniPath review team can see them. Never upload
-            passwords, OTPs or bank details. UniPath may call {state.school?.contactPhone || 'the school phone number'} to confirm.
+            Documents are private. Never upload passwords, OTPs or bank details.
+            We may call {state.school?.contactPhone || 'the school phone number'} to confirm.
           </p>
           {!state.canEdit && (
             <p className="helper-note school-setup-alert school-field-wide">

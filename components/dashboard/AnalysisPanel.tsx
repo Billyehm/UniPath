@@ -32,7 +32,7 @@ export default function AnalysisPanel() {
           <div><p className="eyebrow-dark">Analysis</p><h2>Student progress</h2></div>
           <span className="badge">{data.overall}% overall</span>
         </div>
-        <p className="helper-note">Overall progress is the average Guided Journey progress of your students. It is not an admission score and it does not mean a student has been admitted.</p>
+        <p className="helper-note">Average Guided Journey progress. Not an admission score.</p>
         <div className="referral-stats">
           <div><small>Students</small><strong>{data.total}</strong></div>
           <div><small>Overall progress</small><strong>{data.overall}%</strong></div>
@@ -42,7 +42,7 @@ export default function AnalysisPanel() {
       </section>
 
       <section className="adm-card school-card">
-        <h2>Steps your students have reached</h2><p className="helper-note">Example: 60% means 6 out of every 10 students on your list have reached that step. Use the lowest steps to know where to remind students.</p>
+        <h2>Steps your students have reached</h2><p className="helper-note">Start follow-up at the lowest steps.</p>
         <div className="analysis-list">
           {data.milestones.map((item) => (
             <div className="analysis-row" key={item.id}>
@@ -55,8 +55,8 @@ export default function AnalysisPanel() {
       </section>
 
       <section className="adm-card school-card">
-        <h2>Each student</h2><p className="helper-note">Students with low percentages or few documents need help first. When a student finishes a Guided Journey stage, school members get a notification.</p>
-        {!data.students.length && <div className="no-file">No students added yet. Add students in Student Dashboard first, then come back here to track them.</div>}
+        <h2>Each student</h2><p className="helper-note">Help students with low percentages or few documents first.</p>
+        {!data.students.length && <div className="no-file">No students yet. Add them in Student Dashboard first.</div>}
         <div className="analysis-list">
           {data.students.map((student) => (
             <div className="analysis-row" key={student.id}>

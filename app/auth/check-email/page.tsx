@@ -176,7 +176,7 @@ function CheckEmailContent() {
             />
           ))}
         </div>
-        <small className="helper-note">Type the 6 numbers from your email, or paste the full code into the first box.</small>
+        <small className="helper-note">You can paste the full code into the first box.</small>
       </div>
       <button type="submit" disabled={verifying || !email || code.length !== 6} className="adm-button button-primary full-button">{verifying ? <><span className="spinner" />Verifying…</> : 'Verify code'}</button>
     </form>

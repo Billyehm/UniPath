@@ -78,14 +78,13 @@ export default function MonnifyPaymentFlow({ requirementId, amountKobo }: { requ
   const successful = payment?.status === 'successful' || returnState === 'paid'
 
   return <div className="payment-panel">
-    <p className="helper-note">This payment is for this UniPath checklist item only. It is separate from JAMB e-PIN, post-UTME and school fees. Check the amount before you continue. You will pay on Monnify, then come back here.</p><div className="payment-amount"><span>Amount to pay</span><strong>{formatNaira(amountKobo)}</strong></div>
+    <p className="helper-note">UniPath checklist payment only, separate from JAMB and school fees. You pay on Monnify, then return here.</p><div className="payment-amount"><span>Amount to pay</span><strong>{formatNaira(amountKobo)}</strong></div>
     {testMode && payment?.status !== 'successful' && <p className="test-mode-badge">Test mode, no real money moves</p>}
 
     {successful ? (
       <div className="payment-complete"><span><BadgeCheck /></span><h3>Payment confirmed</h3><p>Reference: {payment?.reference}</p></div>
     ) : testMode && payment ? (
       <>
-        <p className="rrr-channels">This is a simulated payment. Tapping the button below marks it as paid instantly.</p>
         <button type="button" disabled={busy} onClick={verify} className="adm-button button-primary full-button">
           {busy ? <><Loader2 className="spin" />Verifying…</> : 'Simulate successful payment'}
         </button>

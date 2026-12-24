@@ -22,9 +22,6 @@ export default async function SchoolSetupPage({
         <div>
           <p className="eyebrow-dark">Schools</p>
           <h2>Two short stages, then your Student Dashboard opens.</h2>
-          <p className="helper-note page-helper">
-            Stage 1 is your school profile. Stage 2 is school verification.
-          </p>
         </div>
       </section>
       <SchoolProfilePanel mode="setup" />
@@ -35,8 +32,7 @@ export default async function SchoolSetupPage({
           <p className="eyebrow-dark">Stage 2 of 2 · School verification</p>
           <h2>Verify your school</h2>
           <p className="helper-note">
-            Finish Stage 1 above first. Then choose Private school or Public school and
-            upload the documents for that type. You can change Private/Public before you submit.
+            Finish Stage 1 first. Then choose Private or Public and upload the documents.
           </p>
         </section>
       )}

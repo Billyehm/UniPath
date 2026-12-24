@@ -40,25 +40,25 @@ export default function StartPanel() {
           </div>
           <span className="badge">{freePass ? data.access.schoolName || 'School' : paid ? 'Paid' : 'Payment pending'}</span>
         </div>
-        <p className="helper-note">{freePass ? 'Your school added your email and paid for your group, so UniPath is free for you. Use the same email your school used.' : paid ? 'Your individual UniPath access is active.' : 'Finish the steps below. Payment here is for UniPath access only. It is not JAMB fee and it is not school fees.'}</p>
+        {paid ? null : <p className="helper-note">{freePass ? 'Use the same email your school used.' : 'Payment here is for UniPath access only, not JAMB or school fees.'}</p>}
       </section>
 
       <section className="adm-card school-card">
-        <h2>Your 3 steps</h2><p className="helper-note">Do them in order. A step shows Done when UniPath can see it is complete.</p>
+        <h2>Your 3 steps</h2>
         <div className="start-stage-list">
           <article className="start-stage">
             <span className="start-stage-icon"><FileCheck2 /></span>
-            <span><strong>Documents</strong><small>O’level or A’level result · {data.stages.documents} uploaded. Upload from your checklist or Guided Journey proof.</small></span>
+            <span><strong>Documents</strong><small>O’level or A’level result · {data.stages.documents} uploaded. Add from your checklist or Guided Journey.</small></span>
             {data.stages.documents > 0 ? <span className="badge referral-status-delivered"><Check />Done</span> : <Link className="adm-button button-secondary" href="/dashboard/requirements">Add document</Link>}
           </article>
           <article className="start-stage">
             <span className="start-stage-icon"><Building2 /></span>
-            <span><strong>Institutions</strong><small>{data.stages.institutions} of 3 selected. UniPath will show news for these schools.</small></span>
+            <span><strong>Institutions</strong><small>{data.stages.institutions} of 3 selected.</small></span>
             {data.stages.institutions >= 3 ? <span className="badge referral-status-delivered"><Check />Done</span> : <Link className="adm-button button-secondary" href="/dashboard/my-institutions">Choose</Link>}
           </article>
           <article className="start-stage">
             <span className="start-stage-icon"><CreditCard /></span>
-            <span><strong>Payment</strong><small>{freePass ? 'Free pass from your school. Nothing to pay here.' : paid ? 'Paid. Your access is active.' : data.stages.paymentReady ? 'Ready. Check the amount before you pay.' : 'Locked until documents and 3 institutions are done.'}</small></span>
+            <span><strong>Payment</strong><small>{freePass ? 'Nothing to pay here.' : paid ? 'Paid.' : data.stages.paymentReady ? 'Ready. Check the amount before you pay.' : 'Locked until documents and 3 institutions are done.'}</small></span>
             {freePass || paid ? <span className="badge referral-status-delivered"><Check />Done</span> : data.stages.paymentReady ? <Link className="adm-button button-primary" href="/dashboard/payment">Pay</Link> : <span className="badge">Locked</span>}
           </article>
         </div>

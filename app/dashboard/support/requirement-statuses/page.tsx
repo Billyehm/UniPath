@@ -3,9 +3,9 @@ import { AlertCircle, ArrowLeft, CheckCircle2, Circle, Clock3, FileWarning } fro
 
 const statuses = [
   { icon: Circle, name: 'Not started', text: 'You have not submitted anything for this requirement yet. Open it to see what is needed.' },
-  { icon: Clock3, name: 'Processing', text: 'Your submission is in. Our team is reviewing it. You do not need to do anything while it shows this status.' },
-  { icon: AlertCircle, name: 'Action needed', text: 'Something needs your attention. Open the requirement to see what the team asked for, then fix it and resubmit.' },
-  { icon: CheckCircle2, name: 'Completed', text: 'Approved. This requirement is done and there is nothing more to do here.' },
+  { icon: Clock3, name: 'Processing', text: 'Being checked. You do not need to do anything.' },
+  { icon: AlertCircle, name: 'Action needed', text: 'Open the requirement, fix what was asked for, and resubmit.' },
+  { icon: CheckCircle2, name: 'Completed', text: 'Approved and done.' },
 ]
 
 export default function RequirementStatusesGuide() {
@@ -20,7 +20,6 @@ export default function RequirementStatusesGuide() {
         </div>
       </div>
       <div className="guide-body">
-        <p>Every item on your checklist carries a status badge. Here is what each one means and what you should do about it.</p>
         <div className="guide-status-list">
           {statuses.map(({ icon: Icon, name, text }) => (
             <div key={name} className="guide-status-row">
@@ -30,7 +29,7 @@ export default function RequirementStatusesGuide() {
           ))}
         </div>
         <h3>A note on Action needed</h3>
-        <p>This is the only status that asks something of you. Common reasons are a blurry upload, a wrong document, or a missing page. Open the requirement, read the note from the team, and upload a corrected file. Your resubmission goes back into Processing.</p>
+        <p>Common reasons: blurry upload, wrong document, or missing page. Read the note on the requirement and upload a corrected file.</p>
       </div>
     </section>
   </div>

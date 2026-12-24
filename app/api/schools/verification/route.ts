@@ -153,7 +153,7 @@ export async function POST(request: Request) {
     const profile = await fetchSchoolProfileById(admin, membership.school_id)
     if (profile.verificationSchemaNeeded) {
       return NextResponse.json(
-        { error: 'School verification is waiting for the database update. You will not be locked out before it runs.', schemaNeeded: true },
+        { error: 'School verification is not available yet. You can keep using your account.', schemaNeeded: true },
         { status: 503 },
       )
     }
@@ -168,7 +168,7 @@ export async function POST(request: Request) {
     }
     if (profile.verificationStatus === 'pending_review') {
       return NextResponse.json(
-        { error: 'Your documents are already under review. UniPath will update this page after checking them.', status: 'pending_review' },
+        { error: 'Your documents are already under review.', status: 'pending_review' },
         { status: 409 },
       )
     }
@@ -266,7 +266,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       status: 'pending_review',
       submission: submissionSummary(inserted.data),
-      message: 'Documents submitted. UniPath will review them before your Student Dashboard opens.',
+      message: 'Documents submitted. Student Dashboard opens after approval.',
     }, { status: 201 })
   } catch (error) {
     if (uploadedPaths.length) {
@@ -274,7 +274,7 @@ export async function POST(request: Request) {
     }
     if (isVerificationSchemaMissing(error)) {
       return NextResponse.json(
-        { error: 'School verification is waiting for the database update. You will not be locked out before it runs.', schemaNeeded: true },
+        { error: 'School verification is not available yet. You can keep using your account.', schemaNeeded: true },
         { status: 503 },
       )
     }

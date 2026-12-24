@@ -37,35 +37,35 @@ export const DOCUMENT_SLOTS: Array<{
     slot: 'ministry_approval',
     label: 'Ministry approval or registration certificate',
     helper:
-      'State Ministry of Education, SUBEB or state quality-assurance approval letter, or certificate of registration for this school at this address. Public schools can upload the ministry/SUBEB listing letter or the principal appointment/authorization letter instead.',
+      'Ministry, SUBEB or quality-assurance approval letter, or registration certificate for this school at this address. Public schools: listing letter or principal appointment letter also works.',
     requiredFor: ['public', 'private', 'faith', 'community', 'other'],
   },
   {
     slot: 'cac_certificate',
     label: 'CAC certificate',
     helper:
-      'Corporate Affairs Commission certificate. The name and address should match the school, or explain the difference in the note below. CAC alone does not prove a school, so it is checked together with the ministry approval.',
+      'Name and address should match the school, or explain the difference in the note below.',
     requiredFor: ['private', 'faith', 'community', 'other'],
   },
   {
     slot: 'authorization_letter',
     label: 'Authorization letter',
     helper:
-      'On school letterhead, signed and stamped by the principal or proprietor, authorizing the named contact person, email and phone to manage UniPath for the school.',
+      'On school letterhead, signed and stamped by the principal or proprietor. It must name the contact person managing UniPath.',
     requiredFor: ['public', 'private', 'faith', 'community', 'other'],
   },
   {
     slot: 'contact_id',
     label: 'Contact person ID',
     helper:
-      'Government ID of the contact person: NIN slip/card, voter card, driver licence or passport. Upload the document only. Do not type your full NIN anywhere in UniPath.',
+      'NIN slip/card, voter card, driver licence or passport. Upload only. Do not type your full NIN.',
     requiredFor: ['public', 'private', 'faith', 'community', 'other'],
   },
   {
     slot: 'supporting_document',
     label: 'Supporting document',
     helper:
-      'Optional. For example a NAPPS membership certificate, or anything else that helps prove the school. Only upload address documents like a utility bill if UniPath asks for more information.',
+      'Optional. For example, a NAPPS membership certificate.',
     requiredFor: [],
   },
 ]

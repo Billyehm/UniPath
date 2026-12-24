@@ -71,7 +71,7 @@ export async function GET() {
     }
     return NextResponse.json({ summary })
   } catch {
-    return NextResponse.json({ error: 'School dashboard is not ready yet. Run the school migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Student Dashboard is not available yet. Try again later.' }, { status: 503 })
   }
 }
 
@@ -105,6 +105,6 @@ export async function POST(request: Request) {
     if (memberError) throw memberError
     return NextResponse.json({ summary: await schoolSummary(admin, user.id) }, { status: 201 })
   } catch {
-    return NextResponse.json({ error: 'School dashboard is not ready yet. Run the school migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Student Dashboard is not available yet. Try again later.' }, { status: 503 })
   }
 }

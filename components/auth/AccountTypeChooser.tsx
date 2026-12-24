@@ -52,8 +52,7 @@ export default function AccountTypeChooser({ email }: { email: string }) {
         <p className="eyebrow-dark">One quick choice</p>
         <h1>Are you a student or a school?</h1>
         <p className="account-type-helper">
-          Choose how you will use UniPath{email ? <> with <strong>{email}</strong></> : null}.
-          You can contact support if you chose wrong.
+          {email ? <>For <strong>{email}</strong>. </> : null}Chose wrong? Contact support.
         </p>
 
         <div className="account-type-cards" role="group" aria-label="Choose account type">
@@ -83,7 +82,7 @@ export default function AccountTypeChooser({ email }: { email: string }) {
         </div>
 
         <p className="account-type-note">
-          School accounts complete a short profile setup and school verification before adding students.
+          Schools complete profile setup and verification before adding students.
         </p>
         {error && <p role="alert" className="account-type-error">{error}</p>}
         <button type="button" className="account-type-signout" onClick={signOut}>

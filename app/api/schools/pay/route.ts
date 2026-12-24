@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     const gate = await schoolProfileGate(admin, parsed.data.schoolId)
     if (gate.blocked) {
       return NextResponse.json(gate.verificationBlocked && !gate.profileBlocked
-        ? { error: 'Verify your school before school payment. UniPath must approve your school documents first.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
+        ? { error: 'Verify your school before school payment.', setupRequired: true, verificationRequired: true, verificationStatus: gate.verificationStatus, setupUrl: '/dashboard/school/setup?stage=verify' }
         : { error: 'Complete your school profile before school payment.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
     }
 
@@ -77,6 +77,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ invoice, simulated: true })
   } catch {
-    return NextResponse.json({ error: 'School dashboard is not ready yet. Run the school migration in Supabase.' }, { status: 503 })
+    return NextResponse.json({ error: 'Student Dashboard is not available yet. Try again later.' }, { status: 503 })
   }
 }

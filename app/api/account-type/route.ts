@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     const current = await getDbAccountType(admin, userId)
     if (current.schemaNeeded) {
       return NextResponse.json(
-        { error: 'Account type setup is waiting for the database update. Please try again later.' },
+        { error: 'Account type setup is not available yet. Try again later.' },
         { status: 503 },
       )
     }
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
   } catch (error) {
     if (isAccountTypeSchemaMissing(error)) {
       return NextResponse.json(
-        { error: 'Account type setup is waiting for the database update. Please try again later.' },
+        { error: 'Account type setup is not available yet. Try again later.' },
         { status: 503 },
       )
     }

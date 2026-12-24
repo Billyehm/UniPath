@@ -8,7 +8,6 @@ import { centreDirectionsUrl, centreMapEmbedUrl, normalizeNigerianPhone, type Ac
 
 export default function AccreditedCentresPanel() {
   const [centres, setCentres] = useState<AccreditedCentre[]>([])
-  const [setupNeeded, setSetupNeeded] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
@@ -21,7 +20,6 @@ export default function AccreditedCentresPanel() {
         const result = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(result.error || 'Could not load accredited centres.')
         setCentres(result.centres ?? [])
-        setSetupNeeded(Boolean(result.setupNeeded))
         setSelectedId(result.centres?.[0]?.id ?? '')
       })
       .catch((loadError) => setError(loadError instanceof Error ? loadError.message : 'Could not load accredited centres.'))
@@ -49,7 +47,7 @@ export default function AccreditedCentresPanel() {
         <ShieldCheck />
         <div>
           <h2>Before you go</h2>
-          <p className="helper-note">These are centres added by UniPath. Call first, confirm the centre is currently JAMB-accredited, and confirm the official fee before you pay. Never share your JAMB password or OTP with anybody.</p>
+          <p className="helper-note">Call first. Confirm the centre is currently JAMB-accredited and confirm the official fee before you pay. Never share your JAMB password or OTP.</p>
         </div>
       </section>
 
@@ -73,7 +71,7 @@ export default function AccreditedCentresPanel() {
         <section className="adm-card centre-empty">
           <MapPin />
           <h2>No accredited centres added yet</h2>
-          <p className="helper-note">{setupNeeded ? 'UniPath is still setting this list up. ' : ''}For now, ask UniPath support for help, and confirm any centre on JAMB before you pay or travel.</p>
+          <p className="helper-note">Ask support for help, and confirm any centre on JAMB before you pay or travel.</p>
           <div className="centre-empty-actions">
             <Link className="adm-button button-primary" href="/dashboard/messages">Message support</Link>
             <a className="adm-button button-secondary" href="https://jamb.gov.ng/" target="_blank" rel="noreferrer">Check JAMB</a>
@@ -83,7 +81,7 @@ export default function AccreditedCentresPanel() {
         <section className="adm-card centre-empty">
           <Search />
           <h2>No centre matches your search</h2>
-          <p className="helper-note">Try another city or state, or clear the search to see every centre UniPath has added.</p>
+          <p className="helper-note">Try another city or state, or clear the search.</p>
           <button className="adm-button button-secondary" type="button" onClick={() => { setQuery(''); setState('') }}>Clear search</button>
         </section>
       ) : (
@@ -95,7 +93,7 @@ export default function AccreditedCentresPanel() {
                 <a className="adm-button button-primary" href={centreDirectionsUrl(selected)} target="_blank" rel="noreferrer"><Navigation />Directions</a>
               </div>
               <iframe title={`Map to ${selected.name}`} src={centreMapEmbedUrl(selected)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-              <p className="helper-note">If the map does not load, tap Directions. Call the centre before you travel.</p>
+              <p className="helper-note">If the map does not load, tap Directions.</p>
             </section>
           )}
 

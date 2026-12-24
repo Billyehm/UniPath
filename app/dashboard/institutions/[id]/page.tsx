@@ -37,11 +37,11 @@ export default async function InstitutionDetailsPage({ params }: { params: Promi
       </section>
       <aside className="adm-card subscription-card">
         <span className="subscription-icon"><Building2 /></span>
-        <h3>{courseCount} courses listed</h3><p className="helper-note">This list helps you compare. It is not a promise that every course is open this year. Confirm the course, subject combination, cut-off and deadline on the school official website.</p><Link className="adm-button button-primary" href="/dashboard/my-institutions">Add in My Institutions</Link>
+        <h3>{courseCount} courses listed</h3><Link className="adm-button button-primary" href="/dashboard/my-institutions">Add in My Institutions</Link>
         
       </aside>
     </div>
     <InstitutionCourses institutionId={institution.id} total={courseCount} />
-    <p className="disclaimer-note"><Info />Course lists can change. Before you choose this school in JAMB or pay any school fee, confirm the course and requirements on the school official website.</p>
+    <p className="disclaimer-note"><Info />Before you choose this school in JAMB or pay any fee, confirm the course, subject combination, cut-off and deadline on the school official website.</p>
   </div>
 }
