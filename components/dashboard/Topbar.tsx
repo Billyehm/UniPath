@@ -9,7 +9,7 @@ import { isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboar
 const titles: Record<string, string> = {
   '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
   '/dashboard/my-institutions': 'My Institutions', '/dashboard/institutions': 'All Institutions', '/dashboard/updates': 'News', '/dashboard/messages': 'Support Messages',
-  '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Student Profile', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment',
+  '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Student Profile', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment', '/dashboard/accredited-centres': 'Accredited Centres',
 }
 
 export default function Topbar({ onMenu, menuOpen, name, avatarUrl, unreadNotifications, isSchool }: { onMenu: () => void; menuOpen: boolean; name: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {

@@ -27,11 +27,11 @@ export default function UploadingDocumentsGuide() {
           <li>Make sure the document is clear and readable. Blurry photos get sent back.</li>
         </ul>
         <h3>Replacing a document</h3>
-        <p>If you already uploaded something and need to change it, open the same requirement and upload the new file. It replaces the old one. The button will read <strong>Replace document</strong> when a file already exists.</p>
+        <p>If you already uploaded something and need to change it, open the same checklist item and upload the new file. It replaces the old one. The button will read <strong>Replace document</strong> when a file already exists.</p>
         <h3>Written responses</h3>
-        <p>Some requirements ask for a typed answer instead of a file. Type your response in the text box on the requirement page. It saves automatically when you tap outside the box.</p>
+        <p>Some requirements ask for a typed answer instead of a file. Type your response in the text box on the checklist item page. It saves automatically when you tap outside the box.</p>
         <h3>What happens after you upload</h3>
-        <p>Your submission moves to <strong>Processing</strong>. Our team reviews every file, usually within a few working days. You will see the status change on My Documents, and we will notify you if anything needs your attention.</p>
+        <p>Your submission moves to <strong>Processing</strong>. UniPath checks the file and updates the status on My Documents. If anything is wrong, the status will tell you to send a clearer or correct copy.</p>
       </div>
     </section>
   </div>

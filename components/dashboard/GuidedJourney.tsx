@@ -119,6 +119,7 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
         <div>
           <span className="card-eyebrow">2027 admission journey</span>
           <h2>{completed.size} of {guidedStages.length} stages done</h2>
+          <p className="helper-note">Follow the stages in order. UniPath guides and checks. You submit and pay on the official JAMB or school site. A cyber café is only for printing and scanning. Only an accredited centre can do biometrics.</p>
           <div className="progress-track guided-progress"><span className="progress-fill" style={{ width: `${percent}%` }} /></div>
         </div>
         <div className="guided-summary-actions">
@@ -149,6 +150,11 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
             </div>
             <span className={`status-badge ${completed.has(activeStage.id) ? 'status-completed' : 'status-action-needed'}`}>{completed.has(activeStage.id) ? <Check /> : <Circle />}{completed.has(activeStage.id) ? 'Done' : 'Action needed'}</span>
           </div>
+          <div className="guided-explainer">
+            <p><strong>What happens here:</strong> {activeStage.summary}</p>
+            <p><strong>Where:</strong> {activeStage.where}</p>
+            {activeStage.safetyNote ? <p className="helper-note">{activeStage.safetyNote}</p> : null}
+          </div>
 
           <div className="guided-facts">
             <div><CalendarDays /><span><small>Deadline</small><strong>{activeStage.deadline}</strong></span></div>
@@ -156,7 +162,8 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
             <div><Printer /><span><small>Cyber café</small><strong>{activeStage.partnerTask}</strong></span></div>
           </div>
 
-          <h3>Prepare</h3>
+          <h3>Get these ready</h3>
+          <p className="helper-note">Tick each one when you have checked it. This tick is for your own tracking in UniPath.</p>
           <div className="guided-checklist">
             {activeStage.prepare.map((item) => {
               const isChecked = activeChecked.includes(item)
@@ -170,21 +177,24 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
 
           {activeStage.id === 'epin' ? <EpinPurchasePanel onDelivered={() => markStageDone('epin')} /> : null}
 
-          <h3>Official step</h3>
+          <h3>Do the official step</h3>
+          <p className="helper-note">{activeStage.external ? 'This opens the official site in a new tab. Enter your own password, OTP and payment details there yourself. Then come back here.' : 'This stays inside UniPath.'}</p>
           {activeStage.external ? (
             <a className="adm-button button-primary guided-official-button" href={activeStage.officialUrl} target="_blank" rel="noreferrer">{activeStage.officialLabel}<ExternalLink /></a>
           ) : (
             <Link className="adm-button button-primary guided-official-button" href={activeStage.officialUrl}>{activeStage.officialLabel}<ArrowRight /></Link>
           )}
 
-          <h3>Proof</h3>
+          <h3>Bring this back to UniPath</h3>
+          <p className="helper-note">Upload the {activeStage.proofLabel.toLowerCase()} here so you and UniPath can confirm this stage is truly done. Do not upload a photo that shows your password or OTP.</p>
           <label className="guided-proof-upload">
             <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(event) => void uploadProof(event.target.files?.[0] ?? null)} />
             <span className="upload-icon"><UploadCloud /></span>
             <strong>{busyStage === activeStage.id ? 'Uploading…' : proofName ?? activeStage.proofLabel}</strong>
-            <small>PDF, JPG, PNG or WebP</small>
+            <small>Tap to upload PDF, JPG, PNG or WebP</small>
           </label>
 
+          <p className="helper-note guided-done-note">Mark done only after the official step is finished and you have the proof. Marking done here does not submit anything to JAMB or your school.</p>
           <div className="guided-stage-actions">
             <button className="adm-button button-secondary" type="button" disabled={activeIndex === 0} onClick={() => setActiveId(guidedStages[activeIndex - 1].id)}>Previous</button>
             <button className="adm-button button-primary" type="button" onClick={toggleCompleted}>{completed.has(activeStage.id) ? 'Mark not done' : 'Mark done'}<Check /></button>

@@ -105,7 +105,7 @@ export default function EpinPurchasePanel({ onDelivered }: { onDelivered: () => 
     <div className="epin-panel">
       <div className="epin-panel-heading">
         <span className="epin-panel-icon"><TicketCheck /></span>
-        <div><h3>Buy e-PIN in UniPath</h3><span className="status-badge status-processing"><ShieldCheck />{simulated ? 'Sandbox simulation' : 'VTpass sandbox'}</span></div>
+        <div><h3>Buy e-PIN in UniPath</h3><p className="helper-note">This is still sandbox test mode. It does not buy a real JAMB e-PIN and no real PIN will be sent. For a real e-PIN, use an authorised seller and confirm your profile name before paying.</p><span className="status-badge status-processing"><ShieldCheck />{simulated ? 'Sandbox simulation' : 'VTpass sandbox'}</span></div>
       </div>
 
       <div className="epin-options" role="radiogroup" aria-label="e-PIN type">
@@ -117,16 +117,16 @@ export default function EpinPurchasePanel({ onDelivered }: { onDelivered: () => 
       </div>
 
       <div className="epin-form-grid">
-        <label>Profile code<input inputMode="numeric" autoComplete="off" maxLength={10} value={profileCode} onChange={(event) => { setProfileCode(event.target.value.replace(/\D/g, '')); setCustomerName('') }} placeholder="0123456789" /></label>
-        <label>Phone number<input inputMode="tel" autoComplete="tel" maxLength={13} value={phone} onChange={(event) => setPhone(event.target.value.replace(/[^\d+]/g, ''))} placeholder="08012345678" /></label>
+        <label>JAMB profile code<input inputMode="numeric" autoComplete="off" maxLength={10} value={profileCode} onChange={(event) => { setProfileCode(event.target.value.replace(/\D/g, '')); setCustomerName('') }} placeholder="0123456789" /></label>
+        <label>Your phone number<input inputMode="tel" autoComplete="tel" maxLength={13} value={phone} onChange={(event) => setPhone(event.target.value.replace(/[^\d+]/g, ''))} placeholder="08012345678" /></label>
       </div>
 
       {customerName ? <div className="epin-verified"><CheckCircle2 /><span><small>Profile name</small><strong>{customerName}</strong></span></div> : null}
       {order ? <div className={`epin-order-status ${order.status}`}><strong>{order.status === 'delivered' ? 'e-PIN delivered' : `Status: ${order.status}`}</strong><small>{order.requestId}</small></div> : null}
 
       <div className="epin-actions">
-        <button className="adm-button button-secondary" type="button" disabled={busy !== '' || profileCode.length !== 10} onClick={() => void verify()}>{busy === 'verify' ? <><span className="spinner" />Verifying…</> : 'Verify profile'}</button>
-        <button className="adm-button button-primary" type="button" disabled={busy !== '' || !customerName || phone.length < 11 || order?.status === 'delivered'} onClick={() => void purchase()}>{busy === 'purchase' ? <><span className="spinner" />Buying…</> : `Buy sandbox e-PIN · ${selected ? formatNaira(selected.amountKobo) : ''}`}</button>
+        <button className="adm-button button-secondary" type="button" disabled={busy !== '' || profileCode.length !== 10} onClick={() => void verify()}>{busy === 'verify' ? <><span className="spinner" />Verifying…</> : 'Check profile name'}</button>
+        <button className="adm-button button-primary" type="button" disabled={busy !== '' || !customerName || phone.length < 11 || order?.status === 'delivered'} onClick={() => void purchase()}>{busy === 'purchase' ? <><span className="spinner" />Buying…</> : `Test sandbox e-PIN · ${selected ? formatNaira(selected.amountKobo) : ''}`}</button>
         {order && order.status !== 'delivered' ? <button className="adm-button button-secondary" type="button" disabled={busy !== ''} onClick={() => void checkStatus()}><RefreshCw />Check status</button> : null}
       </div>
       {error ? <Toast message={error} onDismiss={() => setError('')} /> : null}

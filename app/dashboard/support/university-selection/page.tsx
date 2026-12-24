@@ -21,11 +21,11 @@ export default function UniversitySelectionGuide() {
           <li>Your picks appear in a pinned list at the top so you always see them first.</li>
         </ol>
         <h3>Changing your picks</h3>
-        <p>Tap the <strong>x</strong> on any pick to remove it, then choose another. You can change your selections any time before your application is finalized.</p>
+        <p>Tap the <strong>x</strong> on any pick to remove it, then choose another. You can change your selections any time when your plans change.</p>
         <h3>Exploring institutions</h3>
         <p>Tap any institution name to open its profile: courses offered, institution type, and location. Use the course search to check whether your intended course is available before you pick the school.</p>
         <h3>What your picks are used for</h3>
-        <p>Your selected institutions shape your application. Document requirements and news from our team are matched to the schools you picked, so keep the list accurate.</p>
+        <p>Your picks tell UniPath which school news to show you. Picking a school here does not apply to that school and does not change your JAMB choices. You still apply through JAMB and the school official portal.</p>
       </div>
     </section>
   </div>

@@ -60,14 +60,14 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
             <span className="mt-1 block text-xs text-[#667069]">{last ? formatDateTime(last.created_at) : ''}</span>
           </button>
         })}
-        {!tickets.length && <p className="px-1 text-sm text-[#667069]">No conversations yet.</p>}
+        {!tickets.length && <p className="px-1 text-sm text-[#667069]">No conversations yet. Start one below if you need help.</p>}
       </div>
     </aside>
     <section className="flex min-w-0 flex-col">
       <header className="border-b border-[#dfe3da] p-5">
         {creating || !selected ? <>
           <h2 className="text-xl font-bold">Start a conversation</h2>
-          <p className="text-sm text-[#667069]">Ask us anything. We reply weekdays, 8 AM–6 PM WAT.</p>
+          <p className="text-sm text-[#667069]">Ask us anything. Add your stage and payment reference if it is about money. Never send your password or OTP.</p>
         </> : <>
           <h2 className="text-xl font-bold">Support chat</h2>
           <p className="text-sm text-[#667069]">Started {formatDateTime(selected.created_at)}</p>
@@ -83,7 +83,7 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
         })}
         {creating && <div className="m-auto max-w-xs text-center text-[#667069]">
           <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#eff4ea] text-[#31583b]"><MessageCircle className="size-5" /></span>
-          <p className="mt-4 text-sm leading-6">How can we help? Write your message below and send it to start chatting with support.</p>
+          <p className="mt-4 text-sm leading-6">How can we help? Write it plainly below. Example: “I paid but my page still says pending. My reference is …”</p>
         </div>}
       </div>
       <form onSubmit={submit} className="border-t border-[#dfe3da] p-4">

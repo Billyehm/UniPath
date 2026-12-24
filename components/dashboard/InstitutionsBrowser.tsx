@@ -37,7 +37,7 @@ export default function InstitutionsBrowser({ initialInstitutions }: { initialIn
     <section className="page-intro">
       <div>
         <p className="eyebrow-dark">Institution directory</p>
-        <h2>Explore every Nigerian higher institution.</h2>
+        <h2>Find a school that fits you.</h2><p className="helper-note page-helper">Search by school name, short name like UNILAG or UNIUYO, state, or type. Open a school to see courses, then add it in My Institutions if you want news from that school.</p>
         
       </div>
       <div className="selection-counter"><strong>{initialInstitutions.length}</strong><span>institutions listed</span></div>
@@ -46,7 +46,7 @@ export default function InstitutionsBrowser({ initialInstitutions }: { initialIn
       <div className="university-toolbar">
         <label className="search-field large">
           <Search /><span className="sr-only">Search institutions</span>
-          <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="Search by name, state or ownership" />
+          <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="Search name, short name or state" />
         </label>
         <span>{visible.length} results</span>
       </div>
@@ -66,12 +66,12 @@ export default function InstitutionsBrowser({ initialInstitutions }: { initialIn
               <h3>{institution.name}</h3>
               <p className="location"><MapPin />{institution.state} · <span className="capitalize">{institution.ownership}</span></p>
               {institution.yearEstablished ? <p className="muted-line">Established {institution.yearEstablished}</p> : null}
-              <Link href={`/dashboard/institutions/${institution.id}`}>View courses <ArrowRight /></Link>
+              <Link href={`/dashboard/institutions/${institution.id}`}>View school and courses <ArrowRight /></Link>
             </article>
           ))}
         </div>
       ) : (
-        <div className="empty-state compact-empty"><Search /><h3>No institutions found</h3></div>
+        <div className="empty-state compact-empty"><Search /><h3>No school found</h3><p className="helper-note">Check the spelling, try the short name, or remove the type filter.</p></div>
       )}
       <Pagination page={safePage} totalPages={totalPages} onPage={setPage} />
     </section>

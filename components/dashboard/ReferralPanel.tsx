@@ -124,6 +124,12 @@ export default function ReferralPanel() {
           </div>
           <span className="badge">{data.simulated ? 'Sandbox simulation' : data.environment === 'sandbox' ? 'VTpass sandbox' : 'Live'}</span>
         </div>
+        <ol className="simple-steps">
+          <li><strong>Share your link</strong><span>Send it to a new student. The student must join with your link.</span></li>
+          <li><strong>Student verifies and pays</strong><span>Your friend must complete verification and payment. A school free pass alone does not earn you airtime.</span></li>
+          <li><strong>Claim ₦100 airtime</strong><span>When the reward shows Available, choose your network and phone number below.</span></li>
+        </ol>
+        <p className="helper-note">One new student can earn you airtime once. The same phone number cannot be used again and again. You cannot refer yourself. {data.simulated || data.environment === 'sandbox' ? 'Airtime is still in sandbox test mode, so a claim now will not send real airtime yet.' : ''}</p>
         <div className="referral-link-row">
           <input value={data.link} readOnly aria-label="Referral link" />
           <button className="adm-button button-secondary" type="button" onClick={copyLink}>{copied ? <Check /> : <Copy />}{copied ? 'Copied' : 'Copy link'}</button>
@@ -138,8 +144,8 @@ export default function ReferralPanel() {
       </section>
 
       <section className="adm-card referral-card">
-        <h2>Rewards</h2>
-        {!data.rewards.length && <div className="no-file">No rewards yet.</div>}
+        <h2>Your rewards</h2><p className="helper-note">Available means you can claim. Pending means wait and check status, do not claim again. Delivered means the airtime has been sent.</p>
+        {!data.rewards.length && <div className="no-file">No rewards yet. Share your link above. A reward will appear after your invited student verifies and pays.</div>}
         <div className="referral-reward-list">
           {data.rewards.map((reward) => {
             const form = forms[reward.id] || { network: 'mtn', phone: '' }
@@ -159,7 +165,7 @@ export default function ReferralPanel() {
                         {networks.map((network) => <option key={network.value} value={network.value}>{network.label}</option>)}
                       </select>
                     </label>
-                    <label>Phone number
+                    <label>Phone number for the airtime
                       <input inputMode="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForms((current) => ({ ...current, [reward.id]: { ...form, phone: event.target.value } }))} />
                     </label>
                     <button className="adm-button button-primary" type="button" disabled={claiming === reward.id} onClick={() => claim(reward)}>

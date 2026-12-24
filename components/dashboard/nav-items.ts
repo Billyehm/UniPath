@@ -1,4 +1,4 @@
-import { BarChart3, Bell, Building2, FileCheck2, Files, Gift, GraduationCap, LayoutDashboard, Newspaper, Route, School, Sparkles } from 'lucide-react'
+import { BarChart3, Bell, Building2, MapPin, FileCheck2, Files, Gift, GraduationCap, LayoutDashboard, Newspaper, Route, School, Sparkles } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export type NavItem = { href: string; label: string; icon: LucideIcon }
@@ -7,6 +7,7 @@ export const schoolNav: NavItem[] = [
   { href: '/dashboard/school', label: 'Student Dashboard', icon: School },
   { href: '/dashboard/institutions', label: 'All Institutions', icon: Building2 },
   { href: '/dashboard/analysis', label: 'Analysis', icon: BarChart3 },
+  { href: '/dashboard/accredited-centres', label: 'Accredited Centres', icon: MapPin },
 ]
 
 export const studentNavGroups: { label: string; items: NavItem[] }[] = [
@@ -24,6 +25,7 @@ export const studentNavGroups: { label: string; items: NavItem[] }[] = [
       { href: '/dashboard/my-institutions', label: 'My Institutions', icon: GraduationCap },
       { href: '/dashboard/institutions', label: 'All Institutions', icon: Building2 },
       { href: '/dashboard/updates', label: 'News', icon: Newspaper },
+      { href: '/dashboard/accredited-centres', label: 'Accredited Centres', icon: MapPin },
     ],
   },
   {

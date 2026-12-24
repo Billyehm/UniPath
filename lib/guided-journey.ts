@@ -9,6 +9,9 @@ export type GuidedStage = {
   proofLabel: string
   partnerTask: string
   feeLabel?: string
+  summary: string
+  where: string
+  safetyNote?: string
 }
 
 export const guidedStages: GuidedStage[] = [
@@ -22,28 +25,37 @@ export const guidedStages: GuidedStage[] = [
     external: false,
     proofLabel: 'Result or document photo',
     partnerTask: 'Scanning only',
+    summary: 'Check that your result, subjects and choices fit before you spend money.',
+    where: 'Here in UniPath',
+    safetyNote: 'Use the exact name and date of birth on your documents. Small differences can cause problems later.',
   },
   {
     id: 'profile-code',
     title: 'JAMB profile code',
     deadline: 'Before e-PIN purchase',
-    prepare: ['Own phone number', 'NIN', 'SMS: NIN to 55019 or 66019', 'Profile code kept private'],
+    prepare: ['Own phone number', 'NIN', 'Text NIN to 55019 or 66019', 'Profile code kept private'],
     officialLabel: 'JAMB',
     officialUrl: 'https://jamb.gov.ng/',
     external: true,
     proofLabel: 'Profile created confirmation',
     partnerTask: 'None',
+    summary: 'Create your own JAMB profile code with your NIN and your own phone number.',
+    where: 'Your phone, by SMS to JAMB',
+    safetyNote: 'Keep your profile code private. Do not give your password or OTP to UniPath, a cyber café or any centre.',
   },
   {
     id: 'epin',
     title: 'Buy e-PIN',
     deadline: '15 January 2027',
-    prepare: ['Profile code on own phone', 'Authorised seller', 'Official price', 'Payment receipt'],
+    prepare: ['Profile code on own phone', 'Authorised seller only', 'Official price', 'Payment receipt'],
     officialLabel: 'JAMB e-Facility',
     officialUrl: 'https://efacility.jamb.gov.ng/',
     external: true,
     proofLabel: 'Payment receipt',
     partnerTask: 'None',
+    summary: 'Buy the official JAMB e-PIN for your profile. The PIN is for registration, not admission.',
+    where: 'Authorised seller, or UniPath when live buying is open',
+    safetyNote: 'Check the name on the profile before you pay. The sandbox button below is only a test and does not buy a real e-PIN.',
     feeLabel: '₦7,200 without mock · ₦8,700 with mock',
   },
   {
@@ -56,18 +68,24 @@ export const guidedStages: GuidedStage[] = [
     external: true,
     proofLabel: 'Pre-registration summary',
     partnerTask: 'Printing only',
+    summary: 'Fill in your details and choices on JAMB before you go for biometrics.',
+    where: 'Official JAMB pre-registration website',
+    safetyNote: 'You enter your own details and password on JAMB. UniPath only guides you. Check every name, subject and choice before you submit.',
     feeLabel: 'Free on JAMB',
   },
   {
     id: 'biometric-registration',
     title: 'Biometric registration',
     deadline: '17 January 2027',
-    prepare: ['Accredited CBT centre', 'Profile code', 'e-PIN kept private', 'Registration slip'],
-    officialLabel: 'JAMB accredited centres',
-    officialUrl: 'https://jamb.gov.ng/',
-    external: true,
+    prepare: ['Accredited centre near you', 'Profile code', 'e-PIN kept private', 'Registration slip'],
+    officialLabel: 'Find an accredited centre',
+    officialUrl: '/dashboard/accredited-centres',
+    external: false,
     proofLabel: 'Registration slip',
     partnerTask: 'Printing only',
+    summary: 'Go in person so the centre can capture your fingerprints and photo and finish registration.',
+    where: 'An accredited CBT centre near you',
+    safetyNote: 'Call the centre first. Confirm it is currently JAMB-accredited and confirm the official fee before you pay. Never share your password or OTP.',
   },
   {
     id: 'exam-slip',
@@ -79,6 +97,9 @@ export const guidedStages: GuidedStage[] = [
     external: true,
     proofLabel: 'Examination slip',
     partnerTask: 'Printing only',
+    summary: 'Print your examination slip, check your centre, date and time, then sit the UTME yourself.',
+    where: 'JAMB e-Facility for the slip, exam centre for the UTME',
+    safetyNote: 'Go early with your slip. Only carry items JAMB allows into the exam hall.',
   },
   {
     id: 'result-olevel',
@@ -90,6 +111,9 @@ export const guidedStages: GuidedStage[] = [
     external: true,
     proofLabel: 'Result or upload confirmation',
     partnerTask: 'Printing or scanning',
+    summary: 'Check your UTME score and make sure your O’level result is uploaded and showing correctly.',
+    where: 'Official JAMB e-Facility',
+    safetyNote: 'If you used awaiting result before, upload the real result when it is out. Keep your result slip safe.',
   },
   {
     id: 'change-course',
@@ -101,6 +125,9 @@ export const guidedStages: GuidedStage[] = [
     external: true,
     proofLabel: 'Payment receipt or updated slip',
     partnerTask: 'Printing only',
+    summary: 'If your score does not fit your first choice, you may change course or institution while JAMB allows it.',
+    where: 'Official JAMB e-Facility',
+    safetyNote: 'Check the new course subject combination and cut-off information first. A change does not guarantee admission.',
   },
   {
     id: 'post-utme',
@@ -112,6 +139,9 @@ export const guidedStages: GuidedStage[] = [
     external: false,
     proofLabel: 'Screening form or receipt',
     partnerTask: 'Printing or scanning',
+    summary: 'Apply for your school screening only when the school announces it, and use the school official portal.',
+    where: 'Your chosen school official website or portal',
+    safetyNote: 'Confirm the fee and deadline on the school official page before you pay anybody.',
   },
   {
     id: 'caps',
@@ -123,6 +153,9 @@ export const guidedStages: GuidedStage[] = [
     external: true,
     proofLabel: 'Admission status or letter',
     partnerTask: 'Printing only',
+    summary: 'Watch JAMB CAPS for your admission offer. Accept only when the course and school are correct.',
+    where: 'Official JAMB e-Facility / CAPS',
+    safetyNote: 'Do not pay anybody for an admission slot. If the offer is wrong, ask support before you accept or reject.',
   },
   {
     id: 'clearance',
@@ -134,6 +167,9 @@ export const guidedStages: GuidedStage[] = [
     external: false,
     proofLabel: 'Receipt or clearance confirmation',
     partnerTask: 'Printing or photocopying',
+    summary: 'After admission, pay the school charges the school asks for and finish clearance and course registration.',
+    where: 'Your school official portal and campus offices',
+    safetyNote: 'Pay only through the school official channel and keep every receipt. Fees differ by school, so confirm on the school portal.',
   },
 ]
 

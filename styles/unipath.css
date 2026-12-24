@@ -1367,3 +1367,136 @@ img, video { max-width: 100%; }
   .up-shell .up-header, .up-quickbar, .up-menu-panel, .up-menu-scrim { display: none !important; }
   .up-shell .adm-content { padding: 0; }
 }
+
+/* Plain-language helper notes and accredited centres */
+.up-shell .helper-note, .centre-admin-card .helper-note, .centre-admin-alert p {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--adm-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.up-shell .page-helper { margin-top: 10px; font-size: 15px; }
+.up-shell .adm-card > .helper-note, .up-shell .section-heading .helper-note { margin-top: 6px; }
+.up-shell .guided-explainer {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 2px solid var(--adm-border);
+  border-left: 6px solid var(--adm-lime);
+  border-radius: 18px;
+  background: var(--adm-soft);
+}
+.up-shell .guided-explainer p { margin: 0; line-height: 1.55; }
+.up-shell .guided-explainer .helper-note { margin: 0; }
+.up-shell .guided-done-note { margin-top: 22px; }
+.up-shell .simple-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: simple-step;
+}
+.up-shell .simple-steps li {
+  position: relative;
+  display: flex;
+  min-height: 118px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 42px 14px 14px;
+  border: 2px solid var(--adm-border);
+  border-radius: 18px;
+  background: var(--adm-canvas);
+  counter-increment: simple-step;
+}
+.up-shell .simple-steps li::before {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--adm-forest);
+  color: var(--adm-lime);
+  content: counter(simple-step);
+  font-size: 13px;
+  font-weight: 900;
+}
+.up-shell .simple-steps span { color: var(--adm-muted); font-size: 13px; line-height: 1.5; }
+
+.up-shell .centre-stack { display: flex; flex-direction: column; gap: 18px; }
+.up-shell .centre-safety { display: flex; gap: 14px; align-items: flex-start; }
+.up-shell .centre-safety > svg { width: 30px; height: 30px; flex: 0 0 auto; padding: 6px; border-radius: 12px; background: var(--adm-lime-soft); color: var(--adm-forest); }
+.up-shell .centre-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.up-shell .centre-tools .search-field { flex: 1 1 320px; }
+.up-shell .centre-state-filter { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 750; }
+.up-shell .centre-state-filter select { min-height: 50px; padding: 0 14px; border: 2px solid var(--adm-border); border-radius: 14px; background: white; color: var(--adm-text); font-size: 16px; }
+.up-shell .centre-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.up-shell .centre-empty > svg { width: 42px; height: 42px; padding: 9px; border-radius: 15px; background: var(--adm-lime-soft); color: var(--adm-forest); }
+.up-shell .centre-empty-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.up-shell .centre-map-card { padding: 18px; }
+.up-shell .centre-map-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.up-shell .centre-map-card iframe { width: 100%; height: min(420px, 58vh); min-height: 300px; border: 2px solid var(--adm-border); border-radius: 20px; background: var(--adm-soft); }
+.up-shell .centre-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.up-shell .centre-card.selected { border-color: var(--adm-forest); box-shadow: 0 5px 0 var(--adm-forest); }
+.up-shell .centre-card-heading { display: flex; align-items: flex-start; gap: 12px; }
+.up-shell .centre-card-heading > div { min-width: 0; flex: 1; }
+.up-shell .centre-card-heading h2 { overflow-wrap: anywhere; }
+.up-shell .centre-card-heading p { display: flex; align-items: center; gap: 5px; margin: 5px 0 0; color: var(--adm-muted); font-size: 14px; font-weight: 650; }
+.up-shell .centre-card-heading p svg { width: 15px; }
+.up-shell .centre-mark { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 16px; background: var(--adm-forest); color: var(--adm-lime); }
+.up-shell .centre-verified { display: inline-flex; align-items: center; gap: 5px; background: var(--adm-lime-soft); color: var(--adm-forest); }
+.up-shell .centre-verified svg { width: 15px; }
+.up-shell .centre-details { display: grid; gap: 7px; margin-top: 16px; }
+.up-shell .centre-details p { margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.up-shell .centre-services { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.up-shell .centre-services span { padding: 6px 10px; border-radius: 999px; background: var(--adm-soft); color: var(--adm-forest); font-size: 13px; font-weight: 750; }
+.up-shell .centre-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.up-shell .centre-actions .adm-button { flex: 1 1 128px; min-height: 50px; padding: 0 14px; }
+.up-shell .centre-actions svg { width: 17px; }
+
+.centre-admin-stack { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+.centre-admin-alert { border-color: #e7c46a; background: #fff8df; }
+.centre-admin-heading { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 18px; }
+.centre-admin-heading > span { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: var(--adm-forest); color: var(--adm-lime); }
+.centre-admin-heading p { margin: 6px 0 0; color: var(--adm-muted); line-height: 1.55; }
+.centre-admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.centre-admin-form label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 750; }
+.centre-admin-form input, .centre-admin-form textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid #cbd5c8; border-radius: 13px; background: white; color: var(--adm-text); font: inherit; font-size: 16px; outline: 0; }
+.centre-admin-form textarea { min-height: 92px; resize: vertical; }
+.centre-admin-form input:focus, .centre-admin-form textarea:focus { border-color: #4d7656; box-shadow: 0 0 0 3px rgba(77,118,86,.14); }
+.centre-admin-wide { grid-column: 1 / -1; }
+.centre-admin-check { flex-direction: row !important; align-items: center; min-height: 50px; padding: 10px 13px; border: 1.5px solid var(--adm-border); border-radius: 13px; background: var(--adm-canvas); }
+.centre-admin-check input { width: 22px; min-height: 22px; flex: 0 0 auto; accent-color: var(--adm-forest); }
+.centre-admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.centre-admin-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.centre-admin-row { display: flex; justify-content: space-between; gap: 16px; padding: 16px; border: 1.5px solid var(--adm-border); border-radius: 17px; background: white; }
+.centre-admin-row > div:first-child { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 5px; }
+.centre-admin-row strong { display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.centre-admin-row strong svg { width: 17px; color: #2d6838; }
+.centre-admin-row small { color: var(--adm-muted); overflow-wrap: anywhere; }
+.centre-admin-row-actions { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: flex-end; gap: 8px; }
+.centre-admin-row-actions .adm-button { min-height: 44px; padding: 0 14px; }
+.centre-admin-row-actions svg { width: 16px; }
+.centre-danger { color: #991b1b !important; }
+
+@media (max-width: 860px) {
+  .up-shell .centre-grid, .up-shell .simple-steps { grid-template-columns: 1fr; }
+  .up-shell .centre-map-heading { flex-direction: column; }
+  .up-shell .centre-map-heading .adm-button { width: 100%; }
+  .up-shell .centre-tools { align-items: stretch; }
+  .up-shell .centre-state-filter, .up-shell .centre-tools .badge { width: 100%; }
+  .centre-admin-form { grid-template-columns: 1fr; }
+  .centre-admin-row { flex-direction: column; }
+  .centre-admin-row-actions { justify-content: stretch; }
+  .centre-admin-row-actions .adm-button { flex: 1 1 140px; }
+}
+@media (max-width: 430px) {
+  .up-shell .centre-actions .adm-button { flex-basis: calc(50% - 5px); }
+  .up-shell .centre-empty-actions .adm-button { width: 100%; }
+}

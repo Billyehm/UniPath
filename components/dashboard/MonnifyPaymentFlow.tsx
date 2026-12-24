@@ -78,7 +78,7 @@ export default function MonnifyPaymentFlow({ requirementId, amountKobo }: { requ
   const successful = payment?.status === 'successful' || returnState === 'paid'
 
   return <div className="payment-panel">
-    <div className="payment-amount"><span>Amount due</span><strong>{formatNaira(amountKobo)}</strong></div>
+    <p className="helper-note">This payment is for this UniPath checklist item only. It is separate from JAMB e-PIN, post-UTME and school fees. Check the amount before you continue. You will pay on Monnify, then come back here.</p><div className="payment-amount"><span>Amount to pay</span><strong>{formatNaira(amountKobo)}</strong></div>
     {testMode && payment?.status !== 'successful' && <p className="test-mode-badge">Test mode, no real money moves</p>}
 
     {successful ? (
@@ -94,18 +94,18 @@ export default function MonnifyPaymentFlow({ requirementId, amountKobo }: { requ
       <>
         {payment.checkout_url && (
           <button type="button" onClick={goToCheckout} className="adm-button button-primary full-button">
-            <ExternalLink />Continue to Monnify payment
+            <ExternalLink />Continue to pay on Monnify
           </button>
         )}
         <button type="button" disabled={busy} onClick={verify} className="adm-button button-secondary full-button">
-          {busy ? <><Loader2 className="spin" />Checking…</> : <><RefreshCw />I have paid, check status</>}
+          {busy ? <><Loader2 className="spin" />Checking…</> : <><RefreshCw />I have paid, check again</>}
         </button>
         {returnState === 'failed' && <Toast message="The payment was not completed. You can try again." onDismiss={() => setReturnState(null)} />}
       </>
     ) : (
       <>
         <button type="button" disabled={busy} onClick={initiate} className="adm-button button-primary full-button">
-          {busy ? <><Loader2 className="spin" />Starting…</> : <><ExternalLink />Pay with Monnify</>}
+          {busy ? <><Loader2 className="spin" />Starting…</> : <><ExternalLink />Pay safely with Monnify</>}
         </button>
         {(payment?.status === 'failed' || returnState === 'error') && (
           <Toast message="Something went wrong starting the payment. Please try again." onDismiss={() => setError('')} />

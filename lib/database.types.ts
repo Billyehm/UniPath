@@ -224,6 +224,12 @@ export interface Database {
         Update: { status?: string; attempts?: number; last_error?: string | null; provider_message_id?: string | null; next_attempt_at?: string | null; sent_at?: string | null; updated_at?: string }
         Relationships: Relationship[]
       }
+      accredited_centres: {
+        Row: { id: string; name: string; contact_name: string | null; phone: string; whatsapp: string | null; email: string | null; address: string; city: string; state: string; latitude: number | null; longitude: number | null; google_maps_url: string | null; services: string[]; notes: string | null; is_verified: boolean; is_active: boolean; sort_order: number; created_at: string; updated_at: string }
+        Insert: { id?: string; name: string; contact_name?: string | null; phone: string; whatsapp?: string | null; email?: string | null; address: string; city: string; state: string; latitude?: number | null; longitude?: number | null; google_maps_url?: string | null; services?: string[]; notes?: string | null; is_verified?: boolean; is_active?: boolean; sort_order?: number; created_at?: string; updated_at?: string }
+        Update: { name?: string; contact_name?: string | null; phone?: string; whatsapp?: string | null; email?: string | null; address?: string; city?: string; state?: string; latitude?: number | null; longitude?: number | null; google_maps_url?: string | null; services?: string[]; notes?: string | null; is_verified?: boolean; is_active?: boolean; sort_order?: number; updated_at?: string }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: {
