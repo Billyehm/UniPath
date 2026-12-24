@@ -41,3 +41,12 @@ set description = 'Check your screening slip after paying through the official s
     guidance = 'Send the completed slip for checking. Keep your payment record for your reference.',
     updated_at = now()
 where id = 'uniuyo-screening-slip';
+
+-- Live custom payment requirement created in Admin (found 2026-12-24):
+-- "Payment for information processing" contradicted the guidance/checking model.
+update public.requirements
+set description = 'Payment for UniPath guidance and document checking.',
+    guidance = 'Pay by bank transfer, USSD or debit card.',
+    updated_at = now()
+where id = 'req-1792669824607-823380'
+  and description = 'Payment for information processing';
