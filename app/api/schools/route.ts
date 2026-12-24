@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { schoolCreateSchema, zodErrorMessage } from '@/lib/validation'
+import { fetchSchoolProfileById } from '@/lib/school-profile'
 
 async function schoolSummary(admin: ReturnType<typeof createAdminClient>, userId: string) {
   const { data: memberships, error } = await admin
@@ -17,11 +18,13 @@ async function schoolSummary(admin: ReturnType<typeof createAdminClient>, userId
     admin.from('school_students').select('id,email,full_name,user_id,status,created_at').eq('school_id', schoolId).neq('status', 'removed').order('created_at', { ascending: true }),
     admin.from('school_invoices').select('id,reference,student_count,price_per_student_kobo,amount_kobo,status,environment,paid_at,created_at').eq('school_id', schoolId).order('created_at', { ascending: false }).limit(10),
   ])
+  const profile = school ? await fetchSchoolProfileById(admin, schoolId, { role: memberships[0].role, canEdit: ['owner', 'admin'].includes(memberships[0].role) }).catch(() => null) : null
   const studentCount = students?.length ?? 0
   const price = school?.price_per_student_kobo ?? 0
   const paidInvoice = invoices?.find((invoice) => invoice.status === 'successful') ?? null
   return {
-    school,
+    school: school && profile ? { ...school, name: profile.name || school.name, address: profile.address, city: profile.city, contact_name: profile.contactName, profile_complete: profile.complete, schema_needed: profile.schemaNeeded } : school,
+    profile,
     role: memberships[0].role,
     students: students ?? [],
     invoices: invoices ?? [],

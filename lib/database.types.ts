@@ -177,9 +177,9 @@ export interface Database {
         Relationships: Relationship[]
       }
       schools: {
-        Row: { id: string; name: string; contact_email: string; contact_phone: string | null; state: string | null; price_per_student_kobo: number; status: string; created_at: string; updated_at: string }
-        Insert: { id?: string; name: string; contact_email: string; contact_phone?: string | null; state?: string | null; price_per_student_kobo?: number; status?: string; created_at?: string; updated_at?: string }
-        Update: { name?: string; contact_email?: string; contact_phone?: string | null; state?: string | null; price_per_student_kobo?: number; status?: string; updated_at?: string }
+        Row: { id: string; name: string; contact_email: string; contact_phone: string | null; state: string | null; address: string | null; city: string | null; contact_name: string | null; whatsapp: string | null; school_type: string | null; website: string | null; estimated_final_year_students: number | null; profile_completed_at: string | null; price_per_student_kobo: number; status: string; created_at: string; updated_at: string }
+        Insert: { id?: string; name: string; contact_email: string; contact_phone?: string | null; state?: string | null; address?: string | null; city?: string | null; contact_name?: string | null; whatsapp?: string | null; school_type?: string | null; website?: string | null; estimated_final_year_students?: number | null; profile_completed_at?: string | null; price_per_student_kobo?: number; status?: string; created_at?: string; updated_at?: string }
+        Update: { name?: string; contact_email?: string; contact_phone?: string | null; state?: string | null; address?: string | null; city?: string | null; contact_name?: string | null; whatsapp?: string | null; school_type?: string | null; website?: string | null; estimated_final_year_students?: number | null; profile_completed_at?: string | null; price_per_student_kobo?: number; status?: string; updated_at?: string }
         Relationships: Relationship[]
       }
       school_members: {

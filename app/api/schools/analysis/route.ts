@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
 import { guidedStages } from '@/lib/guided-journey'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { schoolProfileGate } from '@/lib/school-profile'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +12,10 @@ export async function GET() {
   const admin = createAdminClient()
   const { data: membership } = await admin.from('school_members').select('school_id').eq('user_id', user.id).maybeSingle()
   if (!membership) return NextResponse.json({ error: 'School account required' }, { status: 403 })
+  const gate = await schoolProfileGate(admin, membership.school_id)
+  if (gate.blocked) {
+    return NextResponse.json({ error: 'Complete your school profile before using Analysis.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
+  }
 
   const { data: roster } = await admin.from('school_students')
     .select('id,email,full_name,user_id,status')

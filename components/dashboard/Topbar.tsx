@@ -9,14 +9,14 @@ import { isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboar
 const titles: Record<string, string> = {
   '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
   '/dashboard/my-institutions': 'My Institutions', '/dashboard/institutions': 'All Institutions', '/dashboard/updates': 'News', '/dashboard/messages': 'Support Messages',
-  '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Student Profile', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment', '/dashboard/accredited-centres': 'Accredited Centres',
+  '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Profile', '/dashboard/school/setup': 'School Setup', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment', '/dashboard/accredited-centres': 'Accredited Centres',
 }
 
-export default function Topbar({ onMenu, menuOpen, name, avatarUrl, unreadNotifications, isSchool }: { onMenu: () => void; menuOpen: boolean; name: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
+export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool }: { onMenu: () => void; menuOpen: boolean; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
   const pathname = usePathname()
   const title = titles[pathname] ?? (pathname.startsWith('/dashboard/documents/') ? 'Document Upload' : pathname.startsWith('/dashboard/requirements/') ? 'Requirement Details' : pathname.startsWith('/dashboard/institutions/') ? 'Institution Details' : 'UniPath')
   const primary = isSchool ? schoolNav : studentPrimaryNav
-  const initials = name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()
+  const initials = name.split(/\s+/).filter(Boolean).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'UP'
   const quick = isSchool
     ? [
         { href: '/dashboard/school', label: 'Students', icon: School },
@@ -47,7 +47,7 @@ export default function Topbar({ onMenu, menuOpen, name, avatarUrl, unreadNotifi
             <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications"><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
             <Link href="/dashboard/profile" className="up-avatar-link" aria-label={`${name}, ${isSchool ? 'school' : 'student'} profile`}>
               <span className="avatar avatar-small">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : initials}</span>
-              <span className="up-avatar-name"><strong>{name.split(' ')[0]}</strong><small>{isSchool ? 'School' : title}</small></span>
+              <span className="up-avatar-name"><strong>{isSchool ? name : name.split(' ')[0]}</strong><small>{isSchool ? (secondaryLabel || 'School profile') : title}</small></span>
             </Link>
             <button id="up-menu-button" type="button" className="up-hamburger" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="up-menu-panel" onClick={onMenu}><Menu aria-hidden="true" /></button>
           </div>

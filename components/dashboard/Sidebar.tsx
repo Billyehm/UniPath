@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ChevronRight, CircleHelp, Settings, UserRound, X } from 'lucide-react'
+import { ChevronRight, CircleHelp, Settings, X } from 'lucide-react'
 import LogoutButton from '@/components/dashboard/LogoutButton'
 import { isNavActive, schoolNav, showsUnreadBadge, studentNavGroups } from '@/components/dashboard/nav-items'
 import type { NavItem } from '@/components/dashboard/nav-items'
@@ -22,7 +22,7 @@ function DrawerLink({ item, pathname, unreadNotifications, onClose }: { item: Na
 
 /* Right-side popup menu. Replaces the old fixed left sidebar: the interior
    shell is now a top header, and this panel carries the full navigation. */
-export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifications, isSchool }: { open: boolean; onClose: () => void; name: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
+export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool }: { open: boolean; onClose: () => void; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean }) {
   const pathname = usePathname()
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -44,6 +44,8 @@ export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifica
     }
   }, [open, onClose])
 
+  const initials = name.split(/\s+/).filter(Boolean).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'UP'
+
   if (!open) return null
 
   return (
@@ -52,8 +54,8 @@ export default function Sidebar({ open, onClose, name, avatarUrl, unreadNotifica
       <aside id="up-menu-panel" className="up-menu-panel" role="dialog" aria-modal="true" aria-label="UniPath menu">
         <div className="up-menu-head">
           <Link href="/dashboard/profile" onClick={onClose} className="up-menu-profile">
-            <span className="avatar up-menu-avatar">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : <UserRound />}</span>
-            <span className="profile-info"><strong>{name}</strong><small>{isSchool ? 'School profile' : 'Student profile'}</small></span>
+            <span className="avatar up-menu-avatar">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : <span aria-hidden="true">{initials}</span>}</span>
+            <span className="profile-info"><strong>{name}</strong><small>{isSchool ? (secondaryLabel || 'School profile') : 'Student profile'}</small></span>
             <ChevronRight aria-hidden="true" />
           </Link>
           <button ref={closeRef} type="button" className="up-menu-close" aria-label="Close menu" onClick={onClose}><X aria-hidden="true" /></button>

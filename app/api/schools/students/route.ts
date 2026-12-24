@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getApiUser } from '@/lib/api-auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { schoolStudentRemoveSchema, schoolStudentsSchema, zodErrorMessage } from '@/lib/validation'
+import { schoolProfileGate } from '@/lib/school-profile'
 
 async function requireSchoolMember(admin: ReturnType<typeof createAdminClient>, userId: string, schoolId: string) {
   const { data } = await admin.from('school_members').select('role').eq('school_id', schoolId).eq('user_id', userId).maybeSingle()
@@ -35,6 +36,10 @@ export async function POST(request: Request) {
   try {
     if (!(await requireSchoolMember(admin, user.id, parsedBody.data.schoolId))) {
       return NextResponse.json({ error: 'School access required.' }, { status: 403 })
+    }
+    const gate = await schoolProfileGate(admin, parsedBody.data.schoolId)
+    if (gate.blocked) {
+      return NextResponse.json({ error: 'Complete your school profile before adding students.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
     }
     const { parsed, invalid } = parseStudents(parsedBody.data.students)
     if (!parsed.length) return NextResponse.json({ error: 'No valid student email found.', invalid }, { status: 400 })

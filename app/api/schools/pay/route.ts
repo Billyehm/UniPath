@@ -4,6 +4,7 @@ import { getApiUser } from '@/lib/api-auth'
 import { ensureReferralCode } from '@/lib/referrals'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { schoolPaySchema, zodErrorMessage } from '@/lib/validation'
+import { schoolProfileGate } from '@/lib/school-profile'
 
 export async function POST(request: Request) {
   const { user } = await getApiUser()
@@ -20,6 +21,10 @@ export async function POST(request: Request) {
     const { data: member } = await admin.from('school_members').select('role')
       .eq('school_id', parsed.data.schoolId).eq('user_id', user.id).maybeSingle()
     if (!member) return NextResponse.json({ error: 'School access required.' }, { status: 403 })
+    const gate = await schoolProfileGate(admin, parsed.data.schoolId)
+    if (gate.blocked) {
+      return NextResponse.json({ error: 'Complete your school profile before school payment.', setupRequired: true, setupUrl: '/dashboard/school/setup' }, { status: 403 })
+    }
 
     const [{ data: school }, { data: students }] = await Promise.all([
       admin.from('schools').select('id,name,price_per_student_kobo,status').eq('id', parsed.data.schoolId).single(),

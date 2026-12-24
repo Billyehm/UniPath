@@ -1,4 +1,5 @@
 import ProfileForm from '@/components/dashboard/ProfileForm'
+import SchoolProfilePanel from '@/components/dashboard/SchoolProfilePanel'
 import { requireUser } from '@/lib/auth'
 import { getApplicantAccount } from '@/lib/data/application'
 import { createClient } from '@/lib/supabase/server'
@@ -6,6 +7,14 @@ import { notFound } from 'next/navigation'
 
 export default async function ProfilePage() {
   const authenticated = await requireUser()
+  if (authenticated.isSchool) {
+    return (
+      <div className="page-stack narrow-page">
+        <section className="page-intro"><div><p className="eyebrow-dark">School profile</p><h2>{authenticated.displayName}</h2><p className="helper-note page-helper">This is how your school appears in UniPath. Your email is only for sign-in and contact, not the school name.</p></div></section>
+        <SchoolProfilePanel mode="profile" />
+      </div>
+    )
+  }
   const account = await getApplicantAccount(authenticated.id)
   if (!account.profile) notFound()
   const supabase = await createClient()

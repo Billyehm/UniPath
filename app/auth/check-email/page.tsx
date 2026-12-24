@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useState } from 'react'
+import { ClipboardEvent, KeyboardEvent, Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Check, GraduationCap, MailCheck } from 'lucide-react'
@@ -11,7 +11,9 @@ function CheckEmailContent() {
   const email = searchParams.get('email') ?? ''
   const nextParam = searchParams.get('next') ?? ''
   const next = nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '/dashboard'
-  const [code, setCode] = useState('')
+  const [digits, setDigits] = useState<string[]>(Array(6).fill(''))
+  const code = digits.join('')
+  const inputRefs = useRef<Array<HTMLInputElement | null>>([])
   const [verifying, setVerifying] = useState(false)
   const [resending, setResending] = useState(false)
   const [notice, setNotice] = useState('')
@@ -52,6 +54,60 @@ function CheckEmailContent() {
       listener.subscription.unsubscribe()
     }
   }, [email, next])
+
+  function focusDigit(index: number) {
+    const input = inputRefs.current[Math.max(0, Math.min(5, index))]
+    input?.focus()
+    input?.select()
+  }
+
+  function fillFrom(index: number, value: string) {
+    const incoming = value.replace(/\D/g, '').slice(0, 6 - index)
+    if (!incoming) return
+    setDigits((current) => {
+      const next = [...current]
+      incoming.split('').forEach((digit, offset) => { next[index + offset] = digit })
+      return next
+    })
+    focusDigit(Math.min(5, index + incoming.length))
+  }
+
+  function handleDigitChange(index: number, value: string) {
+    const clean = value.replace(/\D/g, '')
+    if (!clean) {
+      setDigits((current) => current.map((digit, i) => i === index ? '' : digit))
+      return
+    }
+    // Handles typing, browser/SMS autofill into the first box, and any
+    // multi-digit value a mobile keyboard delivers at once.
+    fillFrom(index, clean)
+  }
+
+  function handleDigitKeyDown(index: number, event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Backspace' && !digits[index] && index > 0) {
+      event.preventDefault()
+      setDigits((current) => current.map((digit, i) => i === index - 1 ? '' : digit))
+      focusDigit(index - 1)
+    } else if (event.key === 'ArrowLeft' && index > 0) {
+      event.preventDefault()
+      focusDigit(index - 1)
+    } else if (event.key === 'ArrowRight' && index < 5) {
+      event.preventDefault()
+      focusDigit(index + 1)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      focusDigit(0)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      focusDigit(5)
+    }
+  }
+
+  function handlePaste(index: number, event: ClipboardEvent<HTMLInputElement>) {
+    event.preventDefault()
+    fillFrom(index, event.clipboardData.getData('text'))
+  }
+
 
   async function resend() {
     if (!email || resending) return
@@ -97,7 +153,31 @@ function CheckEmailContent() {
     <p className="mt-3 text-center text-sm text-[#667069]">Can’t find it? Check your spam or junk folder.</p>
     {notice && <p role="alert" className={noticeType === 'success' ? 'mt-4 text-center text-sm font-medium text-emerald-700' : 'mt-4 text-center text-sm font-medium text-red-600'}>{notice}</p>}
     <form className="auth-form mt-6" onSubmit={(event) => { event.preventDefault(); verifyCode() }}>
-      <label>Confirmation code<input value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="123456" required /></label>
+      <div className="otp-field">
+        <span id="confirmation-code-label">Confirmation code</span>
+        <div className="otp-boxes" role="group" aria-labelledby="confirmation-code-label">
+          {digits.map((digit, index) => (
+            <input
+              key={index}
+              ref={(element) => { inputRefs.current[index] = element }}
+              className="otp-box"
+              value={digit}
+              onChange={(event) => handleDigitChange(index, event.target.value)}
+              onKeyDown={(event) => handleDigitKeyDown(index, event)}
+              onPaste={(event) => handlePaste(index, event)}
+              onFocus={(event) => event.currentTarget.select()}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete={index === 0 ? 'one-time-code' : 'off'}
+              aria-label={`Confirmation code digit ${index + 1} of 6`}
+              maxLength={index === 0 ? 6 : 1}
+              disabled={verifying}
+            />
+          ))}
+        </div>
+        <small className="helper-note">Type the 6 numbers from your email, or paste the full code into the first box.</small>
+      </div>
       <button type="submit" disabled={verifying || !email || code.length !== 6} className="adm-button button-primary full-button">{verifying ? <><span className="spinner" />Verifying…</> : 'Verify code'}</button>
     </form>
     <div className="mt-4">

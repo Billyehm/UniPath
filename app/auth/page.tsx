@@ -74,7 +74,7 @@ export default function AuthPage() {
             school_contact_phone: phone,
           }
         : { full_name: fullName, phone, account_type: 'student', referral_code: code || undefined }
-      const next = accountType === 'school' ? '/dashboard/school' : '/dashboard'
+      const next = accountType === 'school' ? '/dashboard/school/setup' : '/dashboard'
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: metadata, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } })
       if (error) { showMessage(error.message, 'error'); setLoading(false); return }
       if (!data.session) { window.location.href = `/auth/check-email?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`; return }
@@ -89,7 +89,7 @@ export default function AuthPage() {
     const roleName = (staff?.roles as unknown as { name: string } | null)?.name
     const { data: schoolMember } = staff ? { data: null } : await supabase.from('school_members').select('school_id').eq('user_id', data.user.id).limit(1).maybeSingle()
     stampSession()
-    window.location.href = staff ? roleName === 'support_agent' ? '/admin/support' : '/admin' : schoolMember || data.user.user_metadata?.account_type === 'school' ? '/dashboard/school' : '/dashboard'
+    window.location.href = staff ? roleName === 'support_agent' ? '/admin/support' : '/admin' : schoolMember || data.user.user_metadata?.account_type === 'school' ? '/dashboard/school/setup' : '/dashboard'
   }
 
   return <main className="auth-shell">

@@ -12,6 +12,7 @@ const COOKIE_MAX_AGE = 30 * 24 * 60 * 60 // 30 days
 export async function updateSession(request: NextRequest) {
   if (!isSupabaseConfigured()) return NextResponse.next({ request })
 
+  request.headers.set('x-pathname', request.nextUrl.pathname)
   let response = NextResponse.next({ request })
   const { url, publishableKey } = getSupabaseEnv()
   const supabase = createServerClient<Database>(url, publishableKey, {

@@ -2,11 +2,12 @@
 
 import { FormEvent, useEffect, useState } from 'react'
 import { Building2, Check, CreditCard, Download, FileUp, Trash2, UserPlus } from 'lucide-react'
+import Link from 'next/link'
 import Toast from '@/components/Toast'
 
 type Student = { id: string; email: string; full_name: string | null; user_id: string | null; status: string }
 type Summary = {
-  school: { id: string; name: string; contact_email: string; state: string | null; price_per_student_kobo: number; status: string }
+  school: { id: string; name: string; contact_email: string; state: string | null; address?: string; city?: string; contact_name?: string; profile_complete?: boolean; schema_needed?: boolean; price_per_student_kobo: number; status: string }
   students: Student[]
   totals: { students: number; registered: number; freePass: number; pricePerStudentKobo: number; amountKobo: number; paid: boolean }
 }
@@ -254,9 +255,10 @@ export default function SchoolPanel() {
       <section className="adm-card school-card">
         <div className="school-heading">
           <span className="school-icon"><Building2 /></span>
-          <div><p className="eyebrow-dark">Student Dashboard</p><h2>{summary.school.name}</h2></div>
+          <div><p className="eyebrow-dark">Student Dashboard</p><h2>{summary.school.name}</h2><p className="helper-note">{[summary.school.address, summary.school.city, summary.school.state].filter(Boolean).join(', ') || summary.school.contact_name || summary.school.contact_email}</p></div>
           <span className="badge">{summary.totals.paid ? 'Paid' : 'Payment pending'}</span>
         </div>
+        {summary.school.schema_needed ? <p className="helper-note school-setup-alert">School profile setup is waiting for the database update. You can keep working, and full setup will open after that update.</p> : summary.school.profile_complete === false ? <p className="helper-note school-setup-alert">Complete your school profile before adding students or paying. <Link href="/dashboard/school/setup">Complete school profile</Link></p> : null}
         <div className="referral-stats">
           <div><small>Students</small><strong>{summary.totals.students}</strong></div>
           <div><small>Registered</small><strong>{summary.totals.registered}</strong></div>

@@ -114,6 +114,36 @@ export const schoolPaySchema = z.object({
   schoolId: z.string().uuid(),
 })
 
+const nigerianPhoneSchema = z.string().trim().transform((value) => {
+  const compact = value.replace(/[\s()-]/g, '')
+  if (compact.startsWith('+234')) return `0${compact.slice(4)}`
+  if (compact.startsWith('234') && compact.length === 13) return `0${compact.slice(3)}`
+  return compact
+}).refine((value) => /^0[789]\d{9}$/.test(value), 'Enter a valid Nigerian phone number.')
+
+export const schoolProfileSchema = z.object({
+  name: z.string().trim().min(2, 'Enter the school name.').max(160),
+  address: z.string().trim().min(3, 'Enter the school address.').max(240),
+  city: z.string().trim().min(2, 'Enter the city or town.').max(100),
+  state: z.string().trim().min(2, 'Choose the state.').max(80),
+  contactName: z.string().trim().min(2, 'Enter the contact person.').max(120),
+  contactPhone: nigerianPhoneSchema,
+  whatsapp: z.union([z.literal(''), nigerianPhoneSchema]).optional().default(''),
+  schoolType: z.enum(['', 'public', 'private', 'other']).optional().default(''),
+  website: z.string().trim().max(240).optional().default('').transform((value) => {
+    if (!value) return ''
+    return /^https?:\/\//i.test(value) ? value : `https://${value}`
+  }).refine((value) => {
+    if (!value) return true
+    try { return Boolean(new URL(value).hostname.includes('.')) } catch { return false }
+  }, 'Enter a valid school website.'),
+  estimatedFinalYearStudents: z.union([
+    z.literal(''),
+    z.number().int().min(0).max(100000),
+    z.string().trim().regex(/^\d+$/).transform(Number),
+  ]).optional().default('').transform((value) => value === '' ? null : value),
+})
+
 export function zodErrorMessage(error: z.ZodError) {
   return error.issues.map((issue) => issue.message).join(', ')
 }
