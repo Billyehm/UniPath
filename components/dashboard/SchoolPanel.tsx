@@ -291,6 +291,7 @@ export default function SchoolPanel() {
         <div className="school-csv-import">
           <div className="up-info-heading-row">
             <strong>Import students from CSV</strong>
+            <span className="optional-pill">Optional</span>
             <UploadInfoButton guide={csvGuide} label="What should the CSV file contain?" />
           </div>
           <p className="helper-note">CSV columns: S/N, Name, Email. One student per row. Tap the (i) to see a sample.</p>

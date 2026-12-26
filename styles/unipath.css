@@ -1724,3 +1724,25 @@ img, video { max-width: 100%; }
 .up-info-text-button { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; transition: transform .12s ease; }
 .up-info-text-button svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--adm-forest); }
 .up-info-text-button:active { transform: scale(.97); }
+
+/* Optional attachment labelling + sent-for-checking state */
+.optional-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--adm-lime-soft, #f2ffd0); color: var(--adm-forest); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.up-attach-heading-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 28px 0 6px; }
+.up-attach-heading-row .guided-attach-heading { margin: 0; }
+.up-attach-heading-row + .helper-note { margin: 0 0 12px; }
+.up-info-avatar-row { align-items: center; gap: 8px; }
+.sent-checking-card { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1.5px solid #b9cdbd; border-radius: 16px; background: #f1f8ee; }
+.sent-checking-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--adm-forest); color: var(--adm-lime); }
+.sent-checking-icon svg { width: 20px; height: 20px; }
+.sent-checking-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.sent-checking-copy strong { font-size: 15px; color: var(--adm-text); }
+.sent-checking-copy small { overflow: hidden; color: var(--adm-muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.sent-again-button { position: relative; flex: 0 0 auto; cursor: pointer; }
+.sent-again-button input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.sent-again-button:active { transform: scale(.97); }
+.sent-again-button.is-disabled, .guided-proof-upload.is-disabled { opacity: .65; pointer-events: none; }
+.upload-panel .sent-checking-card { margin-top: 4px; }
+@media (max-width: 430px) {
+  .sent-checking-card { flex-wrap: wrap; padding: 14px; }
+  .sent-again-button { width: 100%; justify-content: center; }
+}

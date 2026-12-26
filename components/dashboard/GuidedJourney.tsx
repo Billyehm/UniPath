@@ -14,6 +14,13 @@ type ProgressRow = { stageId: string; completed: boolean; checkedItems: string[]
 
 const storageKey = 'unipath-guided-journey-v1'
 
+const checkStatusLabels: Record<string, string> = {
+  pending: 'Checking',
+  approved: 'Checked OK',
+  rejected: 'Not correct',
+  resubmission_requested: 'Send a clearer copy',
+}
+
 export default function GuidedJourney({ initialProgress, proofDocuments }: { initialProgress: ProgressRow[]; proofDocuments: ProofDocument[] }) {
   const [completed, setCompleted] = useState<Set<string>>(() => new Set(initialProgress.filter((row) => row.completed).map((row) => row.stageId)))
   const [checked, setChecked] = useState<Record<string, string[]>>(() => Object.fromEntries(initialProgress.map((row) => [row.stageId, row.checkedItems])))
@@ -125,6 +132,10 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
   }
 
   const proofName = uploadedProof[activeStage.id] ?? proofByStage.get(activeStage.id)?.originalName
+  const proofStatus = uploadedProof[activeStage.id]
+    ? 'Checking'
+    : checkStatusLabels[proofByStage.get(activeStage.id)?.status ?? 'pending'] ?? 'Checking'
+  const proofBusy = busyStage === activeStage.id
   const activeChecked = checked[activeStage.id] ?? []
 
   return (
@@ -198,15 +209,34 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
             <Link className="adm-button button-primary guided-official-button" href={activeStage.officialUrl}>{activeStage.officialLabel}<ArrowRight /></Link>
           )}
 
-          <h3 className="guided-attach-heading">
-            <UploadInfoButton guide={guidedStageGuides[activeStage.id]} text="Tap to see exactly what to attach" />
-          </h3>
-          <label className="guided-proof-upload">
-            <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(event) => void uploadProof(event.target.files?.[0] ?? null)} />
-            <span className="upload-icon"><UploadCloud /></span>
-            <strong>{busyStage === activeStage.id ? 'Sending…' : proofName ?? activeStage.proofLabel}</strong>
-            <small>Tap to send PDF, JPG, PNG or WebP for checking</small>
-          </label>
+          <div className="up-attach-heading-row">
+            <h3 className="guided-attach-heading">
+              <UploadInfoButton guide={guidedStageGuides[activeStage.id]} text="Tap to see exactly what to attach" />
+            </h3>
+            <span className="optional-pill">Optional</span>
+          </div>
+          <p className="helper-note">Optional. Only attach if you want UniPath to check it. You can skip this and still mark the stage done.</p>
+          {proofName ? (
+            <div className="sent-checking-card">
+              <span className="sent-checking-icon"><Check /></span>
+              <div className="sent-checking-copy">
+                <strong>Sent for checking</strong>
+                <small>{proofName}</small>
+                <small>Status: {proofBusy ? 'Sending…' : proofStatus}</small>
+              </div>
+              <label className={`adm-button button-secondary sent-again-button ${proofBusy ? 'is-disabled' : ''}`}>
+                <UploadCloud />{proofBusy ? 'Sending…' : 'Send again'}
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled={proofBusy} onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; void uploadProof(file) }} />
+              </label>
+            </div>
+          ) : (
+            <label className={`guided-proof-upload ${proofBusy ? 'is-disabled' : ''}`}>
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" disabled={proofBusy} onChange={(event) => { const file = event.target.files?.[0] ?? null; event.target.value = ''; void uploadProof(file) }} />
+              <span className="upload-icon"><UploadCloud /></span>
+              <strong>{proofBusy ? 'Sending…' : activeStage.proofLabel}</strong>
+              <small>{proofBusy ? 'Please wait' : 'Tap to send PDF, JPG, PNG or WebP for checking'}</small>
+            </label>
+          )}
 
           <p className="helper-note guided-done-note">Mark done only after the official step. Marking done here does not do the official step for you.</p>
           <div className="guided-stage-actions">
