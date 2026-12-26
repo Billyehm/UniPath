@@ -713,7 +713,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--adm-lime); outl
 .auth-success p { margin: 0 0 19px; color: var(--adm-muted); font-size: 14px; line-height: 1.55; }
 
 @media (max-width: 1180px) {
-  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .university-grid { grid-template-columns: repeat(2, 1fr); }
   .document-row { grid-template-columns: minmax(170px, 1.5fr) minmax(120px, 1fr) 110px 90px 36px; }
   .document-row > :nth-child(5) { display: none; }
@@ -758,7 +758,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--adm-lime); outl
   .dashboard-hero-grid { display: flex; flex-direction: column; }
   .progress-card, .next-action-card { padding: 22px; }
   .progress-summary { gap: 8px; flex-direction: column; }
-  .metric-grid { grid-template-columns: 1fr 1fr; }
+  .metric-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .metric-card { padding: 13px; }
   .side-stack { display: flex; }
   .activity-row { grid-template-columns: 8px minmax(0, 1fr) auto; }
@@ -915,6 +915,7 @@ img, video { max-width: 100%; }
 .guided-stage-number.done { border-color: var(--adm-forest); background: var(--adm-lime); }
 .guided-stage-number svg { width: 16px; }
 .guided-stage-detail h3 { margin: 28px 0 12px; font-size: 16px; }
+.guided-checklist-heading { scroll-margin-top: 92px; }
 .guided-stage-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--adm-border); }
 .guided-stage-heading h2 { margin-top: 5px; font-size: 30px; }
 .guided-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
@@ -1239,11 +1240,13 @@ img, video { max-width: 100%; }
 .up-shell .next-action-card { border-radius: 28px; box-shadow: 0 6px 0 rgba(23,53,31,.28); }
 .up-shell .next-action-icon { width: 50px; height: 50px; border-radius: 16px; }
 .up-shell .next-action-card h2 { font-size: 27px; font-weight: 800; }
-.up-shell .metric-card { gap: 15px; padding: 19px; border-width: 2px; border-radius: 22px; box-shadow: 0 4px 0 rgba(23,53,31,.05); }
+.up-shell .metric-card { min-width: 0; gap: 15px; padding: 19px; border-width: 2px; border-radius: 22px; box-shadow: 0 4px 0 rgba(23,53,31,.05); }
 .up-shell .metric-card:active { transform: translateY(2px) scale(.98); box-shadow: 0 1px 0 rgba(23,53,31,.08); }
 .up-shell .metric-icon { width: 49px; height: 49px; border-radius: 16px; background: var(--adm-lime-soft); }
 .up-shell .metric-icon svg { width: 22px; }
 .up-shell .metric-card strong { font-size: 22px; font-weight: 800; }
+.up-shell .metric-card > span:last-child { min-width: 0; }
+.up-shell .metric-card small { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 .up-shell .requirement-item { padding: 15px 12px; border-radius: 16px; }
 .up-shell .requirement-item:hover { background: var(--adm-soft); }
 .up-shell .mini-university { padding: 12px 8px; border-radius: 16px; transition: background .15s ease, transform .12s ease; }
@@ -1356,6 +1359,7 @@ img, video { max-width: 100%; }
   .up-shell .university-toolbar > span { align-self: flex-start; }
   .up-shell .update-row { grid-template-columns: 44px minmax(0, 1fr); gap: 13px; padding: 17px 15px; }
   .up-shell .update-icon { width: 44px; height: 44px; }
+  .up-menu-panel { top: 0; right: 0; width: 50vw; height: 60dvh; max-height: 60dvh; border-top: 0; border-right: 0; border-radius: 0 0 0 26px; }
 }
 @media (max-width: 430px) {
   .up-search-pill { display: none; }
@@ -1365,21 +1369,25 @@ img, video { max-width: 100%; }
   .up-shell .requirement-item { gap: 10px; padding: 13px 2px; }
   .up-shell .requirement-copy strong { font-size: 15px; }
   .up-shell .status-badge { padding: 5px 7px; font-size: 12px; }
-  .up-shell .metric-grid { grid-template-columns: 1fr 1fr; }
+  .up-shell .metric-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .up-shell .metric-card { flex-direction: column; align-items: flex-start; gap: 11px; padding: 16px; }
   .up-shell .progress-kpi strong { font-size: 54px; }
-  .up-menu-panel { top: 70px; right: 10px; width: min(318px, calc(100vw - 36px)); max-height: calc(100dvh - 158px); border-radius: 24px; }
-  .up-menu-head { gap: 8px; padding: 12px 12px 8px; }
-  .up-menu-profile { min-height: 56px; padding: 8px 12px; border-radius: 18px; }
-  .up-menu-avatar { width: 40px; height: 40px; }
-  .up-menu-close { width: 40px; height: 40px; }
-  .up-menu-nav { padding: 2px 12px 12px; }
+  .up-menu-head { gap: 6px; padding: 10px 10px 8px; }
+  .up-menu-profile { min-height: 52px; gap: 8px; padding: 7px 9px; border-radius: 16px; }
+  .up-menu-profile > svg { display: none; }
+  .up-menu-profile .profile-info strong { font-size: 14px; line-height: 1.25; }
+  .up-menu-profile .profile-info small { font-size: 11px; }
+  .up-menu-avatar { width: 34px; height: 34px; font-size: 13px; }
+  .up-menu-close { width: 34px; height: 34px; }
+  .up-menu-nav { padding: 2px 10px 10px; }
   .up-menu-group { padding: 8px 0 2px; }
-  .up-drawer-link { min-height: 48px; padding: 5px 8px; border-radius: 16px; font-size: 15px; }
-  .up-drawer-icon { width: 36px; height: 36px; border-radius: 12px; }
-  .up-menu-logout { padding: 4px 12px 10px; }
-  .up-menu-logout > button { min-height: 48px; border-radius: 16px; padding: 5px 8px; }
-  .up-menu-logout > button > span { width: 36px; height: 36px; border-radius: 12px; }
+  .up-drawer-link { min-height: 46px; gap: 8px; padding: 5px 7px; border-radius: 15px; font-size: 14px; }
+  .up-drawer-chevron { width: 14px; }
+  .up-drawer-icon { width: 32px; height: 32px; border-radius: 11px; }
+  .up-drawer-icon svg { width: 17px; height: 17px; }
+  .up-menu-logout { padding: 4px 10px 10px; }
+  .up-menu-logout > button { min-height: 46px; gap: 8px; border-radius: 15px; padding: 5px 7px; font-size: 14px; }
+  .up-menu-logout > button > span { width: 32px; height: 32px; border-radius: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .up-menu-panel, .up-menu-scrim { animation: none; }

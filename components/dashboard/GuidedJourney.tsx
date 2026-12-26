@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, Check, Circle, ExternalLink, FileCheck2, Printer, ShieldCheck, UploadCloud } from 'lucide-react'
 import Toast from '@/components/Toast'
@@ -19,6 +19,7 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
   const [busyStage, setBusyStage] = useState('')
   const [error, setError] = useState('')
   const [savedOnDevice, setSavedOnDevice] = useState(false)
+  const checklistHeadingRef = useRef<HTMLHeadingElement>(null)
 
   const activeStage = guidedStages.find((stage) => stage.id === activeId) ?? guidedStages[0]
   const activeIndex = guidedStages.findIndex((stage) => stage.id === activeStage.id)
@@ -74,13 +75,24 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
     void persist(activeStage.id, completed, nextChecked)
   }
 
+  function selectStage(stageId: string) {
+    setActiveId(stageId)
+    // On stacked layouts the stage list sits above the detail, so take the
+    // student straight down to the checklist for the stage they tapped.
+    if (window.innerWidth <= 980) {
+      window.requestAnimationFrame(() => {
+        checklistHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+    }
+  }
+
   function toggleCompleted() {
     const nextCompleted = new Set(completed)
     if (nextCompleted.has(activeStage.id)) nextCompleted.delete(activeStage.id)
     else nextCompleted.add(activeStage.id)
     setCompleted(nextCompleted)
     void persist(activeStage.id, nextCompleted, checked)
-    if (nextCompleted.has(activeStage.id) && activeIndex < guidedStages.length - 1) setActiveId(guidedStages[activeIndex + 1].id)
+    if (nextCompleted.has(activeStage.id) && activeIndex < guidedStages.length - 1) selectStage(guidedStages[activeIndex + 1].id)
   }
 
   function markStageDone(stageId: string) {
@@ -133,7 +145,7 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
           {guidedStages.map((stage, index) => {
             const done = completed.has(stage.id)
             return (
-              <button key={stage.id} type="button" className={`guided-stage-row ${stage.id === activeId ? 'active' : ''}`} onClick={() => setActiveId(stage.id)}>
+              <button key={stage.id} type="button" className={`guided-stage-row ${stage.id === activeId ? 'active' : ''}`} onClick={() => selectStage(stage.id)}>
                 <span className={`guided-stage-number ${done ? 'done' : ''}`}>{done ? <Check /> : index + 1}</span>
                 <span><strong>{stage.title}</strong><small>{stage.deadline}</small></span>
                 <ArrowRight />
@@ -162,7 +174,7 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
             <div><Printer /><span><small>Cyber café</small><strong>{activeStage.partnerTask}</strong></span></div>
           </div>
 
-          <h3>Get these ready</h3>
+          <h3 ref={checklistHeadingRef} className="guided-checklist-heading">Get these ready</h3>
           <div className="guided-checklist">
             {activeStage.prepare.map((item) => {
               const isChecked = activeChecked.includes(item)
@@ -195,9 +207,9 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
 
           <p className="helper-note guided-done-note">Mark done only after the official step. Marking done here does not do the official step for you.</p>
           <div className="guided-stage-actions">
-            <button className="adm-button button-secondary" type="button" disabled={activeIndex === 0} onClick={() => setActiveId(guidedStages[activeIndex - 1].id)}>Previous</button>
+            <button className="adm-button button-secondary" type="button" disabled={activeIndex === 0} onClick={() => selectStage(guidedStages[activeIndex - 1].id)}>Previous</button>
             <button className="adm-button button-primary" type="button" onClick={toggleCompleted}>{completed.has(activeStage.id) ? 'Mark not done' : 'Mark done'}<Check /></button>
-            <button className="adm-button button-secondary" type="button" disabled={activeIndex === guidedStages.length - 1} onClick={() => setActiveId(guidedStages[activeIndex + 1].id)}>Next<ArrowRight /></button>
+            <button className="adm-button button-secondary" type="button" disabled={activeIndex === guidedStages.length - 1} onClick={() => selectStage(guidedStages[activeIndex + 1].id)}>Next<ArrowRight /></button>
           </div>
         </section>
       </div>
