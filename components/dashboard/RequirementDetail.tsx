@@ -112,14 +112,8 @@ export default function RequirementDetail({ requirement, backHref = '/dashboard/
                       ? 'Sent for checking'
                       : 'Send for checking'}
                 </h3>
-                <span className="optional-pill">Optional</span>
                 {fileAllowed && <UploadInfoButton guide={guide} />}
               </div>
-              <p className="helper-note">
-                {fileAllowed
-                  ? 'Optional. Only send if you want UniPath to check it.'
-                  : 'Optional. Only write this if you want UniPath to check it.'}
-              </p>
               <p className="guidance-line">
                 <strong>What to check:</strong> {requirement.guidance || 'Make sure names and dates match your other documents.'}
               </p>
