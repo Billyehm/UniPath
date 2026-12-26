@@ -5,6 +5,8 @@ import { Building2, Check, CreditCard, Download, FileUp, Trash2, UserPlus } from
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Toast from '@/components/Toast'
+import { UploadInfoButton } from '@/components/UploadInfo'
+import { csvGuide } from '@/lib/upload-guides'
 
 type Student = { id: string; email: string; full_name: string | null; user_id: string | null; status: string }
 type Summary = {
@@ -287,6 +289,11 @@ export default function SchoolPanel() {
           <button className="adm-button button-primary" disabled={busy} type="submit"><UserPlus />Add</button>
         </form>
         <div className="school-csv-import">
+          <div className="up-info-heading-row">
+            <strong>Import students from CSV</strong>
+            <UploadInfoButton guide={csvGuide} label="What should the CSV file contain?" />
+          </div>
+          <p className="helper-note">CSV columns: S/N, Name, Email. One student per row. Tap the (i) to see a sample.</p>
           <div className="school-csv-actions">
           <label className="school-csv-upload">
             <FileUp />

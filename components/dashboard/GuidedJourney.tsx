@@ -6,6 +6,8 @@ import { ArrowRight, CalendarDays, Check, Circle, ExternalLink, FileCheck2, Prin
 import Toast from '@/components/Toast'
 import EpinPurchasePanel from '@/components/dashboard/EpinPurchasePanel'
 import { guidedStages } from '@/lib/guided-journey'
+import { UploadInfoButton } from '@/components/UploadInfo'
+import { guidedStageGuides } from '@/lib/upload-guides'
 
 type ProofDocument = { id: string; documentType: string; originalName: string; status: string }
 type ProgressRow = { stageId: string; completed: boolean; checkedItems: string[] }
@@ -196,8 +198,11 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
             <Link className="adm-button button-primary guided-official-button" href={activeStage.officialUrl}>{activeStage.officialLabel}<ArrowRight /></Link>
           )}
 
-          <h3>Bring this back to UniPath</h3>
-          <p className="helper-note">Send the {activeStage.proofLabel.toLowerCase()} for checking. Do not send a photo that shows your password or OTP.</p>
+          <div className="up-info-heading-row">
+            <h3>Bring this back to UniPath</h3>
+            <UploadInfoButton guide={guidedStageGuides[activeStage.id]} />
+          </div>
+          <p className="helper-note">Attach this for checking: {activeStage.proofLabel}. Tap the (i) to see exactly what to attach, with a sample.</p>
           <label className="guided-proof-upload">
             <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(event) => void uploadProof(event.target.files?.[0] ?? null)} />
             <span className="upload-icon"><UploadCloud /></span>

@@ -14,6 +14,8 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import Toast from '@/components/Toast'
+import { UploadInfoButton } from '@/components/UploadInfo'
+import { schoolVerificationGuides } from '@/lib/upload-guides'
 import {
   DOCUMENT_SLOTS,
   requiredSlots,
@@ -395,9 +397,10 @@ export default function SchoolVerificationPanel() {
             const keptExtra = item.slot === 'cac_certificate' && mainChoice === 'public' && files.cac_certificate
             return (
               <label key={item.slot} className="school-field-wide school-upload-field">
-                <span>
+                <span className="up-info-heading-row">
                   {item.label}{' '}
                   {isRequired ? <span className="required-label">Required</span> : <span className="optional-label">Optional</span>}
+                  <UploadInfoButton guide={schoolVerificationGuides[item.slot]} />
                 </span>
                 <span className="school-upload-box">
                   <FileUp aria-hidden="true" />
