@@ -115,7 +115,7 @@ function SampleArt({ kind }: { kind: SampleKind }) {
   )
 }
 
-export function UploadInfoButton({ guide, label }: { guide: UploadGuide; label?: string }) {
+export function UploadInfoButton({ guide, label, text }: { guide: UploadGuide; label?: string; text?: string }) {
   const [open, setOpen] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -138,7 +138,7 @@ export function UploadInfoButton({ guide, label }: { guide: UploadGuide; label?:
     <>
       <button
         type="button"
-        className="up-info-button"
+        className={text ? 'up-info-text-button' : 'up-info-button'}
         aria-label={label ?? 'What document should I attach?'}
         title={label ?? 'What document should I attach?'}
         onClick={(event) => {
@@ -147,6 +147,7 @@ export function UploadInfoButton({ guide, label }: { guide: UploadGuide; label?:
           setOpen(true)
         }}
       >
+        {text ? <span>{text}</span> : null}
         <Info aria-hidden="true" />
       </button>
       {open ? (

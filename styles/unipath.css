@@ -1720,3 +1720,7 @@ img, video { max-width: 100%; }
   .up-info-overlay, .up-info-card { animation: none; }
   .up-info-button, .up-info-close { transition: none; }
 }
+
+.up-info-text-button { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; transition: transform .12s ease; }
+.up-info-text-button svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--adm-forest); }
+.up-info-text-button:active { transform: scale(.97); }

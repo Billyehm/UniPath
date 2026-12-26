@@ -198,11 +198,9 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
             <Link className="adm-button button-primary guided-official-button" href={activeStage.officialUrl}>{activeStage.officialLabel}<ArrowRight /></Link>
           )}
 
-          <div className="up-info-heading-row">
-            <h3>Bring this back to UniPath</h3>
-            <UploadInfoButton guide={guidedStageGuides[activeStage.id]} />
-          </div>
-          <p className="helper-note">Attach this for checking: {activeStage.proofLabel}. Tap the (i) to see exactly what to attach, with a sample.</p>
+          <h3 className="guided-attach-heading">
+            <UploadInfoButton guide={guidedStageGuides[activeStage.id]} text="Tap to see exactly what to attach" />
+          </h3>
           <label className="guided-proof-upload">
             <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={(event) => void uploadProof(event.target.files?.[0] ?? null)} />
             <span className="upload-icon"><UploadCloud /></span>
