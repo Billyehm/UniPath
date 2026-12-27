@@ -77,6 +77,15 @@ export default function AuthPage() {
       const next = accountType === 'school' ? '/dashboard/school/setup' : '/dashboard'
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: metadata, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } })
       if (error) { showMessage(error.message, 'error'); setLoading(false); return }
+      // Supabase returns a user with no identities when the email already has
+      // a confirmed account, and sends no confirmation email in that case.
+      // Stay here with a clear message instead of flashing the code page.
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setMode('signin')
+        showMessage('An account with this email already exists. Sign in with your password. If you forgot it, use Forgot password below.', 'error')
+        setLoading(false)
+        return
+      }
       if (!data.session) { window.location.href = `/auth/check-email?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`; return }
       stampSession()
       window.location.href = next

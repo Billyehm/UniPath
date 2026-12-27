@@ -22,6 +22,7 @@ function CheckEmailContent() {
   useEffect(() => {
     const supabase = createClient()
     let stopped = false
+    let baselineChecked = false
     async function checkConfirmed() {
       const { data } = await supabase.auth.getSession()
       if (stopped) return
@@ -34,7 +35,19 @@ function CheckEmailContent() {
         cache: 'no-store',
       }).catch(() => null)
       const result = await response?.json().catch(() => null) as { confirmed?: boolean } | null
-      if (!stopped && result?.confirmed) {
+      if (stopped) return
+      if (!baselineChecked) {
+        baselineChecked = true
+        // Already confirmed before this page loaded usually means the email
+        // already had an account. Stay on the code page with a clear note
+        // instead of flashing and bouncing back to sign in.
+        if (result?.confirmed) {
+          setNotice('This email looks already confirmed. If you already have an account, go back and sign in. If you just signed up, enter the code from your email or resend it below.')
+          setNoticeType('error')
+        }
+        return
+      }
+      if (result?.confirmed) {
         window.location.href = `/auth?confirmed=1&email=${encodeURIComponent(email)}`
       }
     }
