@@ -5,7 +5,7 @@ const statuses = [
   { icon: Circle, name: 'Not checked yet', text: 'You have not sent this document for checking yet. Open it to see what to check.' },
   { icon: Clock3, name: 'Checking', text: 'UniPath is checking the document is correct. You do not need to do anything.' },
   { icon: AlertCircle, name: 'Check this', text: 'Open the item, fix what was asked for, and send a clearer or correct copy.' },
-  { icon: CheckCircle2, name: 'Checked OK', text: 'Checked. This document is correct and okay to use.' },
+  { icon: CheckCircle2, name: 'Checked OK', text: 'Checked. This looks correct to us and okay to use. The official decision is still JAMB’s or your school’s.' },
 ]
 
 export default function RequirementStatusesGuide() {

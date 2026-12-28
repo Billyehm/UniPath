@@ -31,7 +31,7 @@ export default function UploadingDocumentsGuide() {
         <h3>Written responses</h3>
         <p>Type your answer in the text box on the checklist item. It saves when you tap outside the box.</p>
         <h3>What happens after you send it</h3>
-        <p>Status becomes <strong>Checking</strong>. If the document is correct, it shows <strong>Checked OK</strong>: correct and okay to use. If anything is wrong, you will be asked for a clearer or correct copy.</p>
+        <p>Status becomes <strong>Checking</strong>. If the document looks correct, it shows <strong>Checked OK</strong>: this looks correct to us and okay to use. The official decision is still JAMB’s or your school’s. If anything is wrong, you will be asked for a clearer or correct copy.</p>
       </div>
     </section>
   </div>

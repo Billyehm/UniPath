@@ -55,7 +55,7 @@ export const guidedStages: GuidedStage[] = [
     partnerTask: 'None',
     summary: 'Buy the official JAMB e-PIN for your profile. The PIN is for registration, not admission.',
     where: 'Authorised seller, or UniPath when live buying is open',
-    safetyNote: 'Check the name on the profile before you pay. The sandbox button below is only a test and does not buy a real e-PIN.',
+    safetyNote: 'Check the name on the profile before you pay. Mock UTME is optional: choose it during registration if you want it, and confirm availability on the official route before paying the higher e-PIN fee. The sandbox button below is only a test and does not buy a real e-PIN.',
     feeLabel: '₦7,200 without mock · ₦8,700 with mock',
   },
   {

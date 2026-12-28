@@ -26,6 +26,7 @@ export default function AuthPage() {
     const params = new URLSearchParams(window.location.search)
     const code = params.get('ref')?.trim().toUpperCase() || ''
     if (params.get('type') === 'school') { setAccountType('school'); setMode('signup') }
+    if (params.get('mode') === 'signup') setMode('signup')
     if (params.get('confirmed') === '1') showMessage('Email confirmed. Sign in to continue.', 'success')
     if (code) {
       setReferralCode(code)
@@ -106,11 +107,13 @@ export default function AuthPage() {
     const { data: accountRow, error: accountError } = await supabase
       .from('users').select('account_type').eq('id', data.user.id).maybeSingle()
     if (!accountError) {
+      const requested = new URLSearchParams(window.location.search).get('next')
+      const safeNext = requested && requested.startsWith('/') && !requested.startsWith('//') ? requested : null
       window.location.href =
         accountRow?.account_type === 'school'
-          ? '/dashboard/school/setup'
+          ? safeNext && safeNext.startsWith('/dashboard/school') ? safeNext : '/dashboard/school/setup'
           : accountRow?.account_type === 'student'
-            ? '/dashboard'
+            ? safeNext ?? '/dashboard'
             : '/auth/account-type'
       return
     }
