@@ -15,7 +15,7 @@ const steps = [
 const features = [
   [CalendarDays, "One clear timeline", "See applications, deadlines, and next actions without jumping between spreadsheets and chats."],
   [FileCheck2, "Document checking", "Send a document if you want it checked."],
-  [MessageCircle, "Human guidance", "Get practical answers from people who understand the admissions journey in Nigeria."],
+  [MessageCircle, "Human guidance", "Message UniPath support inside the app when you are stuck. A person on the UniPath team replies."],
   [LockKeyhole, "Private by default", "Your personal information and academic records stay protected and in your control."],
 ] as const
 
