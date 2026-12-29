@@ -29,6 +29,11 @@ export default function AuthPage() {
     if (params.get('type') === 'school') { setAccountType('school'); setMode('signup') }
     if (params.get('mode') === 'signup') setMode('signup')
     if (params.get('confirmed') === '1') showMessage('Email confirmed. Sign in to continue.', 'success')
+    if (params.get('expired') === '1') {
+      params.delete('expired')
+      const clean = params.toString()
+      window.history.replaceState(null, '', clean ? `/auth?${clean}` : '/auth')
+    }
     if (code) {
       setReferralCode(code)
       setMode('signup')

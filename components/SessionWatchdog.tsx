@@ -21,6 +21,7 @@ async function expireSession() {
   try {
     await createClient().auth.signOut()
   } finally {
+    document.cookie = `${LAST_ACTIVE_COOKIE}=; path=/; max-age=0; SameSite=Lax`
     window.location.href = '/auth?expired=1'
   }
 }
