@@ -1746,3 +1746,5 @@ img, video { max-width: 100%; }
   .sent-checking-card { flex-wrap: wrap; padding: 14px; }
   .sent-again-button { width: 100%; justify-content: center; }
 }
+
+.auth-terms-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.875rem;line-height:1.45;color:#425246;cursor:pointer}.auth-terms-check input{margin-top:.2rem;width:1.1rem;height:1.1rem;accent-color:#17351f;flex-shrink:0}.auth-terms-check a{font-weight:600;color:#17351f;text-decoration:underline}
