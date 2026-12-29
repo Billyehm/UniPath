@@ -264,7 +264,7 @@ export default function SchoolPanel() {
           <div><p className="eyebrow-dark">Student Dashboard</p><h2>{summary.school.name}</h2><p className="helper-note">{[summary.school.address, summary.school.city, summary.school.state].filter(Boolean).join(', ') || summary.school.contact_name || summary.school.contact_email}</p></div>
           <span className="badge">{summary.totals.paid ? 'Paid' : 'Payment pending'}</span>
         </div>
-        {summary.school.schema_needed ? <p className="helper-note school-setup-alert">School profile setup is not available yet. You can keep working.</p> : summary.school.profile_complete === false ? <p className="helper-note school-setup-alert">Complete your school profile before adding students or paying. <Link href="/dashboard/school/setup">Complete school profile</Link></p> : null}
+        {summary.school.schema_needed ? null : summary.school.profile_complete === false ? <p className="helper-note school-setup-alert">Complete your school profile before adding students or paying. <Link href="/dashboard/school/setup">Complete school profile</Link></p> : null}
         <div className="referral-stats">
           <div><small>Students</small><strong>{summary.totals.students}</strong></div>
           <div><small>Registered</small><strong>{summary.totals.registered}</strong></div>

@@ -137,7 +137,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
               {profile.verificationStatus !== 'approved' ? ' Student Dashboard opens after approval.' : ''}
             </p>
           )}
-          {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full profile saving is not available yet. Your basic school details are safe.</p>}
+          
           {!profile.complete && !profile.schemaNeeded && <p className="helper-note school-setup-alert">Complete the school profile to continue.</p>}
           {!profile.canEdit && <p className="helper-note">Only the school owner or admin can edit this profile.</p>}
 
@@ -173,7 +173,7 @@ export default function SchoolProfilePanel({ mode }: { mode: 'setup' | 'profile'
         ))}
       </ul>
 
-      {profile.schemaNeeded && <p className="helper-note school-setup-alert">Full profile saving is not available yet. You can save the basic school name, state and phone now.</p>}
+      
       {!profile.canEdit && <p className="helper-note school-setup-alert">Only the school owner or admin can complete this profile. Ask them to sign in and finish setup.</p>}
 
       <form className="school-form school-setup-form" onSubmit={submit}>

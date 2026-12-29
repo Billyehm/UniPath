@@ -42,7 +42,7 @@ export default function AnalysisPanel() {
       </section>
 
       <section className="adm-card school-card">
-        <h2>Steps your students have reached</h2><p className="helper-note">Start follow-up at the lowest steps.</p>
+        <h2>Steps your students have reached</h2>
         <div className="analysis-list">
           {data.milestones.map((item) => (
             <div className="analysis-row" key={item.id}>
@@ -55,7 +55,7 @@ export default function AnalysisPanel() {
       </section>
 
       <section className="adm-card school-card">
-        <h2>Each student</h2><p className="helper-note">Help students with low percentages or few documents first.</p>
+        <h2>Each student</h2>
         {!data.students.length && <div className="no-file">No students yet. Add them in Student Dashboard first.</div>}
         <div className="analysis-list">
           {data.students.map((student) => (

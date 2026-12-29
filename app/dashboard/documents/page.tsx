@@ -9,7 +9,7 @@ export default async function DocumentsPage() {
   const documents = await getUploadedDocuments(user.id)
   return <div className="page-stack narrow-page">
     <section className="page-intro">
-      <div><p className="eyebrow-dark">My Documents</p><h2>Documents you sent for checking.</h2><p className="helper-note page-helper">Checking: we are confirming it is correct. Send clearer copy or Not correct: send a clearer or correct copy from your checklist.</p></div>
+      <div><p className="eyebrow-dark">My Documents</p><h2>Documents you sent for checking.</h2></div>
     </section>
     <section className="adm-card overflow-hidden">
       <div className="border-b border-[#dfe3da] bg-[#f7f8f3] px-5 py-5 sm:px-7"><div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e1ede0] text-[#17351f]"><ShieldCheck className="size-5" /></span><div><h3 className="font-bold text-[#17231b]">Sent for checking</h3><p className="helper-note">Send new documents from your checklist or the Guided Journey stage.</p></div></div></div>

@@ -18,7 +18,7 @@ export default async function DashboardPage() {
   const percent = requirements.length ? Math.round((completed / requirements.length) * 100) : 0
   return (
     <div className="page-stack">
-      <section className="page-intro"><div><p className="eyebrow-dark">Your UniPath home</p><h2>Welcome back, {user.displayName.split(' ')[0]}.</h2><p className="helper-note page-helper">Not sure where to begin? Open Guided Journey and do the first unfinished stage.</p></div><Link className="adm-button button-primary" href="/dashboard/guided">Open Guided Journey <ArrowRight /></Link></section>
+      <section className="page-intro"><div><p className="eyebrow-dark">Your UniPath home</p><h2>Welcome back, {user.displayName.split(' ')[0]}.</h2></div><Link className="adm-button button-primary" href="/dashboard/guided">Open Guided Journey <ArrowRight /></Link></section>
 
       <div className="dashboard-hero-grid">
         <ProgressCard percent={percent} completed={completed} total={requirements.length} remaining={requirements.length - completed} />

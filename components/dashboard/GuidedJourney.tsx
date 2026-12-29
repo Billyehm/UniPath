@@ -144,7 +144,7 @@ export default function GuidedJourney({ initialProgress, proofDocuments }: { ini
         <div>
           <span className="card-eyebrow">2027 admission journey</span>
           <h2>{completed.size} of {guidedStages.length} stages done</h2>
-          <p className="helper-note">Follow the stages in order. Do and pay for official steps on the JAMB or school site yourself. Cyber café: printing and scanning only. Biometrics: accredited centre only.</p>
+          <p className="helper-note">Cyber café: printing and scanning only. Biometrics: accredited centre only.</p>
           <div className="progress-track guided-progress"><span className="progress-fill" style={{ width: `${percent}%` }} /></div>
         </div>
         <div className="guided-summary-actions">
