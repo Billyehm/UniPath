@@ -39,10 +39,10 @@ export default function TermsPage() {
   return <main className="min-h-screen bg-[#f7f8f3] px-5 py-10 text-[#17231b] sm:px-8">
     <div className="mx-auto max-w-3xl">
       <Link href="/" className="inline-flex"><Logo variant="light" className="h-11 w-auto" /></Link>
-      <h1 className="mt-10 text-4xl font-semibold tracking-[-.045em]">Terms of Use</h1>
+      <h1 className="mt-8 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Terms of Use</h1>
       <p className="mt-3 text-sm text-[#667069]">Last updated 29 December 2026</p>
-      {sections.map(([title, paragraphs]) => <section key={title} className="mt-10">
-        <h2 className="text-xl font-semibold tracking-[-.03em] text-[#17351f]">{title}</h2>
+      {sections.map(([title, paragraphs]) => <section key={title} className="mt-8">
+        <h2 className="text-lg font-bold text-[#17351f]">{title}</h2>
         {paragraphs.map(text => <p key={text} className="mt-3 leading-7 text-[#425246]">{text}</p>)}
       </section>)}
       <p className="mt-12 text-sm text-[#667069]"><Link className="font-semibold text-[#17351f] underline" href="/privacy">Privacy Policy</Link> · <Link className="font-semibold text-[#17351f] underline" href="/auth">Back to UniPath</Link></p>

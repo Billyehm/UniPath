@@ -2,8 +2,9 @@
 
 import { ClipboardEvent, KeyboardEvent, Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 import { useSearchParams } from 'next/navigation'
-import { Check, GraduationCap, MailCheck } from 'lucide-react'
+import { Check, MailCheck } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 function CheckEmailContent() {
@@ -158,7 +159,7 @@ function CheckEmailContent() {
   }
 
   return <div className="auth-form-wrap">
-    <div className="auth-mobile-brand"><GraduationCap />UniPath</div>
+    <div className="auth-mobile-brand"><Logo variant="light" className="h-10 w-auto" /></div>
     <div className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-700"><MailCheck className="size-8" /></div>
     <p className="eyebrow-dark mt-6 text-center">Almost there</p>
     <h2 className="text-center">Check your email</h2>
@@ -189,12 +190,12 @@ function CheckEmailContent() {
             />
           ))}
         </div>
-        <small className="helper-note">You can paste the full code into the first box.</small>
+        <small className="text-sm font-normal text-[#667069]">You can paste the full code into the first box.</small>
       </div>
       <button type="submit" disabled={verifying || !email || code.length !== 6} className="adm-button button-primary full-button">{verifying ? <><span className="spinner" />Verifying…</> : 'Verify code'}</button>
     </form>
     <div className="mt-4">
-      <button type="button" onClick={resend} disabled={resending || !email} className="adm-button button-primary full-button">{resending ? <><span className="spinner" />Resending…</> : 'Resend confirmation email'}</button>
+      <button type="button" onClick={resend} disabled={resending || !email} className="adm-button button-secondary full-button">{resending ? <><span className="spinner" />Resending…</> : 'Resend confirmation email'}</button>
     </div>
     <div className="auth-switch"><Link href="/auth">Back to sign in</Link></div>
   </div>
@@ -202,7 +203,7 @@ function CheckEmailContent() {
 
 export default function CheckEmailPage() {
   return <main className="auth-shell">
-    <section className="auth-story"><Link href="/" className="auth-brand"><span><GraduationCap /></span>UniPath</Link><div><p className="auth-eyebrow">A clearer path to university</p><h1>Everything you need to keep moving forward.</h1><ul><li><Check />See what you’ve completed</li><li><Check />Know what you’re waiting for</li><li><Check />Understand what to do next</li></ul></div><p>Built for Nigerian university applicants.</p></section>
+    <section className="auth-story"><Link href="/" className="auth-brand"><Logo variant="dark" className="h-11 w-auto" /></Link><div><p className="auth-eyebrow">A clearer path to university</p><h1>Everything you need to keep moving forward.</h1><ul><li><Check />See what you’ve completed</li><li><Check />Know what you’re waiting for</li><li><Check />Understand what to do next</li></ul></div><p>Built for Nigerian university applicants.</p></section>
     <section className="auth-form-side"><Suspense><CheckEmailContent /></Suspense></section>
   </main>
 }

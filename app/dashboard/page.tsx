@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import { ArrowRight, CircleAlert, Clock3, FileCheck2, MessageCircle } from 'lucide-react'
+import { ArrowRight, CircleAlert, FileCheck2, MessageCircle } from 'lucide-react'
 import RequirementsList from '@/components/dashboard/RequirementsList'
 import { requireUser } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { getApplicantDocuments, getApplicantTickets } from '@/lib/data/applicant'
 import SharedStatusBadge from '@/components/shared/StatusBadge'
 import { getActiveSystemNotice, getRequirements, getSelectableInstitutions } from '@/lib/data/application'
+import { formatDate } from '@/lib/format'
 import { guidedStages } from '@/lib/guided-journey'
 import { createClient } from '@/lib/supabase/server'
 
@@ -16,14 +17,20 @@ export default async function DashboardPage() {
   const [documents, tickets, requirements, universities, systemNotice, progressResult] = await Promise.all([getApplicantDocuments(user.id), getApplicantTickets(user.id), getRequirements(user.id), getSelectableInstitutions(user.id), getActiveSystemNotice(), supabase.from('guided_step_progress').select('stage_id,completed').eq('user_id', user.id)])
   const doneStages = new Set((progressResult.data ?? []).filter((row) => row.completed).map((row) => row.stage_id))
   const nextStage = guidedStages.find((stage) => !doneStages.has(stage.id))
+  const doneCount = guidedStages.filter((stage) => doneStages.has(stage.id)).length
   const completed = requirements.filter((item) => item.status === 'completed').length
   return (
     <div className="page-stack">
-      <section className="page-intro"><div><p className="eyebrow-dark">Your UniPath home</p><h2>Welcome back, {user.displayName.split(' ')[0]}.</h2></div><Link className="adm-button button-primary" href="/dashboard/guided">Open Guided Journey <ArrowRight /></Link></section>
+      <section className="page-intro"><div><p className="eyebrow-dark">Your UniPath home</p><h2>Welcome back, {user.displayName.split(' ')[0]}.</h2></div></section>
 
-      <section className="adm-card">
-        <span className="card-eyebrow">Your next step</span>
-        {nextStage ? <><h2>{nextStage.title}</h2><p className="helper-note">{doneStages.size} of {guidedStages.length} Guided Journey stages done. {nextStage.summary}</p><Link className="adm-button button-primary" href="/dashboard/guided">Continue your Guided Journey <ArrowRight /></Link></> : <><h2>All Guided Journey stages done</h2><p className="helper-note">Keep checking CAPS and your school page for your admission status.</p><Link className="adm-button button-primary" href="/dashboard/guided">Open Guided Journey <ArrowRight /></Link></>}
+      <section className="adm-card next-step-card">
+        <div>
+          <span className="card-eyebrow">Your next step</span>
+          {nextStage ? <><h2>{nextStage.title}</h2><p className="helper-note">{nextStage.summary}</p></> : <><h2>All Guided Journey stages done</h2><p className="helper-note">Keep checking CAPS and your school page for your admission status.</p></>}
+          <div className="progress-track"><span className="progress-fill" style={{ width: `${Math.round((doneCount / guidedStages.length) * 100)}%` }} /></div>
+          <p className="helper-note">{doneCount} of {guidedStages.length} Guided Journey stages done</p>
+        </div>
+        <Link className="adm-button button-lime" href="/dashboard/guided">{nextStage ? 'Continue your Guided Journey' : 'Open Guided Journey'} <ArrowRight /></Link>
       </section>
 
       <div className="metric-grid">
@@ -40,7 +47,7 @@ export default async function DashboardPage() {
         </aside>
       </div>
 
-      <section className="adm-card"><div className="section-heading"><div><h2>Recent documents</h2></div></div>{documents.length === 0 ? <p className="helper-note">No documents sent for checking yet.</p> : <div className="activity-list">{documents.slice(0, 5).map((item) => <div className="activity-row" key={item.id}><span className="activity-dot" /><div><strong>{item.document_type}</strong><p>{item.original_name}</p></div><SharedStatusBadge value={item.review_status} /><time>{new Date(item.updated_at).toLocaleDateString()}</time></div>)}</div>}</section>
+      <section className="adm-card"><div className="section-heading"><div><h2>Recent documents</h2></div></div>{documents.length === 0 ? <p className="helper-note">No documents sent for checking yet.</p> : <div className="activity-list">{documents.slice(0, 5).map((item) => <div className="activity-row" key={item.id}><span className="activity-dot" /><div><strong>{item.document_type}</strong><p>{item.original_name}</p></div><SharedStatusBadge value={item.review_status} /><time>{formatDate(item.updated_at)}</time></div>)}</div>}</section>
     </div>
   )
 }

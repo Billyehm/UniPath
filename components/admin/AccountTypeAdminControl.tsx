@@ -44,7 +44,7 @@ export default function AccountTypeAdminControl({
 
   return (
     <div className="rounded-2xl border border-[#dfe3da] bg-[#f7f8f3] p-4">
-      <label className="text-xs font-bold uppercase tracking-wide text-[#7c857f]" htmlFor={`account-type-${userId}`}>
+      <label className="text-xs font-bold uppercase tracking-wide text-[#667069]" htmlFor={`account-type-${userId}`}>
         Account type
       </label>
       <div className="mt-2 flex flex-wrap items-center gap-2">

@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { requireUser } from '@/lib/auth'
 import { getUploadedDocuments } from '@/lib/data/application'
 import StatusBadge from '@/components/dashboard/StatusBadge'
@@ -11,9 +11,9 @@ export default async function DocumentsPage() {
     <section className="page-intro">
       <div><p className="eyebrow-dark">My Documents</p><h2>Documents you sent for checking.</h2></div>
     </section>
-    <section className="adm-card overflow-hidden">
-      <div className="border-b border-[#dfe3da] bg-[#f7f8f3] px-5 py-5 sm:px-7"><div className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e1ede0] text-[#17351f]"><ShieldCheck className="size-5" /></span><div><h3 className="font-bold text-[#17231b]">Sent for checking</h3><p className="helper-note">Send new documents from your checklist or the Guided Journey stage.</p></div></div></div>
-      <div className="px-5 sm:px-7">{documents.map((document) => <a key={document.id} href={document.previewUrl || '#'} target="_blank" rel="noreferrer" className="requirement-item"><span className="requirement-copy"><strong>{document.title}</strong><span>{document.fileName}</span></span><span className="requirement-meta"><StatusBadge status={document.status as RequirementStatus} /><span className="row-arrow"><ArrowRight /></span></span></a>)}{!documents.length && <div className="py-14 text-center text-sm text-[#667069]">No documents sent for checking yet. Start with your O’level or A’level result from your checklist.</div>}</div>
+    <section className="adm-card">
+      <div className="section-heading"><div><h2>Sent for checking</h2><p className="helper-note">Send new documents from your checklist or the Guided Journey stage.</p></div></div>
+      <div className="requirements-list">{documents.map((document) => <a key={document.id} href={document.previewUrl || '#'} target="_blank" rel="noreferrer" className="requirement-item"><span className="requirement-copy"><strong>{document.title}</strong><span>{document.fileName}</span></span><span className="requirement-meta"><StatusBadge status={document.status as RequirementStatus} /><span className="row-arrow"><ArrowRight /></span></span></a>)}{!documents.length && <div className="py-14 text-center text-sm text-[#667069]">No documents sent for checking yet. Start with your O’level or A’level result from your checklist.</div>}</div>
     </section>
   </div>
 }
