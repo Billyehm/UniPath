@@ -76,16 +76,18 @@ function AuthForm() {
       const phone = String(form.get('phone') ?? '')
       const code = accountType === 'student' ? String(form.get('referralCode') ?? referralCode).trim().toUpperCase() : ''
       if (code) window.localStorage.setItem('unipath_referral_code', code)
+      const firstName = fullName.trim().split(/\s+/)[0] ?? ''
       const metadata = accountType === 'school'
         ? {
             full_name: fullName,
+            first_name: firstName,
             phone,
             account_type: 'school',
             school_name: String(form.get('schoolName') ?? ''),
             school_contact_email: email.trim().toLowerCase(),
             school_contact_phone: phone,
           }
-        : { full_name: fullName, phone, account_type: 'student', referral_code: code || undefined }
+        : { full_name: fullName, first_name: firstName, phone, account_type: 'student', referral_code: code || undefined }
       const next = accountType === 'school' ? '/dashboard/school/setup' : '/dashboard'
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: metadata, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } })
       if (error) { showMessage(error.message, 'error'); setLoading(false); return }

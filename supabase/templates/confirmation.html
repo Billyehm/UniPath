@@ -1,0 +1,9 @@
+<div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#17351f">
+  <img src="https://unipath-seven-xi.vercel.app/logo-forest.png" alt="UniPath" width="180" style="display:block;margin:0 auto 24px" />
+  <h2 style="text-align:center;margin:0 0 12px">Hi {{ if .Data.first_name }}{{ .Data.first_name }}{{ else }}there{{ end }}, confirm your UniPath account</h2>
+  <p style="text-align:center;line-height:1.6;margin:0 0 20px">Enter this code in UniPath to confirm your email:</p>
+  <p style="text-align:center;font-size:32px;font-weight:700;letter-spacing:8px;margin:0 0 20px">{{ .Token }}</p>
+  <p style="text-align:center;line-height:1.6;margin:0 0 24px">Or tap the button below:</p>
+  <p style="text-align:center;margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="background:#17351f;color:#d8ff63;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:700">Confirm email</a></p>
+  <p style="text-align:center;color:#5b6b5f;font-size:13px;line-height:1.6;margin:0">If you did not create a UniPath account, ignore this email. Never share this code with anyone.</p>
+</div>
