@@ -55,7 +55,7 @@ function AuthForm() {
 
   useEffect(() => {
     if (!message) return
-    const timer = window.setTimeout(() => setMessage(''), 3000)
+    const timer = window.setTimeout(() => setMessage(''), 5000)
     return () => window.clearTimeout(timer)
   }, [message])
 
