@@ -3,7 +3,7 @@
 import { FormEvent, Suspense, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowRight, Building2, Check, Eye, EyeOff, GraduationCap } from 'lucide-react'
+import { ArrowRight, Building2, Check, CircleAlert, CircleCheck, Eye, EyeOff, GraduationCap } from 'lucide-react'
 import Logo from '@/components/Logo'
 import { createClient } from '@/lib/supabase/client'
 
@@ -52,6 +52,12 @@ function AuthForm() {
     setMessage(text)
     setMessageType(type)
   }
+
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 3000)
+    return () => window.clearTimeout(timer)
+  }, [message])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setLoading(true); setMessage('')
@@ -167,7 +173,7 @@ function AuthForm() {
       {mode === 'signup' && <div className={`account-type-toggle ${accountType}`} role="tablist" aria-label="Account type"><span className="account-type-thumb" /><button type="button" role="tab" aria-selected={accountType === 'student'} className={accountType === 'student' ? 'active' : ''} onClick={() => setAccountType('student')}><GraduationCap />Individual</button><button type="button" role="tab" aria-selected={accountType === 'school'} className={accountType === 'school' ? 'active' : ''} onClick={() => setAccountType('school')}><Building2 />School</button></div>}
       <form className="auth-form" onSubmit={submit}>{mode === 'signup' && (accountType === 'school' ? <><label>School name<input name="schoolName" autoComplete="organization" placeholder="Enter school name" required /></label><label>Contact person<input name="name" autoComplete="name" placeholder="Enter contact name" required /></label><label>Contact phone<input name="phone" type="tel" autoComplete="tel" placeholder="08012345678" required /></label></> : <><label>Full name<input name="name" autoComplete="name" placeholder="Enter your full name" required /></label><label>Phone number (optional)<input name="phone" type="tel" autoComplete="tel" placeholder="08012345678" /></label></>)}<label>Email address<input type="email" name="email" value={emailValue} onChange={(event) => setEmailValue(event.target.value)} autoComplete="email" placeholder="you@example.com" required /></label>{mode !== 'reset' && <label>Password<div className="password-field"><input type={showPassword ? 'text' : 'password'} name="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} placeholder="At least 8 characters" minLength={8} required /><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff /> : <Eye />}</button></div></label>}{mode === 'signup' && accountType === 'student' && <label>Referral code (optional)<input name="referralCode" value={referralCode} onChange={(event) => setReferralCode(event.target.value.toUpperCase())} autoComplete="off" /></label>}{mode === 'signin' && <div className="auth-options"><label><input type="checkbox" />Remember me</label><button type="button" onClick={() => { setMode('reset'); setMessage('') }}>Forgot password?</button></div>}{mode === 'signup' && <label className="auth-terms-check"><input type="checkbox" checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} /><span>I agree to UniPath’s <a href="/terms" target="_blank" rel="noreferrer">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span></label>}<button className="adm-button button-primary full-button" disabled={loading || (mode === 'signup' && !acceptedTerms)} type="submit">{loading ? <><span className="spinner" />Please wait…</> : <>{mode === 'signin' ? 'Sign in' : mode === 'signup' ? accountType === 'school' ? 'Create school account' : 'Create individual student account' : 'Send reset link'} <ArrowRight /></>}</button></form>
       {mode === 'signin' && <p className="auth-terms"><a href="/terms" target="_blank" rel="noreferrer">Terms of Use</a> · <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a></p>}
-      {message && <p role="alert" className={messageType === 'success' ? 'mt-4 text-center text-sm font-medium text-emerald-700' : 'mt-4 rounded-xl bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700'}>{message}</p>}
+      {message && <div role="alert" className={messageType === 'success' ? 'auth-toast auth-toast-success' : 'auth-toast auth-toast-error'}>{messageType === 'success' ? <CircleCheck /> : <CircleAlert />}<span>{message}</span></div>}
       {mode === 'reset' ? <div className="auth-switch">Remembered your password? <button onClick={() => { setMode('signin'); setMessage('') }}>Sign in</button></div> : <div className="auth-switch">{mode === 'signin' ? 'New to UniPath?' : 'Already have an account?'} <button onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage('') }}>{mode === 'signin' ? 'Create an account' : 'Sign in'}</button></div>}</div></section>
   </main>
 }
