@@ -107,7 +107,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
       </label>
       <fieldset>
         <legend className="text-sm font-semibold">Submission type</legend>
-        <div className="mt-2 grid gap-2 grid-cols-2 lg:grid-cols-4">
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {(['file', 'text', 'both', 'payment'] as const).map((mode) => (
             <label key={mode} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${form.submissionType === mode ? 'border-[#64806b] bg-[#eff4ea]' : 'border-[#dfe3da]'}`}>
               <input type="radio" checked={form.submissionType === mode} onChange={() => change('submissionType', mode)} className="accent-[#31583b]" />
@@ -132,13 +132,13 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
   }
 
   return (
-    <div className="grid gap-6">
-      <section className="rounded-3xl border border-[#dfe3da] bg-white p-5 sm:p-6">
+    <div className="grid grid-cols-1 gap-5">
+      <section className="rounded-2xl border border-[#dfe3da] bg-white p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-xl bg-[#eff4ea] text-[#17351f]"><Plus className="size-5" /></span>
             <div>
-              <h3 className="font-bold">New requirement</h3>
+              <h3 className="font-bold">Add a requirement</h3>
               
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
           </button>
         </div>
         {showNewForm && (
-          <form onSubmit={create} className="mt-6 space-y-4 border-t border-[#edf0e9] pt-6">
+          <form onSubmit={create} className="mt-5 space-y-4 border-t border-[#edf0e9] pt-5">
             {fields(newForm, changeNew)}
             <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#17351f] px-6 text-sm font-bold text-white disabled:opacity-60">
               <Plus className="size-4" />{saving ? <><span className="spinner" />Saving…</> : 'Add requirement'}
@@ -161,8 +161,8 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
         )}
       </section>
 
-      <section className="overflow-hidden rounded-3xl border border-[#dfe3da] bg-white">
-        <div className="border-b border-[#dfe3da] px-5 py-5 sm:px-6">
+      <section className="overflow-hidden rounded-2xl border border-[#dfe3da] bg-white">
+        <div className="border-b border-[#dfe3da] px-4 py-4 sm:px-6">
           <h3 className="font-bold">Published requirements</h3>
           
         </div>
@@ -171,25 +171,25 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
             const expanded = expandedId === item.id
             return (
               <article key={item.id}>
-                <div className="flex items-center gap-1 px-3 sm:px-4">
+                <div className="flex items-center gap-1 px-2 sm:px-4">
                   <span className="flex shrink-0 flex-col">
-                    <button type="button" onClick={() => void move(index, -1)} disabled={index === 0 || saving} aria-label={`Move ${item.title} up`} className="grid size-7 place-items-center rounded-lg text-[#54725d] hover:bg-[#eff4ea] disabled:opacity-30"><ArrowUp className="size-4" /></button>
-                    <button type="button" onClick={() => void move(index, 1)} disabled={index === requirements.length - 1 || saving} aria-label={`Move ${item.title} down`} className="grid size-7 place-items-center rounded-lg text-[#54725d] hover:bg-[#eff4ea] disabled:opacity-30"><ArrowDown className="size-4" /></button>
+                    <button type="button" onClick={() => void move(index, -1)} disabled={index === 0 || saving} aria-label={`Move ${item.title} up`} className="grid size-9 place-items-center rounded-lg text-[#54725d] hover:bg-[#eff4ea] disabled:opacity-30"><ArrowUp className="size-4" /></button>
+                    <button type="button" onClick={() => void move(index, 1)} disabled={index === requirements.length - 1 || saving} aria-label={`Move ${item.title} down`} className="grid size-9 place-items-center rounded-lg text-[#54725d] hover:bg-[#eff4ea] disabled:opacity-30"><ArrowDown className="size-4" /></button>
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleRow(item)}
                     aria-expanded={expanded}
-                    className={`flex min-w-0 flex-1 items-center gap-4 px-2 py-4 text-left transition hover:bg-[#f7f9f4] sm:px-3 ${expanded ? 'bg-[#f7f9f4]' : ''}`}
+                    className={`flex min-w-0 flex-1 items-center gap-3 px-2 py-4 text-left transition hover:bg-[#f7f9f4] sm:px-3 ${expanded ? 'bg-[#f7f9f4]' : ''}`}
                   >
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#eff4ea] text-sm font-bold text-[#31583b]">{index + 1}</span>
-                    <span className="min-w-0 flex-1 truncate font-bold">{item.title}</span>
+                    <span className="min-w-0 flex-1 text-sm font-bold leading-snug sm:text-base">{item.title}</span>
                     <span className="hidden rounded-full bg-[#f0f4ec] px-2.5 py-1 text-xs font-bold text-[#54725d] sm:inline">{modeLabel[item.submissionType]}</span>
                     <ChevronDown className={`size-5 shrink-0 text-[#54725d] transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
                 {expanded && (
-                  <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-[#edf0e9] bg-[#fbfdf9] px-5 py-5 sm:px-6">
+                  <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-[#edf0e9] bg-[#fbfdf9] px-4 py-4 sm:px-6">
                     {fields(editForm, changeEdit)}
                     <div className="flex flex-wrap gap-2">
                       <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#17351f] px-6 text-sm font-bold text-white disabled:opacity-60">

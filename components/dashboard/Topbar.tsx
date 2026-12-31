@@ -7,7 +7,7 @@ import Logo from '@/components/Logo'
 import { blockedSchoolNav, isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboard/nav-items'
 
 const titles: Record<string, string> = {
-  '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirement', '/dashboard/documents': 'My Documents',
+  '/dashboard': 'Overview', '/dashboard/guided': 'Guided Journey', '/dashboard/requirements': 'Requirements', '/dashboard/documents': 'My Documents',
   '/dashboard/my-institutions': 'My Institutions', '/dashboard/institutions': 'All Institutions', '/dashboard/updates': 'News', '/dashboard/messages': 'Support Messages',
   '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Profile', '/dashboard/school/setup': 'School Setup', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment', '/dashboard/accredited-centres': 'Accredited Centres',
 }

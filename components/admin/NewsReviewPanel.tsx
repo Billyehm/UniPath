@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Check, ExternalLink, Mail, RefreshCw, Rss, Save, Search, X } from 'lucide-react'
+import { formatDate, formatDateTime } from '@/lib/format'
 import Toast from '@/components/Toast'
 
 type Candidate = {
@@ -93,7 +94,7 @@ export default function NewsReviewPanel() {
     }).slice(0, 80)
   }, [data, sourceQuery, sourceFilter])
 
-  if (!data) return <section className="mt-7 rounded-3xl border border-[#dfe3da] bg-white p-8"><span className="spinner" /></section>
+  if (!data) return <section className="rounded-2xl border border-[#dfe3da] bg-white p-8"><span className="spinner" /></section>
 
   const stats = [
     ['Institutions', data.coverage.total],
@@ -106,12 +107,12 @@ export default function NewsReviewPanel() {
     ['Not checked', data.health.neverChecked],
   ] as const
 
-  return <div className="mt-7 grid gap-6">
+  return <div className="grid grid-cols-1 gap-4 sm:p-5">
     <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {stats.map(([label, value]) => <article key={label} className="rounded-2xl border border-[#dfe3da] bg-white p-4"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#54725d]">{label}</p><p className="mt-2 text-3xl font-semibold tracking-[-.04em]">{value}</p></article>)}
+      {stats.map(([label, value]) => <article key={label} className="rounded-2xl border border-[#dfe3da] bg-white p-4"><p className="text-sm text-[#667069]">{label}</p><p className="mt-1 text-2xl font-bold leading-tight tracking-tight">{value}</p></article>)}
     </section>
 
-    <section className="grid gap-3 md:grid-cols-3">
+    <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
       {Object.entries(TYPE_LABELS).map(([type, label]) => {
         const bucket = data.liveByType[type] ?? { total: 0, verified: 0, candidate: 0, missing: 0 }
         return <article key={type} className="rounded-2xl border border-[#dfe3da] bg-white p-4"><h3 className="font-bold">{label}</h3><div className="mt-3 flex flex-wrap gap-2 text-xs font-bold"><span className="rounded-full bg-[#eff4ea] px-2.5 py-1">{bucket.total} total</span><span className="rounded-full bg-[#d8ff63] px-2.5 py-1 text-[#17351f]">{bucket.verified} verified</span><span className="rounded-full bg-amber-100 px-2.5 py-1">{bucket.candidate} candidate</span><span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700">{bucket.missing} missing</span></div></article>
@@ -125,21 +126,21 @@ export default function NewsReviewPanel() {
       {Object.entries(data.emails).map(([key, value]) => <span key={key} className="inline-flex h-11 items-center rounded-xl bg-[#f7f8f3] px-3 text-xs font-bold capitalize">{key.replace('_', ' ')}: {value}</span>)}
     </section>
 
-    <section className="overflow-hidden rounded-3xl border border-[#dfe3da] bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#edf0e9] p-5">
+    <section className="overflow-hidden rounded-2xl border border-[#dfe3da] bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#edf0e9] p-4 sm:p-5">
         <h3 className="text-lg font-bold">Review queue</h3>
         <div className="flex rounded-xl bg-[#eff4ea] p-1 text-sm font-bold">
-          {(['pending', 'approved', 'rejected'] as const).map((item) => <button key={item} onClick={() => { setStatus(item); void load(item) }} className={`rounded-lg px-3 py-2 capitalize transition-transform active:scale-95 ${status === item ? 'bg-white text-[#17351f] shadow-sm' : 'text-[#54725d]'}`}>{item}</button>)}
+          {(['pending', 'approved', 'rejected'] as const).map((item) => <button key={item} onClick={() => { setStatus(item); void load(item) }} className={`min-h-10 rounded-lg px-3 capitalize transition-transform active:scale-95 ${status === item ? 'bg-white text-[#17351f] shadow-sm' : 'text-[#54725d]'}`}>{item}</button>)}
         </div>
       </div>
       {data.candidates.map((candidate) => {
         const edit = edits[candidate.id] ?? { title: candidate.title, summary: candidate.summary, category: candidate.category }
-        return <article key={candidate.id} className="border-b border-[#edf0e9] p-5 last:border-0">
+        return <article key={candidate.id} className="border-b border-[#edf0e9] p-4 sm:p-5 last:border-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span className="rounded-full bg-[#eff4ea] px-2.5 py-1">{candidate.institutionName}</span>
             <span className="rounded-full bg-[#f7f8f3] px-2.5 py-1 capitalize">{TYPE_LABELS[candidate.institutionType] ?? candidate.institutionType}</span>
             <span className="rounded-full bg-[#d8ff63] px-2.5 py-1 capitalize text-[#17351f]">{candidate.category.replace('-', ' ')}</span>
-            <span className="text-[#667069]">{new Date(candidate.published_at ?? candidate.discovered_at).toLocaleDateString()}</span>
+            <span className="text-[#667069]">{formatDate(candidate.published_at ?? candidate.discovered_at)}</span>
             <a href={candidate.canonical_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#17351f] underline transition-transform active:scale-95">Official source <ExternalLink className="size-3.5" /></a>
           </div>
           <label className="mt-4 block text-sm font-semibold">Title<input disabled={status !== 'pending'} value={edit.title} onChange={(event) => setEdits({ ...edits, [candidate.id]: { ...edit, title: event.target.value } })} className="mt-1 h-11 w-full rounded-xl border border-[#cfd6cc] px-3 font-normal outline-none focus:border-[#64806b]" /></label>
@@ -157,11 +158,11 @@ export default function NewsReviewPanel() {
       {!data.candidates.length && <p className="p-12 text-center text-sm text-[#667069]">No {status} news.</p>}
     </section>
 
-    <section className="overflow-hidden rounded-3xl border border-[#dfe3da] bg-white">
-      <div className="grid gap-3 border-b border-[#edf0e9] p-5 md:grid-cols-[1fr_220px]">
+    <section className="overflow-hidden rounded-2xl border border-[#dfe3da] bg-white">
+      <div className="grid grid-cols-1 gap-3 border-b border-[#edf0e9] p-4 sm:p-5 md:grid-cols-[1fr_220px]">
         <h3 className="text-lg font-bold">Sources</h3>
         <span className="text-sm font-bold text-[#54725d] md:text-right">{data.sources.length} institutions</span>
-        <label className="flex h-11 items-center gap-2 rounded-xl border border-[#cfd6cc] bg-white px-3"><Search className="size-4 text-[#667069]" /><input value={sourceQuery} onChange={(event) => setSourceQuery(event.target.value)} placeholder="Search institutions" className="min-w-0 flex-1 outline-none" /></label>
+        <label className="flex h-11 items-center gap-2 rounded-xl border border-[#cfd6cc] bg-white px-3"><Search className="size-4 text-[#667069]" /><input value={sourceQuery} onChange={(event) => setSourceQuery(event.target.value)} placeholder="Search institutions" className="h-full min-w-0 flex-1 bg-transparent outline-none" /></label>
         <select value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value)} className="h-11 rounded-xl border border-[#cfd6cc] bg-white px-3 outline-none focus:border-[#64806b]">
           <option value="all">All sources</option>
           <option value="verified_official">Verified</option>
@@ -176,17 +177,17 @@ export default function NewsReviewPanel() {
       </div>
       {visibleSources.map((source) => {
         const edit = sourceEdits[source.institution_id] ?? { url: source.source_url ?? '', verification: source.verification_status }
-        return <article key={source.institution_id} className="border-b border-[#edf0e9] p-5 last:border-0">
+        return <article key={source.institution_id} className="border-b border-[#edf0e9] p-4 sm:p-5 last:border-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span className="text-sm">{source.institution_name}</span>
             <span className="rounded-full bg-[#eff4ea] px-2.5 py-1">{TYPE_LABELS[source.institution_type] ?? source.institution_type}</span>
             <span className="rounded-full bg-[#f7f8f3] px-2.5 py-1">{source.state}</span>
             <span className={`rounded-full px-2.5 py-1 capitalize ${source.verification_status === 'verified_official' ? 'bg-[#d8ff63] text-[#17351f]' : source.verification_status === 'candidate_unverified' ? 'bg-amber-100' : 'bg-red-50 text-red-700'}`}>{source.verification_status.replace('_', ' ')}</span>
             <span className="rounded-full bg-[#f7f8f3] px-2.5 py-1 capitalize">{source.health_status.replace('_', ' ')}</span>
-            {source.last_checked_at && <span className="text-[#667069]">{new Date(source.last_checked_at).toLocaleString()}</span>}
+            {source.last_checked_at && <span className="text-[#667069]">{formatDateTime(source.last_checked_at)}</span>}
           </div>
           {source.last_error && <p className="mt-2 text-sm font-semibold text-red-700">{source.last_error}</p>}
-          <div className="mt-3 grid gap-3 md:grid-cols-[1fr_200px_auto]">
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_200px_auto]">
             <input value={edit.url} onChange={(event) => setSourceEdits({ ...sourceEdits, [source.institution_id]: { ...edit, url: event.target.value } })} placeholder="Official website" className="h-11 rounded-xl border border-[#cfd6cc] px-3 outline-none focus:border-[#64806b]" />
             <select value={edit.verification} onChange={(event) => setSourceEdits({ ...sourceEdits, [source.institution_id]: { ...edit, verification: event.target.value } })} className="h-11 rounded-xl border border-[#cfd6cc] bg-white px-3 outline-none focus:border-[#64806b]">
               <option value="verified_official">Verified official</option>

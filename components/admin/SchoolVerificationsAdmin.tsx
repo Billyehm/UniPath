@@ -184,7 +184,7 @@ export default function SchoolVerificationsAdmin() {
   const pendingCount = items.filter((item) => item.status === 'pending_review').length
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(320px,420px)_1fr]">
+    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(280px,340px)_minmax(0,1fr)]">
       <section className="space-y-3">
         <p className="text-sm text-[#667069]">
           <strong className="text-[#17231b]">{pendingCount}</strong> waiting for review · {items.length} school
@@ -201,7 +201,7 @@ export default function SchoolVerificationsAdmin() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="truncate font-bold">{item.name}</h3>
+                <h3 className="font-bold leading-snug">{item.name}</h3>
                 <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#31583b]">
                   {item.ownershipType === 'public' ? <Landmark className="size-3.5" /> : <Building2 className="size-3.5" />}
                   {ownershipLabel(item.ownershipType)}
@@ -209,7 +209,7 @@ export default function SchoolVerificationsAdmin() {
                 <p className="mt-1 truncate text-sm text-[#667069]">
                   {[item.city, item.state].filter(Boolean).join(', ') || 'Location not added'} · {item.contactName || item.contactEmail}
                 </p>
-                <p className="mt-1 text-xs text-[#7c857f]">
+                <p className="mt-1 text-xs text-[#667069]">
                   {item.submittedAt
                     ? `Sent ${new Date(item.submittedAt).toLocaleDateString()} · ${item.documentCount} document${item.documentCount === 1 ? '' : 's'}`
                     : 'No documents sent yet'}
@@ -222,7 +222,7 @@ export default function SchoolVerificationsAdmin() {
                 )}
               </div>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold capitalize ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold capitalize ${
                   item.status === 'approved'
                     ? 'bg-[#eff8d2] text-[#31583b]'
                     : item.status === 'pending_review'
@@ -240,19 +240,19 @@ export default function SchoolVerificationsAdmin() {
         {!items.length && <p className="py-10 text-center text-sm text-[#667069]">No school accounts yet.</p>}
       </section>
 
-      <section className="rounded-3xl border border-[#dfe3da] bg-white p-6">
+      <section className="rounded-2xl border border-[#dfe3da] bg-white p-4 sm:p-6">
         {detailLoading && <p className="text-sm text-[#667069]">Loading school…</p>}
         {!detailLoading && !detail && <p className="text-sm text-[#667069]">Choose a school to check.</p>}
         {!detailLoading && detail && (
           <div className="space-y-6">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-[#54725d]">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.08em] text-[#54725d]">
                 {detail.submission?.ownershipType === 'public' || detail.school.schoolType === 'public'
                   ? <Landmark className="size-4" />
                   : <Building2 className="size-4" />}
                 {ownershipLabel(detail.submission?.ownershipType ?? detail.school.schoolType)}
               </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-[-.04em]">{detail.school.name}</h2>
+              <h2 className="mt-1 text-xl font-bold leading-tight tracking-tight sm:text-2xl">{detail.school.name}</h2>
               <p className="mt-2 text-sm leading-6 text-[#667069]">
                 {[detail.school.address, detail.school.city, detail.school.state].filter(Boolean).join(', ') || 'Address not added'}
                 <br />
@@ -294,7 +294,7 @@ export default function SchoolVerificationsAdmin() {
 
             {detail.submission ? (
               <>
-                <div className="grid gap-3 text-sm sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                   {[
                     ['Approval / registration number', detail.submission.approvalNumber],
                     ['Issuing body', detail.submission.issuingBody],
@@ -306,7 +306,7 @@ export default function SchoolVerificationsAdmin() {
                     ['NAPPS membership ID', detail.submission.nappsId],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-xl bg-[#f7f8f3] p-3">
-                      <span className="text-xs font-bold uppercase tracking-wide text-[#7c857f]">{label}</span>
+                      <span className="text-xs font-bold uppercase tracking-wide text-[#667069]">{label}</span>
                       <strong className="mt-1 block break-words">{value || 'Not provided'}</strong>
                     </div>
                   ))}
@@ -359,7 +359,7 @@ export default function SchoolVerificationsAdmin() {
               <h3 className="flex items-center gap-2 font-bold">
                 <ShieldCheck className="size-5 text-[#31583b]" /> Review checklist
               </h3>
-              <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                 {[
                   ['approvalMatch', 'Approval issuer, school name and address match'],
                   ['cacMatch', 'CAC name/address match, or difference explained'],

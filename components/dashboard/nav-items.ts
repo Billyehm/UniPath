@@ -40,7 +40,7 @@ export const studentNavGroups: { label: string; items: NavItem[] }[] = [
     label: 'My UniPath',
     items: [
       { href: '/dashboard/documents', label: 'My Documents', icon: Files },
-      { href: '/dashboard/requirements', label: 'Requirement', icon: FileCheck2 },
+      { href: '/dashboard/requirements', label: 'Requirements', icon: FileCheck2 },
       { href: '/dashboard/referrals', label: 'Referrals', icon: Gift },
       { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
       { href: '/dashboard/school', label: 'Student Dashboard', icon: School },

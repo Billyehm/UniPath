@@ -39,12 +39,12 @@ export default function AdminInstitutionCourses({ institutionId, total }: { inst
     return () => { cancelled = true }
   }, [institutionId, debouncedQuery])
 
-  return <section className="mt-6 rounded-2xl border border-[#dfe3da] bg-white p-5 md:p-7">
-    <h2 className="text-xl font-bold">Courses</h2>
+  return <section className="rounded-2xl border border-[#dfe3da] bg-white p-5 md:p-7">
+    <h2 className="text-lg font-bold">Courses</h2>
     
-    <label className="mt-4 flex h-11 w-full max-w-xl items-center gap-2 rounded-xl border border-[#dfe3da] bg-white px-3">
+    <label className="mt-4 flex h-12 w-full max-w-xl items-center gap-2 rounded-xl border border-[#dfe3da] bg-white px-3">
       <Search className="size-4 shrink-0 text-[#667069]" /><span className="sr-only">Search courses</span>
-      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search courses, e.g. Computer Science" className="w-full bg-transparent text-sm outline-none placeholder:text-[#9aa39c]" />
+      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search courses, e.g. Computer Science" className="h-full w-full bg-transparent text-base outline-none placeholder:text-[#9aa39c]" />
     </label>
     <p className="mt-3 text-sm text-[#667069]">{loading ? 'Searching…' : `${resultTotal} course${resultTotal === 1 ? '' : 's'}`}</p>
     {loaded && !courses.length ? (
@@ -55,12 +55,12 @@ export default function AdminInstitutionCourses({ institutionId, total }: { inst
     ) : (
       <ul className="mt-4 flex flex-col gap-2">
         {courses.map((course) => (
-          <li key={course.id} className="flex items-center gap-3 rounded-xl border border-[#e7ebe3] px-4 py-3">
+          <li key={course.id} className="flex items-center gap-3 rounded-xl border border-[#e7ebe3] px-3 py-3 sm:px-4">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#eef2ea] text-[#31583b]"><BookOpen className="size-4" /></span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold">{course.qualification} {course.courseName}</p>
+              <p className="text-sm font-bold">{course.qualification} {course.courseName}</p>
               <p className="mt-0.5 flex items-center gap-1 text-xs text-[#667069]">
-                {course.durationYears ? <><Clock className="size-3" />{course.durationYears} years</> : null}
+                {course.durationYears ? <><Clock className="size-3" /><span className="shrink-0">{course.durationYears} years</span></> : null}
                 {course.durationYears && course.faculty ? <span> · </span> : null}
                 {course.faculty ? <span className="truncate">{course.faculty}</span> : null}
               </p>
