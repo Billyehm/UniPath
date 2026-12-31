@@ -27,7 +27,7 @@ export async function POST(request: Request) {
         } | null
         const match = result?.users?.find((user) => user.email?.toLowerCase() === email)
         return NextResponse.json(
-          { confirmed: Boolean(match?.email_confirmed_at || match?.confirmed_at) },
+          { confirmed: Boolean(match?.email_confirmed_at || match?.confirmed_at), exists: Boolean(match) },
           { headers: { 'Cache-Control': 'no-store' } },
         )
       }
@@ -38,5 +38,5 @@ export async function POST(request: Request) {
 
   const admin = createAdminClient()
   const { data } = await admin.from('users').select('id').eq('email', email).maybeSingle()
-  return NextResponse.json({ confirmed: Boolean(data) }, { headers: { 'Cache-Control': 'no-store' } })
+  return NextResponse.json({ confirmed: Boolean(data), exists: Boolean(data) }, { headers: { 'Cache-Control': 'no-store' } })
 }
