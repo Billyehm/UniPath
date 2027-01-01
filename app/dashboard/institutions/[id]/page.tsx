@@ -9,14 +9,14 @@ export default async function InstitutionDetailsPage({ params }: { params: Promi
   await requireUser()
   const { id } = await params
   if (!/^[a-z0-9-]{1,80}$/.test(id)) {
-    return <div className="adm-card empty-state"><h2>Institution not found</h2><Link href="/dashboard/institutions" className="adm-button button-primary">Browse institutions</Link></div>
+    return <div className="adm-card empty-state up-institution-empty"><h2>Institution not found</h2><Link href="/dashboard/institutions" className="adm-button button-primary">Browse institutions</Link></div>
   }
   const result = await getInstitution(id)
   if (!result) {
-    return <div className="adm-card empty-state"><h2>Institution not found</h2><Link href="/dashboard/institutions" className="adm-button button-primary">Browse institutions</Link></div>
+    return <div className="adm-card empty-state up-institution-empty"><h2>Institution not found</h2><Link href="/dashboard/institutions" className="adm-button button-primary">Browse institutions</Link></div>
   }
   const { institution, courseCount } = result
-  return <div className="page-stack narrow-page">
+  return <div className="page-stack narrow-page up-institution-detail">
     <Link className="back-link" href="/dashboard/institutions"><ArrowLeft />Back to institutions</Link>
     <section className="university-hero">
       <div>

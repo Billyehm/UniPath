@@ -49,14 +49,14 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
     setDraft(''); setSending(false)
   }
 
-  return <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#dfe3da] bg-white lg:h-[max(520px,calc(100dvh-260px))] lg:grid-cols-[320px_minmax(0,1fr)]">
-    <aside className={`min-w-0 border-[#dfe3da] p-3 sm:p-4 lg:block lg:overflow-y-auto lg:border-r ${threadOpen ? 'hidden' : 'block'}`}>
+  return <div className="up-messages-layout grid grid-cols-1 overflow-hidden rounded-2xl border border-[#dfe3da] bg-white lg:h-[max(520px,calc(100dvh-260px))] lg:grid-cols-[320px_minmax(0,1fr)]">
+    <aside className={`up-conversation-panel min-w-0 border-[#dfe3da] p-3 sm:p-4 lg:block lg:overflow-y-auto lg:border-r ${threadOpen ? 'hidden' : 'block'}`}>
       <button onClick={() => { setCreating(true); setSelectedId(''); setThreadOpen(true) }} className="adm-button button-primary full-button mb-3"><Plus className="size-4" />New conversation</button>
       <div className="space-y-1">
         {tickets.map((ticket) => {
           const last = ticket.messages[ticket.messages.length - 1]
           const active = ticket.id === selectedId && !creating
-          return <button key={ticket.id} onClick={() => { setCreating(false); setSelectedId(ticket.id); setThreadOpen(true) }} className={`w-full rounded-xl p-3 text-left ${active ? 'bg-[#eff4ea]' : 'hover:bg-[#f7f8f3]'}`}>
+          return <button key={ticket.id} onClick={() => { setCreating(false); setSelectedId(ticket.id); setThreadOpen(true) }} className={`up-conversation-item${active ? ' is-active' : ''} w-full rounded-xl p-3 text-left ${active ? 'bg-[#eff4ea]' : 'hover:bg-[#f7f8f3]'}`}>
             <span className="block truncate text-sm font-medium">{preview(ticket) || 'Conversation'}</span>
             <span className="mt-1 block text-xs text-[#667069]">{last ? formatDateTime(last.created_at) : ''}</span>
           </button>
@@ -64,9 +64,9 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
         {!tickets.length && <p className="px-1 text-sm text-[#667069]">No conversations yet.</p>}
       </div>
     </aside>
-    <section className={`min-h-[60dvh] min-w-0 flex-col lg:flex lg:min-h-0 ${threadOpen ? 'flex' : 'hidden'}`}>
-      <header className="border-b border-[#dfe3da] px-4 py-3 sm:px-5">
-        {tickets.length > 0 && <button type="button" onClick={() => { setThreadOpen(false); if (creating) { setCreating(false); setSelectedId(tickets[0].id) } }} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#31583b] lg:hidden"><ArrowLeft className="size-4" />All conversations</button>}
+    <section className={`up-chat-panel min-h-[60dvh] min-w-0 flex-col lg:flex lg:min-h-0 ${threadOpen ? 'flex' : 'hidden'}`}>
+      <header className="up-chat-header border-b border-[#dfe3da] px-4 py-3 sm:px-5">
+        {tickets.length > 0 && <button type="button" onClick={() => { setThreadOpen(false); if (creating) { setCreating(false); setSelectedId(tickets[0].id) } }} className="up-chat-back inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#31583b] lg:hidden"><ArrowLeft className="size-4" />All conversations</button>}
         {creating || !selected ? <>
           <h2 className="text-lg font-bold">Start a conversation</h2>
         </> : <>
@@ -74,23 +74,23 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
           <p className="text-sm text-[#667069]">Started {formatDateTime(selected.created_at)}</p>
         </>}
       </header>
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto bg-[#fafbf8] p-4 sm:p-5">
+      <div className="up-chat-scroll flex flex-1 flex-col gap-3 overflow-y-auto bg-[#fafbf8] p-4 sm:p-5">
         {!creating && selected?.messages.map((message) => {
           const mine = message.sender_user_id === userId
-          return <article key={message.id} className={`max-w-[88%] break-words sm:max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-6 ${mine ? 'ml-auto bg-[#17351f] text-white' : 'bg-white ring-1 ring-[#dfe3da]'}`}>
+          return <article key={message.id} className={`up-chat-bubble${mine ? ' is-mine' : ''} max-w-[88%] break-words sm:max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-6 ${mine ? 'ml-auto bg-[#17351f] text-white' : 'bg-white ring-1 ring-[#dfe3da]'}`}>
             <p>{message.body}</p>
             <time className="mt-1 block text-xs opacity-80">{formatDateTime(message.created_at)}</time>
           </article>
         })}
-        {creating && <div className="m-auto max-w-xs text-center text-[#667069]">
+        {creating && <div className="up-chat-empty m-auto max-w-xs text-center text-[#667069]">
           <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#eff4ea] text-[#31583b]"><MessageCircle className="size-5" /></span>
           <p className="mt-4 text-sm leading-6">Write it plainly below. Example: “I paid but my page still says pending. My reference is …”</p>
         </div>}
       </div>
-      <form onSubmit={submit} className="border-t border-[#dfe3da] p-3 sm:p-4">
+      <form onSubmit={submit} className="up-chat-composer border-t border-[#dfe3da] p-3 sm:p-4">
         <div className="flex gap-2">
           <textarea value={draft} onChange={(event) => setDraft(event.target.value)} className="min-w-0 flex-1 rounded-xl border border-[#cfd6cc] p-3" aria-label="Your message" placeholder="Write your message…" required />
-          <button disabled={sending} className="grid size-12 shrink-0 place-items-center self-end rounded-xl bg-[#17351f] text-white transition-transform active:scale-90 disabled:opacity-60" aria-label="Send">{sending ? <span className="spinner" /> : <Send className="size-4" />}</button>
+          <button disabled={sending} className="up-chat-send grid size-12 shrink-0 place-items-center self-end rounded-xl bg-[#17351f] text-white transition-transform active:scale-90 disabled:opacity-60" aria-label="Send">{sending ? <span className="spinner" /> : <Send className="size-4" />}</button>
         </div>
       </form>
     </section>

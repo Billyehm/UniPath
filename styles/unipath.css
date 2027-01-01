@@ -2133,3 +2133,522 @@ img, video { max-width: 100%; }
 .up-shell .up-guided .epin-form-grid input,
 .up-shell .up-requirement-detail .up-response-textarea { text-transform: none; }
 .up-shell .up-requirement-detail .up-response-textarea { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; }
+
+/* ============================================================
+   Remaining student screens: minimal UI + glass, matching
+   landing/auth/dashboard home/Guided/Documents/Requirements.
+   Institutions + My Institutions + institution detail/courses,
+   accredited centres, analysis, messages, notifications,
+   payment, profile, referrals, settings, support + guides,
+   updates and start. Light glass cards on the cream glow
+   canvas, forest glass heroes (institution, support), Geist
+   type, mono labels/data/amounts/dates, pill buttons
+   depressing on tap. Scoped to the page classes below.
+   Copy and behaviour untouched: documents are sent for
+   checking (never submitted), referral ₦100 only after a
+   different new student verifies and pays (free pass alone
+   earns nothing, one reward per student/phone, no
+   self-referral), centre safety lines stay prominent and
+   no centre is invented here.
+   ============================================================ */
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) { gap: 18px; }
+
+/* Page intros, like dashboard home */
+.up-shell :is(.up-institutions, .up-my-institutions, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-updates, .up-start) .page-intro { padding: 10px 2px 2px; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) :is(.eyebrow-dark, .card-eyebrow) { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px !important; font-weight: 600; letter-spacing: .08em; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support-guide, .up-updates, .up-start) .page-intro .eyebrow-dark { display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-updates, .up-start) .page-intro h2 { margin-top: 14px; font-size: clamp(30px, 3.4vw, 40px); font-weight: 650; line-height: 1.08; letter-spacing: -.03em; color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-centres, .up-messages, .up-payment, .up-profile, .up-updates) :is(.page-helper, .page-description) { max-width: 760px; margin-top: 12px; font-size: 15px; line-height: 1.6; }
+
+/* Light glass cards + pill buttons */
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-card,
+.up-shell .up-institution-empty { padding: 26px; border: 1px solid rgba(255,255,255,.8); border-radius: 24px; background: rgba(255,255,255,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px rgba(23,53,31,.10); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-card h2 { font-weight: 650; letter-spacing: -.02em; color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-button,
+.up-shell .up-institution-empty .adm-button { min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 650; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .button-primary,
+.up-shell .up-institution-empty .button-primary { background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px rgba(10,31,19,.28); color: white; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .button-primary:hover,
+.up-shell .up-institution-empty .button-primary:hover { background: linear-gradient(150deg, var(--adm-forest), var(--adm-forest-deep)); transform: translateY(-1px); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .button-secondary { border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px rgba(23,53,31,.08); color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .button-secondary:hover { background: rgba(239,248,210,.9); transform: translateY(-1px); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-button:active,
+.up-shell .up-institution-empty .adm-button:active { transform: scale(.97); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-button:disabled { opacity: .6; }
+.up-shell :is(.up-institution-detail, .up-payment, .up-support-guide) .back-link { min-height: 44px; padding: 0 18px 0 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--adm-forest) !important; font-weight: 650; }
+.up-shell :is(.up-institution-detail, .up-payment, .up-support-guide) .back-link:hover { background: rgba(239,248,210,.9); transform: none; }
+.up-shell :is(.up-institution-detail, .up-payment, .up-support-guide) .back-link:active { transform: scale(.96); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .badge { padding: 6px 12px; border: 1px solid rgba(255,255,255,.85); background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .section-heading h2 { font-size: 20px; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-notifications, .up-updates) .empty-state > svg { width: 52px; height: 52px; padding: 13px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-notifications, .up-updates) .empty-state h3 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-institution-empty { max-width: 1120px; margin: 0 auto; }
+.up-shell .up-institution-empty h2 { margin-bottom: 18px; font-weight: 650; letter-spacing: -.02em; color: var(--adm-forest); }
+
+/* Search, chips and filter pills */
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-field { height: 52px; padding: 0 8px 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: background .15s ease, box-shadow .15s ease; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-field:focus-within { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px rgba(216,255,99,.45); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-field input { font-size: 16px; color: var(--adm-text); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-clear { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); transition: transform .12s ease, background .15s ease; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-clear:hover { background: rgba(255,240,238,.9); color: var(--adm-danger); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-clear:active { transform: scale(.9); }
+.up-shell :is(.up-institutions, .up-updates) :is(.chip, .filter-row button) { min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-muted); font-weight: 650; transition: transform .12s ease, background .15s ease, color .15s ease; }
+.up-shell :is(.up-institutions, .up-updates) :is(.chip, .filter-row button):hover { border-color: rgba(255,255,255,.85); background: rgba(239,248,210,.9); color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-updates) :is(.chip, .filter-row button):active { transform: scale(.94); }
+.up-shell :is(.up-institutions, .up-updates) :is(.chip.active, .filter-row button.active) { border-color: rgba(255,255,255,.16); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(23,53,31,.28); color: var(--adm-lime); }
+
+/* Form fields: mono labels, Geist typed text, pill glass */
+.up-shell :is(.up-centres, .up-payment, .up-profile, .up-referrals) :is(.form-grid label, .school-form label, .referral-claim-grid label, .centre-state-filter) { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #4a6b53; }
+.up-shell :is(.up-centres, .up-profile, .up-referrals) :is(.form-grid input, .form-grid select, .school-form input, .school-form select, .referral-claim-grid input, .referral-claim-grid select, .referral-link-row input, .centre-state-filter select) { min-height: 52px; height: 52px; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-text); font-size: 16px; transition: background .15s ease, box-shadow .15s ease; }
+.up-shell :is(.up-centres, .up-profile, .up-referrals) :is(.form-grid input, .form-grid select, .school-form input, .school-form select, .referral-claim-grid input, .referral-claim-grid select, .referral-link-row input, .centre-state-filter select):focus { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px rgba(216,255,99,.45); }
+.up-shell .up-profile .form-grid input[readonly] { background: rgba(239,244,234,.6); color: var(--adm-muted); }
+
+/* Error toast, student screens only */
+.up-shell :is(.up-my-institutions, .up-centres, .up-analysis, .up-messages, .up-profile, .up-referrals, .up-start) .selection-toast { padding: 13px 13px 13px 20px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(127,29,29,.88); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 18px 42px rgba(10,31,19,.30); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-weight: 650; }
+.up-shell :is(.up-my-institutions, .up-centres, .up-analysis, .up-messages, .up-profile, .up-referrals, .up-start) .selection-toast button { width: 34px; height: 34px; background: rgba(255,255,255,.16); transition: transform .12s ease, background .15s ease; }
+.up-shell :is(.up-my-institutions, .up-centres, .up-analysis, .up-messages, .up-profile, .up-referrals, .up-start) .selection-toast button:hover { background: rgba(255,255,255,.28); }
+
+/* Institutions + My Institutions */
+.up-shell :is(.up-institutions, .up-my-institutions) .selection-counter { padding: 11px 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px rgba(10,31,19,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell :is(.up-institutions, .up-my-institutions) .selection-counter strong { font-family: var(--font-mono), ui-monospace, monospace; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.up-shell :is(.up-institutions, .up-my-institutions) .selection-counter span { color: rgba(255,255,255,.78); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-browser { padding: 26px; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-toolbar { padding-bottom: 16px; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-toolbar > span { padding: 8px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.up-shell .up-institutions .chip-row { gap: 8px; padding-bottom: 18px; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-grid { gap: 14px; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card { padding: 22px; border: 1px solid rgba(255,255,255,.85); border-radius: 24px; background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 12px 28px rgba(23,53,31,.06); transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card:hover { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 18px 38px rgba(23,53,31,.10); transform: translateY(-2px); }
+.up-shell .up-my-institutions .university-card.selectable:active { transform: scale(.985); }
+.up-shell .up-my-institutions .university-card.selected { border-color: rgba(255,255,255,.85); background: linear-gradient(150deg, rgba(239,248,210,.9), rgba(255,255,255,.65) 72%); box-shadow: inset 0 0 0 1.5px var(--adm-forest), inset 0 1px 0 rgba(255,255,255,.95), 0 16px 34px rgba(23,53,31,.10); }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail) .university-mark { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.up-shell .up-my-institutions .picked-check { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.16); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px rgba(10,31,19,.24); }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card h3 { margin: 16px 0 7px; font-size: 17px; font-weight: 650; line-height: 1.32; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card .location { font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card > p:not(.location) { font-size: 14px; line-height: 1.6; }
+.up-shell .up-institutions .university-card > p.muted-line { font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.up-shell .up-my-institutions .university-update { margin-top: 14px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: linear-gradient(140deg, rgba(239,248,210,.8), rgba(255,255,255,.55) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.up-shell .up-my-institutions .university-update small { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #4a6b53; }
+.up-shell .up-my-institutions .university-update strong { font-weight: 650; color: var(--adm-forest); }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card > a { min-height: 48px; margin-top: 18px; padding: 0 20px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); font-weight: 650; transition: transform .12s ease, background .15s ease; }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card > a:hover { background: rgba(239,248,210,.95); }
+.up-shell :is(.up-institutions, .up-my-institutions) .university-card > a:active { transform: scale(.96); }
+.up-shell .up-my-institutions .selected-names-list li { padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-my-institutions .selected-names-list li + li { margin-top: 8px; border-top: 1px solid rgba(255,255,255,.85); }
+.up-shell .up-my-institutions .selected-names-list li > span { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-my-institutions .pick-remove { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-my-institutions .pick-remove:hover { background: rgba(255,240,238,.9); color: var(--adm-danger); }
+.up-shell .up-my-institutions .pick-remove:active { transform: scale(.9); }
+.up-shell :is(.up-institutions, .up-my-institutions) .up-pagination { gap: 8px; padding-top: 24px; }
+.up-shell :is(.up-institutions, .up-my-institutions) .up-page-btn { min-height: 48px; height: 48px; min-width: 48px; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; transition: transform .12s ease, background .15s ease, color .15s ease; }
+.up-shell :is(.up-institutions, .up-my-institutions) .up-page-btn:hover:not(:disabled) { background: rgba(239,248,210,.95); }
+.up-shell :is(.up-institutions, .up-my-institutions) .up-page-btn:active:not(:disabled) { transform: scale(.94); }
+.up-shell :is(.up-institutions, .up-my-institutions) .up-page-btn[aria-current="page"] { border-color: rgba(255,255,255,.16); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(23,53,31,.28); color: var(--adm-lime); }
+.up-shell :is(.up-institutions, .up-my-institutions) .up-page-gap { color: var(--adm-muted); font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* Institution detail + courses: forest glass hero */
+.up-shell .up-institution-detail .university-hero { position: relative; overflow: hidden; padding: 32px; border: 1px solid rgba(255,255,255,.16); border-radius: 28px; background: radial-gradient(480px 320px at 92% -20%, rgba(216,255,99,.30), transparent 62%), radial-gradient(520px 420px at 108% 118%, rgba(74,107,83,.55), transparent 64%), linear-gradient(155deg, var(--adm-forest-soft), var(--adm-forest) 46%, var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 60px rgba(10,31,19,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell .up-institution-detail .large-mark { width: 58px; height: 58px; border: 1px solid rgba(255,255,255,.65); background: var(--adm-lime); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 14px 30px rgba(10,31,19,.35); color: var(--adm-forest); font-size: 15px; }
+.up-shell .up-institution-detail .university-hero p { display: inline-flex; margin: 18px 0 0; padding: 7px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--adm-lime); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell .up-institution-detail .university-hero h2 { margin: 16px 0 10px; font-size: clamp(28px, 3.2vw, 38px); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; color: white; }
+.up-shell .up-institution-detail .university-hero .location { color: rgba(255,255,255,.82); font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.up-shell .up-institution-detail .detail-content-grid { gap: 14px; }
+.up-shell .up-institution-detail .info-block { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; margin-top: 10px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-institution-detail .info-block span { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4a6b53; }
+.up-shell .up-institution-detail .info-block strong { min-width: 0; font-size: 15px; font-weight: 650; text-align: right; overflow-wrap: anywhere; color: var(--adm-forest); }
+.up-shell .up-institution-detail .inline-link { font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.up-shell .up-institution-detail .subscription-card { background: linear-gradient(150deg, rgba(239,248,210,.8), rgba(255,255,255,.6) 68%); }
+.up-shell .up-institution-detail .subscription-icon { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell .up-institution-detail .subscription-card h3 { margin: 18px 0 0; font-size: 20px; font-weight: 650; letter-spacing: -.02em; color: var(--adm-forest); font-variant-numeric: tabular-nums; }
+.up-shell .up-institution-detail .subscription-card .adm-button { width: 100%; margin-top: 18px; }
+.up-shell .up-institution-detail .course-search { width: 100%; margin-bottom: 0; }
+.up-shell .up-institution-detail .result-count { display: inline-flex; margin: 14px 0 4px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.up-shell .up-institution-detail .course-groups { gap: 22px; margin-top: 14px; }
+.up-shell .up-institution-detail .course-group-heading { margin: 0 0 10px; color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.up-shell .up-institution-detail .course-list { gap: 8px; }
+.up-shell .up-institution-detail .course-row { gap: 14px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: background .15s ease; }
+.up-shell .up-institution-detail .course-row:hover { background: rgba(255,255,255,.92); }
+.up-shell .up-institution-detail .course-icon { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.85); border-radius: 14px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-institution-detail .course-main strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-institution-detail .course-meta { font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.up-shell .up-institution-detail .disclaimer-note { padding: 16px 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 14px; line-height: 1.65; }
+.up-shell .up-institution-detail .disclaimer-note svg { color: var(--adm-forest); }
+
+/* Accredited centres: safety line first, real centres only */
+.up-shell .up-centres .centre-stack { gap: 14px; }
+.up-shell .up-centres .centre-safety { gap: 16px; background: linear-gradient(140deg, rgba(239,248,210,.85), rgba(255,255,255,.6) 68%); }
+.up-shell .up-centres .centre-safety > svg { box-sizing: content-box; width: 24px; height: 24px; padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell .up-centres .centre-safety h2 { font-size: 20px; }
+.up-shell .up-centres .centre-safety .helper-note { margin-top: 8px; font-size: 15px; line-height: 1.65; }
+.up-shell .up-centres .centre-tools { gap: 12px; }
+.up-shell .up-centres .centre-tools .search-field { flex: 1 1 280px; width: auto; }
+.up-shell .up-centres .centre-state-filter { gap: 8px; }
+.up-shell .up-centres .centre-state-filter select { min-width: 190px; font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.up-shell .up-centres .centre-empty { gap: 10px; }
+.up-shell .up-centres .centre-empty > svg { box-sizing: content-box; width: 24px; height: 24px; padding: 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-centres .centre-empty h2 { font-size: 20px; }
+.up-shell .up-centres .centre-empty .helper-note { font-size: 15px; line-height: 1.6; }
+.up-shell .up-centres .centre-empty-actions { gap: 10px; margin-top: 14px; }
+.up-shell .up-centres .centre-map-heading { margin-bottom: 18px; }
+.up-shell .up-centres .centre-map-heading .eyebrow-dark { display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.up-shell .up-centres .centre-map-heading h2 { margin-top: 12px; font-size: 22px; overflow-wrap: anywhere; }
+.up-shell .up-centres .centre-map-heading .helper-note { margin-top: 8px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.up-shell .up-centres .centre-map-card iframe { height: 380px; border: 1px solid rgba(255,255,255,.85); border-radius: 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 36px rgba(23,53,31,.12); }
+.up-shell .up-centres .centre-map-card > .helper-note { margin-top: 14px; }
+.up-shell .up-centres .centre-grid { gap: 14px; }
+.up-shell .up-centres .centre-card { padding: 24px; }
+.up-shell .up-centres .centre-card.selected { border-color: rgba(255,255,255,.85); background: linear-gradient(150deg, rgba(239,248,210,.85), rgba(255,255,255,.68) 72%); box-shadow: inset 0 0 0 1.5px var(--adm-forest), inset 0 1px 0 rgba(255,255,255,.95), 0 18px 40px rgba(23,53,31,.10); }
+.up-shell .up-centres .centre-mark { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell .up-centres .centre-card-heading h2 { font-size: 19px; line-height: 1.3; }
+.up-shell .up-centres .centre-card-heading p { margin-top: 7px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.up-shell .up-centres .centre-verified { gap: 6px; }
+.up-shell .up-centres .centre-details { gap: 8px; margin-top: 18px; }
+.up-shell .up-centres .centre-details p { padding: 11px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 14px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); font-size: 14px; line-height: 1.6; }
+.up-shell .up-centres .centre-details p strong { color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell .up-centres .centre-details p.helper-note { max-width: none; margin: 0; background: linear-gradient(140deg, rgba(239,248,210,.75), rgba(255,255,255,.55) 72%); }
+.up-shell .up-centres .centre-services { gap: 8px; margin-top: 16px; }
+.up-shell .up-centres .centre-services span { padding: 7px 12px; border: 1px solid rgba(255,255,255,.85); background: rgba(239,248,210,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.up-shell .up-centres .centre-actions { gap: 10px; margin-top: 20px; }
+.up-shell .up-centres .centre-actions .adm-button { flex: 1 1 132px; min-height: 52px; padding: 0 16px; }
+
+/* Analysis + shared stat tiles (also referrals) */
+.up-shell :is(.up-analysis, .up-start, .up-profile) .school-stack { gap: 14px; }
+.up-shell :is(.up-analysis, .up-start, .up-profile) .school-heading { gap: 14px; }
+.up-shell :is(.up-analysis, .up-start, .up-profile) .school-icon { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell :is(.up-analysis, .up-start, .up-profile) .school-heading .eyebrow-dark { display: inline-flex; padding: 6px 12px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.up-shell :is(.up-analysis, .up-start, .up-profile) .school-heading h2 { margin-top: 10px; font-size: 22px; }
+.up-shell .up-analysis .school-heading .badge { border-color: rgba(255,255,255,.16); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(23,53,31,.28); color: var(--adm-lime); }
+.up-shell :is(.up-analysis, .up-referrals) .referral-stats { gap: 10px; margin-top: 20px; }
+.up-shell :is(.up-analysis, .up-referrals) .referral-stats > div { gap: 5px; padding: 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell :is(.up-analysis, .up-referrals) .referral-stats small { color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell :is(.up-analysis, .up-referrals) .referral-stats strong { color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 28px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.up-shell .up-analysis .analysis-list { gap: 10px; margin-top: 18px; }
+.up-shell .up-analysis .analysis-row { gap: 16px; padding: 16px 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-analysis .analysis-row > span:first-child { gap: 4px; }
+.up-shell .up-analysis .analysis-row > span:first-child strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-analysis .analysis-row small { font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.up-shell .up-analysis .analysis-bar { height: 10px; background: rgba(23,53,31,.09); box-shadow: inset 0 1px 2px rgba(23,53,31,.10); }
+.up-shell .up-analysis .analysis-bar > span { background: linear-gradient(90deg, var(--adm-forest-soft), var(--adm-forest) 70%, #7ca15f); box-shadow: 0 0 10px rgba(124,161,95,.45); }
+.up-shell .up-analysis .analysis-row > strong { color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.up-shell :is(.up-analysis, .up-referrals) .no-file { margin-top: 16px; padding: 18px; border: 1.5px dashed rgba(74,107,83,.35); border-radius: 18px; background: rgba(255,255,255,.45); font-size: 14px; line-height: 1.6; }
+
+/* Messages */
+.up-shell .up-messages .up-messages-layout { border: 1px solid rgba(255,255,255,.8); border-radius: 28px; background: rgba(255,255,255,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px rgba(23,53,31,.10); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell .up-messages .up-conversation-panel { padding: 18px; border-color: rgba(23,53,31,.07); background: rgba(255,255,255,.42); }
+.up-shell .up-messages .up-conversation-item { padding: 14px 16px; border: 1px solid transparent; border-radius: 18px; background: transparent; transition: transform .12s ease, background .15s ease, box-shadow .15s ease; }
+.up-shell .up-messages .up-conversation-item:hover { background: rgba(255,255,255,.85); }
+.up-shell .up-messages .up-conversation-item:active { transform: scale(.98); }
+.up-shell .up-messages .up-conversation-item.is-active { border-color: rgba(255,255,255,.85); background: linear-gradient(140deg, rgba(239,248,210,.9), rgba(255,255,255,.6) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 24px rgba(23,53,31,.08); }
+.up-shell .up-messages .up-conversation-item > span:first-child { font-size: 14px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-messages .up-conversation-item > span:last-child { margin-top: 5px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-variant-numeric: tabular-nums; }
+.up-shell .up-messages .up-chat-header { padding: 16px 22px; border-color: rgba(23,53,31,.07); background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell .up-messages .up-chat-header h2 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; color: var(--adm-forest); }
+.up-shell .up-messages .up-chat-header p { margin-top: 5px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.up-shell .up-messages .up-chat-back { min-height: 44px; margin-bottom: 10px; padding: 0 16px 0 12px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); font-weight: 650; transition: transform .12s ease, background .15s ease; }
+.up-shell .up-messages .up-chat-back:hover { background: rgba(239,248,210,.95); }
+.up-shell .up-messages .up-chat-back:active { transform: scale(.96); }
+.up-shell .up-messages .up-chat-scroll { gap: 12px; padding: 22px; background: radial-gradient(420px 280px at 96% -10%, rgba(216,255,99,.22), transparent 65%), rgba(247,248,243,.35); }
+.up-shell .up-messages .up-chat-bubble { padding: 14px 16px 11px; border: 1px solid rgba(255,255,255,.85); border-radius: 22px 22px 22px 6px; background: rgba(255,255,255,.88); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 24px rgba(23,53,31,.07); color: var(--adm-text); font-size: 15px; line-height: 1.6; }
+.up-shell .up-messages .up-chat-bubble.is-mine { border-color: rgba(255,255,255,.16); border-radius: 22px 22px 6px 22px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px rgba(10,31,19,.26); color: white; }
+.up-shell .up-messages .up-chat-bubble p { margin: 0; }
+.up-shell .up-messages .up-chat-bubble time { margin-top: 7px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-variant-numeric: tabular-nums; opacity: .72; }
+.up-shell .up-messages .up-chat-empty > span { width: 56px; height: 56px; border: 1px solid rgba(255,255,255,.85); background: rgba(239,248,210,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 12px 28px rgba(23,53,31,.08); color: var(--adm-forest); }
+.up-shell .up-messages .up-chat-empty p { font-size: 14px; line-height: 1.65; }
+.up-shell .up-messages .up-chat-composer { padding: 16px; border-color: rgba(23,53,31,.07); background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell .up-messages .up-chat-composer textarea { min-height: 52px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 24px; background: rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-text); font-size: 16px; line-height: 1.5; transition: background .15s ease, box-shadow .15s ease; }
+.up-shell .up-messages .up-chat-composer textarea:focus { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px rgba(216,255,99,.45); outline: 0; }
+.up-shell .up-messages .up-chat-send { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px rgba(10,31,19,.28); color: var(--adm-lime); transition: transform .12s ease, background .15s ease; }
+.up-shell .up-messages .up-chat-send:hover:not(:disabled) { background: linear-gradient(150deg, var(--adm-forest), var(--adm-forest-deep)); }
+.up-shell .up-messages .up-chat-send:active:not(:disabled) { transform: scale(.9); }
+
+/* Notifications + preferences */
+.up-shell .up-notifications .page-tabs { width: fit-content; max-width: 100%; gap: 6px; padding: 6px; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 28px rgba(23,53,31,.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.up-shell .up-notifications .page-tabs button { min-height: 46px; padding: 0 20px; border-radius: 999px; color: var(--adm-muted); font-weight: 650; transition: transform .12s ease, background .15s ease, color .15s ease; }
+.up-shell .up-notifications .page-tabs button:hover { background: rgba(239,248,210,.9); color: var(--adm-forest); }
+.up-shell .up-notifications .page-tabs button:active { transform: scale(.96); }
+.up-shell .up-notifications .page-tabs button.active { background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(23,53,31,.28); color: var(--adm-lime); }
+.up-shell .up-notifications .page-tabs button.active::after { display: none; }
+.up-shell .up-notifications .page-tabs button span { min-width: 22px; height: 22px; margin-left: 8px; border: 1px solid rgba(255,255,255,.65); background: #c8402f; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.up-shell .up-notifications .text-button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); font-weight: 650; transition: transform .12s ease, background .15s ease; }
+.up-shell .up-notifications .text-button:hover { background: rgba(239,248,210,.95); color: var(--adm-forest); }
+.up-shell .up-notifications .text-button:active { transform: scale(.96); }
+.up-shell .up-notifications .notification-list { gap: 8px; }
+.up-shell .up-notifications .notification-row { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; padding: 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: transform .12s ease, background .15s ease; }
+.up-shell .up-notifications .notification-row:first-child { border-top: 1px solid rgba(255,255,255,.85); }
+.up-shell .up-notifications .notification-row:hover { background: rgba(255,255,255,.92); }
+.up-shell .up-notifications .notification-row:active { transform: scale(.985); }
+.up-shell .up-notifications .notification-row.unread { background: linear-gradient(140deg, rgba(239,248,210,.9), rgba(255,255,255,.6) 72%); }
+.up-shell .up-notifications .notification-icon { width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.85); border-radius: 15px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-notifications .notification-row > div > span { margin-bottom: 4px; color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+.up-shell .up-notifications .notification-row strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-notifications .notification-row p { margin-top: 4px; font-size: 14px; line-height: 1.55; }
+.up-shell .up-notifications .notification-row time { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.up-shell .up-notifications .notification-row > i { top: 18px; right: 16px; width: 9px; height: 9px; background: var(--adm-forest); box-shadow: 0 0 0 4px rgba(216,255,99,.65); }
+.up-shell .up-notifications .preference-row { gap: 20px; padding: 18px 4px; border-top-color: rgba(23,53,31,.07); }
+.up-shell .up-notifications .preference-row strong { font-size: 15px; font-weight: 650; color: var(--adm-forest); }
+.up-shell .up-notifications .preference-options { gap: 22px; }
+.up-shell .up-notifications .preference-options label { gap: 10px; color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell .up-notifications .switch { width: 52px; height: 30px; border: 1px solid rgba(255,255,255,.85); background: rgba(185,194,182,.75); box-shadow: inset 0 1px 3px rgba(23,53,31,.16), inset 0 1px 0 rgba(255,255,255,.6); transition: transform .12s ease, background .18s ease; }
+.up-shell .up-notifications .switch:active { transform: scale(.94); }
+.up-shell .up-notifications .switch span { top: 3px; left: 3px; width: 22px; height: 22px; box-shadow: 0 3px 8px rgba(10,31,19,.22); }
+.up-shell .up-notifications .switch.on { background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); }
+.up-shell .up-notifications .switch.on span { background: var(--adm-lime); transform: translateX(22px); }
+.up-shell .up-notifications .saved-note { display: inline-flex; margin-top: 18px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+/* Updates */
+.up-shell .up-updates .update-filters { gap: 8px; padding-bottom: 18px; border-bottom: 1px solid rgba(23,53,31,.07); }
+.up-shell .up-updates .updates-list { gap: 12px; margin-top: 18px; }
+.up-shell .up-updates .update-row { grid-template-columns: 46px minmax(0, 1fr); gap: 16px; padding: 22px; border: 1px solid rgba(255,255,255,.85); border-radius: 22px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: background .15s ease; }
+.up-shell .up-updates .update-row:first-child { border-top: 1px solid rgba(255,255,255,.85); }
+.up-shell .up-updates .update-row:hover { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.92); }
+.up-shell .up-updates .update-icon { display: grid; width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.85); border-radius: 15px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-updates .category { padding: 6px 12px; border: 1px solid rgba(255,255,255,.85); background: rgba(239,244,234,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.up-shell .up-updates .category-important { background: rgba(255,240,238,.9); color: var(--adm-danger); }
+.up-shell .up-updates .category-deadline { background: rgba(255,244,232,.9); color: var(--adm-warning); }
+.up-shell .up-updates .update-heading time { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-variant-numeric: tabular-nums; }
+.up-shell .up-updates .update-university { margin: 14px 0 4px !important; color: #4a6b53 !important; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px !important; font-weight: 600; letter-spacing: .06em; }
+.up-shell .up-updates .update-row h3 { margin: 6px 0; font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-updates .update-row p { font-size: 14px; line-height: 1.65; }
+.up-shell .up-updates .update-row a { min-height: 44px; margin: 14px 8px 0 0; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); font-weight: 650; transition: transform .12s ease, background .15s ease; }
+.up-shell .up-updates .update-row a:hover { background: rgba(239,248,210,.95); }
+.up-shell .up-updates .update-row a:active { transform: scale(.96); }
+
+/* Payment: check-before-you-pay wording stays as written */
+.up-shell .up-payment .payment-grid { gap: 14px; }
+.up-shell .up-payment :is(.payment-summary, .payment-action) { padding: 28px; }
+.up-shell .up-payment .payment-icon { width: 52px; height: 52px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell .up-payment .payment-summary h2 { font-size: 22px; }
+.up-shell .up-payment .payment-summary > p { margin: 10px 0 18px; font-size: 15px; line-height: 1.6; }
+.up-shell .up-payment .payment-summary > div { align-items: center; margin-top: 10px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-payment .payment-summary > div span { color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell .up-payment .payment-summary > div strong { min-width: 0; color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.up-shell .up-payment .payment-summary > div strong span { color: var(--adm-forest); font-size: 15px; letter-spacing: normal; text-transform: capitalize; }
+.up-shell .up-payment .payment-action { background: linear-gradient(150deg, rgba(239,248,210,.85), rgba(255,255,255,.62) 68%); }
+.up-shell .up-payment .payment-action .card-eyebrow { display: inline-flex; align-self: flex-start; padding: 7px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.up-shell .up-payment .payment-action h2 { margin-top: 16px; font-size: 26px; line-height: 1.15; }
+.up-shell .up-payment .payment-action > p { margin: 12px 0 0; font-size: 15px; line-height: 1.65; }
+.up-shell .up-payment .payment-action > small { align-items: flex-start; margin: 20px 0 0; padding: 13px 15px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: #425246; font-size: 13px; line-height: 1.55; }
+.up-shell .up-payment .payment-action > small svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; color: var(--adm-forest); }
+.up-shell .up-payment .payment-complete > span { width: 60px; height: 60px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(239,248,210,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 14px 30px rgba(23,53,31,.10); color: var(--adm-forest); }
+.up-shell .up-payment .payment-complete h2 { font-size: 24px; }
+.up-shell .up-payment .payment-complete p { margin-top: 10px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* Profile (student + school profile in the same scope) */
+.up-shell .up-profile .profile-grid { gap: 14px; }
+.up-shell .up-profile .profile-card { padding: 28px; }
+.up-shell .up-profile .large-avatar { width: 104px; height: 104px; margin: 2px auto 16px; border: 3px solid rgba(255,255,255,.9); background: linear-gradient(150deg, rgba(239,248,210,.95), rgba(239,244,234,.8)); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 16px 36px rgba(23,53,31,.14); color: var(--adm-forest); }
+.up-shell .up-profile .large-avatar button { right: -4px; bottom: -2px; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,.9); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px rgba(10,31,19,.28); color: var(--adm-lime); transition: transform .12s ease, background .15s ease; }
+.up-shell .up-profile .large-avatar button:hover { background: linear-gradient(150deg, var(--adm-forest), var(--adm-forest-deep)); }
+.up-shell .up-profile .large-avatar button:active { transform: scale(.9); }
+.up-shell .up-profile .profile-card h2 { margin-top: 16px; font-size: 20px; overflow-wrap: anywhere; }
+.up-shell .up-profile .profile-card > p { margin: 7px 0 14px; color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.up-shell .up-profile .profile-id { display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.up-shell .up-profile .profile-contact { gap: 8px; margin-top: 22px; padding-top: 0; border-top: 0; }
+.up-shell .up-profile .profile-contact span { padding: 12px 14px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: #425246; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.up-shell .up-profile .profile-contact svg { flex: 0 0 auto; color: var(--adm-forest); }
+.up-shell .up-profile .profile-form { padding: 28px; }
+.up-shell .up-profile .profile-form h2 { margin-bottom: 8px; font-size: 20px; }
+.up-shell .up-profile .form-grid { gap: 14px; }
+.up-shell .up-profile .form-grid label { gap: 8px; }
+.up-shell .up-profile .form-grid input[name="jambRegistrationNumber"], .up-shell .up-profile .form-grid input[type="date"] { font-family: var(--font-mono), ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; }
+.up-shell .up-profile .form-section-title { margin-top: 28px !important; padding-top: 24px; border-top-color: rgba(23,53,31,.07); }
+.up-shell .up-profile .form-actions { margin-top: 26px; }
+.up-shell .up-profile .form-actions .adm-button { min-width: 170px; }
+.up-shell .up-profile .save-success { padding: 9px 15px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.up-shell .up-profile .school-profile-details { gap: 8px; margin-top: 20px; }
+.up-shell .up-profile .school-profile-details p { align-items: center; padding: 13px 15px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); font-size: 14px; font-weight: 600; line-height: 1.55; }
+.up-shell .up-profile .school-form { gap: 14px; }
+.up-shell .up-profile .school-form label { gap: 8px; }
+.up-shell .up-profile .school-form .optional-label { color: #4a6b53; font-family: var(--font-mono), ui-monospace, monospace; font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+.up-shell .up-profile .school-setup-progress { height: 10px; background: rgba(23,53,31,.09); box-shadow: inset 0 1px 2px rgba(23,53,31,.10); }
+.up-shell .up-profile .school-setup-progress span { background: linear-gradient(90deg, var(--adm-forest-soft), var(--adm-forest) 70%, #7ca15f); box-shadow: 0 0 10px rgba(124,161,95,.45); }
+.up-shell .up-profile .school-setup-checklist li { padding: 8px 13px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-muted); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .03em; }
+.up-shell .up-profile .school-setup-checklist li.done { border-color: rgba(255,255,255,.16); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(23,53,31,.24); color: var(--adm-lime); }
+.up-shell .up-profile .school-setup-alert { padding: 15px 17px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: linear-gradient(140deg, rgba(239,248,210,.85), rgba(255,255,255,.6) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); font-size: 14px; line-height: 1.6; }
+.up-shell .up-profile .school-success-note { padding: 13px 17px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: linear-gradient(140deg, rgba(239,248,210,.9), rgba(255,255,255,.6) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: var(--adm-forest); font-weight: 650; }
+.up-shell .up-profile .school-profile-actions { gap: 10px; margin-top: 22px; }
+
+/* Referrals: ₦100 rules wording stays exactly as written */
+.up-shell .up-referrals .referral-stack { gap: 14px; }
+.up-shell .up-referrals .referral-heading { gap: 14px; }
+.up-shell .up-referrals .referral-icon { width: 52px; height: 52px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell .up-referrals .referral-heading .eyebrow-dark { display: inline-flex; padding: 6px 12px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.up-shell .up-referrals .referral-heading h2 { margin-top: 10px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 30px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.up-shell .up-referrals .simple-steps { gap: 10px; margin-top: 22px; }
+.up-shell .up-referrals .simple-steps li { gap: 7px; padding: 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-referrals .simple-steps li::before { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.16); background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px rgba(10,31,19,.24); font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.up-shell .up-referrals .simple-steps strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-referrals .simple-steps span { font-size: 14px; line-height: 1.6; }
+.up-shell .up-referrals .referral-card > .helper-note { max-width: none; margin-top: 16px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: linear-gradient(140deg, rgba(239,248,210,.8), rgba(255,255,255,.55) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: #425246; font-size: 14px; line-height: 1.65; }
+.up-shell .up-referrals .referral-link-row { gap: 10px; margin-top: 18px; }
+.up-shell .up-referrals .referral-link-row input { font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; letter-spacing: normal; text-transform: none; }
+.up-shell .up-referrals .referral-reward-list { gap: 10px; margin-top: 18px; }
+.up-shell .up-referrals .referral-reward { padding: 20px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-referrals .referral-reward-heading strong { color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 18px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.up-shell .up-referrals .referral-status-delivered { background: rgba(239,248,210,.95); color: #2d6838; }
+.up-shell .up-referrals .referral-status-failed { background: rgba(255,240,238,.95); color: #991b1b; }
+.up-shell .up-referrals .referral-status-pending, .up-shell .up-referrals .referral-status-processing { background: rgba(255,244,232,.95); color: var(--adm-warning); }
+.up-shell .up-referrals .referral-status-available { background: rgba(239,248,210,.95); color: var(--adm-forest); }
+.up-shell .up-referrals .referral-reward > small { margin-top: 9px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.up-shell .up-referrals .referral-claim-grid { gap: 12px; margin-top: 16px; }
+.up-shell .up-referrals .referral-claim-grid label { gap: 8px; }
+.up-shell .up-referrals .referral-claim-grid input { font-family: var(--font-mono), ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: .03em; text-transform: none; }
+.up-shell .up-referrals .referral-claim-grid select { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.up-shell .up-referrals .referral-reward > .adm-button { margin-top: 16px; }
+
+/* Settings + profile log-out row */
+.up-shell :is(.up-settings, .up-profile) .settings-list { padding: 10px 14px; }
+.up-shell :is(.up-settings, .up-profile) .settings-list > a, .up-shell :is(.up-settings, .up-profile) .settings-list > button { grid-template-columns: 46px minmax(0, 1fr) 20px; gap: 14px; padding: 15px 12px; border-top-color: rgba(23,53,31,.07); border-radius: 18px; transition: transform .12s ease, background .15s ease; }
+.up-shell :is(.up-settings, .up-profile) .settings-list > a:hover, .up-shell :is(.up-settings, .up-profile) .settings-list > button:hover { background: rgba(255,255,255,.85); }
+.up-shell :is(.up-settings, .up-profile) .settings-list > a:active, .up-shell :is(.up-settings, .up-profile) .settings-list > button:active { transform: scale(.985); }
+.up-shell :is(.up-settings, .up-profile) .settings-list > a > span, .up-shell :is(.up-settings, .up-profile) .settings-list > button > span { width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.85); border-radius: 15px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell :is(.up-settings, .up-profile) .settings-list strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell :is(.up-settings, .up-profile) .settings-list .helper-note { margin-top: 4px; font-size: 13px; line-height: 1.5; }
+.up-shell :is(.up-settings, .up-profile) .settings-list > .logout-setting strong { color: var(--adm-danger); }
+.up-shell :is(.up-settings, .up-profile) .settings-list > .logout-setting > span { background: rgba(255,240,238,.9); color: var(--adm-danger); }
+.up-shell .up-profile .profile-logout-list { margin-top: 14px; padding: 4px; border-top: 0; }
+
+/* Support: forest glass hero, check-not-submit responsibility note */
+.up-shell .up-support .support-hero { position: relative; overflow: hidden; padding: 32px; border: 1px solid rgba(255,255,255,.16); border-radius: 28px; background: radial-gradient(480px 320px at 92% -20%, rgba(216,255,99,.30), transparent 62%), radial-gradient(520px 420px at 108% 118%, rgba(74,107,83,.55), transparent 64%), linear-gradient(155deg, var(--adm-forest-soft), var(--adm-forest) 46%, var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 60px rgba(10,31,19,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: white; }
+.up-shell .up-support .support-hero .eyebrow-dark { display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--adm-lime) !important; }
+.up-shell .up-support .support-hero h2 { margin-top: 16px; font-size: clamp(30px, 3.4vw, 40px); font-weight: 650; line-height: 1.08; letter-spacing: -.03em; color: white; }
+.up-shell .up-support .support-hero > p { max-width: 680px; margin-top: 12px; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.65; }
+.up-shell .up-support .support-hero .adm-button { margin-top: 24px; border: 0; background: var(--adm-lime); box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 14px 30px rgba(10,31,19,.35); color: var(--adm-forest); }
+.up-shell .up-support .support-hero .adm-button:hover { background: white; transform: translateY(-1px); }
+.up-shell .up-support .support-grid { gap: 14px; }
+.up-shell .up-support .support-grid article { padding: 24px; }
+.up-shell .up-support .support-grid article > svg { box-sizing: content-box; width: 24px; height: 24px; padding: 13px; border: 1px solid rgba(255,255,255,.85); border-radius: 16px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-support .support-grid h3 { margin: 18px 0 0; font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-support .support-grid a { width: fit-content; min-height: 44px; margin-top: 18px; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); font-weight: 650; transition: transform .12s ease, background .15s ease; }
+.up-shell .up-support .support-grid a:hover { background: rgba(239,248,210,.95); }
+.up-shell .up-support .support-grid a:active { transform: scale(.96); }
+.up-shell .up-support .responsibility-note { gap: 16px; background: linear-gradient(140deg, rgba(239,248,210,.85), rgba(255,255,255,.6) 68%); }
+.up-shell .up-support .responsibility-note > svg { box-sizing: content-box; width: 24px; height: 24px; padding: 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.up-shell .up-support .responsibility-note h2 { font-size: 18px; }
+.up-shell .up-support .responsibility-note p { margin-top: 8px; color: #425246; font-size: 15px; line-height: 1.65; }
+.up-shell .up-support .support-contact h2 { font-size: 20px; }
+.up-shell .up-support .support-contact > a { min-height: 52px; padding: 0 24px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px rgba(10,31,19,.28); color: white; font-weight: 650; transition: transform .15s ease, background .15s ease; }
+.up-shell .up-support .support-contact > a:hover { background: linear-gradient(150deg, var(--adm-forest), var(--adm-forest-deep)); transform: translateY(-1px); }
+.up-shell .up-support .support-contact > a:active { transform: scale(.97); }
+
+/* Support guides */
+.up-shell .up-support-guide .up-guide-card { padding: 28px; }
+.up-shell .up-support-guide .up-guide-head { align-items: center; gap: 16px; }
+.up-shell .up-support-guide .up-guide-icon { width: 54px; height: 54px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: rgba(239,248,210,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 12px 28px rgba(23,53,31,.08); color: var(--adm-forest); }
+.up-shell .up-support-guide .up-guide-head .eyebrow-dark { display: inline-flex; padding: 6px 12px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.up-shell .up-support-guide .up-guide-title { margin-top: 10px; font-size: clamp(24px, 2.8vw, 30px); font-weight: 650; line-height: 1.12; letter-spacing: -.03em; color: var(--adm-forest); }
+.up-shell .up-support-guide .guide-body { margin-top: 24px; }
+.up-shell .up-support-guide .guide-body h3 { margin: 26px 0 10px; font-size: 17px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-support-guide .guide-body h3:first-child { margin-top: 0; }
+.up-shell .up-support-guide .guide-body p, .up-shell .up-support-guide .guide-body li { color: #425246; font-size: 15px; line-height: 1.7; }
+.up-shell .up-support-guide .guide-body ol, .up-shell .up-support-guide .guide-body ul { margin: 10px 0; padding-left: 24px; }
+.up-shell .up-support-guide .guide-body li { margin-bottom: 7px; }
+.up-shell .up-support-guide .guide-body li::marker { color: var(--adm-forest); font-family: var(--font-mono), ui-monospace, monospace; font-size: 13px; font-weight: 600; }
+.up-shell .up-support-guide .guide-body strong { color: var(--adm-forest); font-weight: 650; }
+.up-shell .up-support-guide .guide-status-list { gap: 10px; margin-top: 0; }
+.up-shell .up-support-guide .guide-status-row { align-items: center; gap: 14px; padding: 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-support-guide .up-guide-status-icon { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.85); border-radius: 14px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-support-guide .guide-status-row strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-support-guide .guide-status-row p { margin-top: 3px; font-size: 14px; line-height: 1.6; }
+
+/* Start page */
+.up-shell .up-start .school-card > .helper-note { max-width: none; margin-top: 16px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.85); border-radius: 18px; background: linear-gradient(140deg, rgba(239,248,210,.8), rgba(255,255,255,.55) 72%); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); color: #425246; font-size: 14px; line-height: 1.65; }
+.up-shell .up-start .start-stage-list { gap: 10px; margin-top: 18px; }
+.up-shell .up-start .start-stage { gap: 14px; padding: 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.up-shell .up-start .start-stage-icon { width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.85); border-radius: 15px; background: rgba(239,248,210,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); color: var(--adm-forest); }
+.up-shell .up-start .start-stage > span:nth-child(2) { gap: 4px; }
+.up-shell .up-start .start-stage strong { font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--adm-forest); }
+.up-shell .up-start .start-stage small { font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.up-shell .up-start .start-stage .adm-button { min-height: 48px; padding: 0 20px; flex: 0 0 auto; }
+.up-shell .up-start .referral-status-delivered { background: rgba(239,248,210,.95); color: #2d6838; }
+
+/* Small screens */
+@media (max-width: 860px) {
+  .up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-card,
+  .up-shell .up-institution-empty { padding: 22px 20px; border-radius: 24px; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-browser { padding: 20px; }
+  .up-shell .up-institution-detail .university-hero, .up-shell .up-support .support-hero { padding: 26px 22px; border-radius: 28px; }
+  .up-shell .up-centres .centre-map-card iframe { height: 320px; }
+  .up-shell .up-updates .update-row { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 20px; }
+  .up-shell .up-updates .update-icon { display: grid; }
+  .up-shell .up-messages .up-chat-scroll { padding: 18px; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .selection-counter { align-self: flex-start; }
+  .up-shell :is(.up-settings, .up-profile) .settings-list { padding: 10px 12px; }
+}
+@media (max-width: 640px) {
+  .up-shell :is(.up-institutions, .up-my-institutions) .selection-counter { align-self: flex-start; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-toolbar { flex-direction: column; align-items: stretch; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-toolbar .search-field { width: 100%; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-toolbar > span { align-self: flex-start; }
+  .up-shell .up-centres .centre-tools { flex-direction: column; align-items: stretch; }
+  .up-shell .up-centres .centre-state-filter select { width: 100%; min-width: 0; }
+  .up-shell .up-centres .centre-tools .badge { align-self: flex-start; }
+  .up-shell .up-centres .centre-map-heading { flex-direction: column; }
+  .up-shell .up-centres .centre-map-heading .adm-button { width: 100%; }
+  .up-shell .up-centres .centre-empty-actions .adm-button { flex: 1 1 100%; }
+  .up-shell .up-notifications .page-tabs { width: 100%; }
+  .up-shell .up-notifications .page-tabs button { flex: 1 1 0; padding: 0 12px; }
+  .up-shell .up-notifications .notification-row { grid-template-columns: 46px minmax(0, 1fr); }
+  .up-shell .up-notifications .notification-row time { grid-column: 2; }
+  .up-shell .up-notifications .notification-row.unread time { padding-right: 22px; }
+  .up-shell .up-notifications .preference-row { flex-direction: column; align-items: stretch; gap: 14px; }
+  .up-shell .up-notifications .preference-options { justify-content: space-between; }
+  .up-shell .up-profile .form-actions { flex-direction: column; align-items: stretch; }
+  .up-shell .up-profile .form-actions .adm-button { width: 100%; }
+  .up-shell .up-profile .save-success { align-self: flex-start; }
+  .up-shell .up-referrals .referral-link-row .adm-button { width: 100%; }
+  .up-shell .up-support .support-contact { flex-direction: column; align-items: stretch; }
+  .up-shell .up-support .support-contact > a { justify-content: center; }
+  .up-shell .up-support .support-hero .adm-button { width: 100%; }
+  .up-shell .up-start .start-stage .adm-button, .up-shell .up-start .start-stage .badge { margin-left: 62px; }
+  .up-shell .up-messages .up-conversation-panel { padding: 14px; }
+  .up-shell .up-messages .up-chat-header { padding: 14px 16px; }
+  .up-shell .up-messages .up-chat-scroll { padding: 16px; }
+  .up-shell .up-messages .up-chat-bubble { max-width: 92%; }
+  .up-shell .up-messages .up-chat-composer { padding: 12px; }
+}
+@media (max-width: 430px) {
+  .up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-card,
+  .up-shell .up-institution-empty { padding: 20px 18px; }
+  .up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-button { padding: 0 20px; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card { padding: 18px; }
+  .up-shell .up-centres .centre-card { padding: 20px 18px; }
+  .up-shell .up-centres .centre-actions .adm-button { flex-basis: 140px; }
+  .up-shell .up-centres .centre-map-card iframe { height: 280px; }
+  .up-shell :is(.up-analysis, .up-referrals) .referral-stats > div { padding: 16px; }
+  .up-shell :is(.up-analysis, .up-referrals) .referral-stats strong { font-size: 24px; }
+  .up-shell .up-updates .update-row { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .up-shell .up-updates .update-icon { width: 40px; height: 40px; border-radius: 13px; }
+  .up-shell .up-notifications .notification-row { padding: 14px; }
+  .up-shell :is(.up-settings, .up-profile) .settings-list { padding: 8px; }
+  .up-shell :is(.up-settings, .up-profile) .settings-list > a, .up-shell :is(.up-settings, .up-profile) .settings-list > button { grid-template-columns: 42px minmax(0, 1fr) 18px; gap: 11px; padding: 13px 8px; }
+  .up-shell :is(.up-settings, .up-profile) .settings-list > a > span, .up-shell :is(.up-settings, .up-profile) .settings-list > button > span { width: 42px; height: 42px; }
+  .up-shell .up-institution-detail .course-row { padding: 12px; }
+  .up-shell .up-institution-detail .info-block { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .up-shell .up-institution-detail .info-block strong { text-align: left; }
+  .up-shell .up-payment .payment-summary > div { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .up-shell .up-payment .payment-summary > div strong { text-align: left; }
+  .up-shell .up-support-guide .guide-status-row { align-items: flex-start; padding: 14px; }
+  .up-shell .up-start .start-stage { padding: 16px; }
+  .up-shell .up-support .support-grid article { padding: 20px 18px; }
+}
+
+/* Print: heroes and glass flatten to plain paper */
+@media print {
+  .up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) .adm-card,
+  .up-shell .up-institution-empty,
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card,
+  .up-shell .up-updates .update-row,
+  .up-shell .up-messages .up-messages-layout { border-color: var(--adm-border); background: white; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .up-shell .up-institution-detail .university-hero, .up-shell .up-support .support-hero { border: 1px solid var(--adm-border); background: white; box-shadow: none; color: var(--adm-text); }
+  .up-shell .up-institution-detail .university-hero h2, .up-shell .up-support .support-hero h2 { color: var(--adm-text); }
+  .up-shell .up-institution-detail .university-hero p, .up-shell .up-institution-detail .university-hero .location, .up-shell .up-support .support-hero > p { color: var(--adm-muted); }
+  .up-shell .up-institution-detail .university-hero p, .up-shell .up-support .support-hero .eyebrow-dark { border-color: var(--adm-border); background: white; color: #4a6b53 !important; }
+}
+
+/* Form labels are mono/uppercase in globals; keep typed and button
+   text in Geist sentence case inside these screens. */
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres, .up-analysis, .up-messages, .up-notifications, .up-payment, .up-profile, .up-referrals, .up-settings, .up-support, .up-support-guide, .up-updates, .up-start) :is(.adm-button, .search-field, .chip, .filter-row button, .page-tabs button, .text-button) { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail, .up-centres) .search-field input,
+.up-shell .up-profile :is(.form-grid input, .school-form input),
+.up-shell .up-messages .up-chat-composer textarea { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }

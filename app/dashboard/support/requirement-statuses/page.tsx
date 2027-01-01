@@ -9,21 +9,21 @@ const statuses = [
 ]
 
 export default function RequirementStatusesGuide() {
-  return <div className="page-stack narrow-page">
+  return <div className="page-stack narrow-page up-support-guide">
     <Link className="back-link" href="/dashboard/support"><ArrowLeft />Help & Support</Link>
-    <section className="adm-card">
-      <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#e1ede0] text-[#17351f]"><FileWarning className="size-6" /></span>
+    <section className="adm-card up-guide-card">
+      <div className="flex items-start gap-4 up-guide-head">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#e1ede0] text-[#17351f] up-guide-icon"><FileWarning className="size-6" /></span>
         <div>
           <p className="eyebrow-dark">Guidance</p>
-          <h2 className="mt-1 text-2xl font-bold">Requirement statuses</h2>
+          <h2 className="mt-1 text-2xl font-bold up-guide-title">Requirement statuses</h2>
         </div>
       </div>
       <div className="guide-body">
         <div className="guide-status-list">
           {statuses.map(({ icon: Icon, name, text }) => (
             <div key={name} className="guide-status-row">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#eff4ea] text-[#17351f]"><Icon className="size-5" /></span>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#eff4ea] text-[#17351f] up-guide-status-icon"><Icon className="size-5" /></span>
               <div><strong>{name}</strong><p>{text}</p></div>
             </div>
           ))}

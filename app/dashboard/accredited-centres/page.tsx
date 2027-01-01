@@ -4,7 +4,7 @@ import { requireUser } from '@/lib/auth'
 export default async function AccreditedCentresPage() {
   await requireUser()
   return (
-    <div className="page-stack">
+    <div className="page-stack up-centres">
       <section className="page-intro">
         <div>
           <p className="eyebrow-dark">Accredited centres</p>

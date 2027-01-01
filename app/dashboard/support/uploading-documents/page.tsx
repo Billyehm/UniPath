@@ -2,14 +2,14 @@ import Link from 'next/link'
 import { ArrowLeft, UploadCloud } from 'lucide-react'
 
 export default function UploadingDocumentsGuide() {
-  return <div className="page-stack narrow-page">
+  return <div className="page-stack narrow-page up-support-guide">
     <Link className="back-link" href="/dashboard/support"><ArrowLeft />Help & Support</Link>
-    <section className="adm-card">
-      <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#e1ede0] text-[#17351f]"><UploadCloud className="size-6" /></span>
+    <section className="adm-card up-guide-card">
+      <div className="flex items-start gap-4 up-guide-head">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#e1ede0] text-[#17351f] up-guide-icon"><UploadCloud className="size-6" /></span>
         <div>
           <p className="eyebrow-dark">Guidance</p>
-          <h2 className="mt-1 text-2xl font-bold">Sending documents for checking</h2>
+          <h2 className="mt-1 text-2xl font-bold up-guide-title">Sending documents for checking</h2>
         </div>
       </div>
       <div className="guide-body">
