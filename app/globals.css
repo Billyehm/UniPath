@@ -175,3 +175,29 @@ html.dark .bg-lime :is(.text-muted, .text-moss, .eyebrow) { color: var(--up-on-l
 html.dark .button-dark { border: 1px solid var(--up-line-strong); }
 /* Forest logo on canvas surfaces becomes the lime logo in dark. */
 html.dark .logo-on-canvas { content: url('/logo-lime.png'); }
+
+/* Nigeria map (components/NigeriaMap.tsx), ported from
+   ~/workspace/nigeria-map/widget.html. Values are the widget's own,
+   scoped under nm-; only the stage sizing is hero-shaped (the map is
+   centred and sized to the viewport instead of a widget card), and the
+   reset icon sits below the landing nav. */
+.nm-wrap { position: relative; overflow: hidden; background: linear-gradient(180deg, #0b2e2a, #123f36 55%, #0a2422); }
+.nm-stage { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; perspective: 1100px; margin-top: -26px; }
+.nm-tilt { transform-origin: 50% 62%; width: min(1150px, 125vw, 140svh); will-change: transform; }
+.nm-tilt svg { width: 100%; height: auto; display: block; cursor: grab; }
+.nm-tilt svg:active { cursor: grabbing; }
+.nm-st { stroke: #0b2e2a; stroke-width: 1.1; cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.nm-st.nm-sel { stroke: #111; stroke-width: 1.6; }
+.nm-st.nm-bulge { animation: nm-bulge .65s ease-out forwards; stroke: #0a0a0a; stroke-width: 2.2; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+@keyframes nm-bulge { 0% { transform: scale(1); } 55% { transform: scale(1.075); } 100% { transform: scale(1.05); } }
+.nm-lb { font-size: 11px; font-weight: 600; fill: #10251f; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,.55); stroke-width: 2.5px; }
+.nm-pin { fill: #ffd23f; stroke: #10251f; stroke-width: 1.6; }
+.nm-pinlb { font-size: 12px; font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #10251f; stroke-width: 3px; }
+.nm-locpin { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .3s; }
+.nm-locpin.nm-show { opacity: 1; }
+.nm-reset { opacity: 0; pointer-events: none; transform: scale(.8); transition: opacity .25s, transform .25s; position: absolute; top: 104px; right: 14px; z-index: 5; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(10,36,34,.72); color: #fff; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.nm-reset.nm-show { opacity: 1; pointer-events: auto; transform: scale(1); }
+.nm-reset:active { transform: scale(.9) rotate(-50deg); }
+.nm-zones { position: absolute; right: 10px; bottom: 10px; z-index: 5; background: rgba(10,36,34,.78); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 6px 7px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none; }
+.nm-zones div { display: flex; align-items: center; gap: 5px; color: #eafff2; font-size: 8px; line-height: 1.5; }
+.nm-zones i { width: 7px; height: 7px; border-radius: 3px; display: inline-block; }

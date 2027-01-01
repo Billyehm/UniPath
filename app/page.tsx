@@ -1,12 +1,9 @@
 import Image from "next/image"
-import LandingMenu from "@/components/LandingMenu"
 import {
   ArrowRight, Building2, CalendarDays, Check, ChevronDown, FileCheck2,
   GraduationCap, LockKeyhole, Mail, MessageCircle,
 } from "lucide-react"
-import HeroSlideshow from "@/components/HeroSlideshow"
-import Logo from "@/components/Logo"
-import ThemeToggle from "@/components/shared/ThemeToggle"
+import LandingHero from "@/components/LandingHero"
 import { ButtonLink, Eyebrow } from "@/components/ui"
 
 const steps = [
@@ -55,62 +52,7 @@ const tap = "transition duration-200 active:scale-[.97]"
 export default function Page() {
   return (
     <main className="overflow-x-clip bg-cream font-sans text-ink">
-      {/* Hero */}
-      <section id="top" className="relative flex min-h-[760px] flex-col overflow-hidden bg-forest sm:min-h-[820px]">
-        <HeroSlideshow />
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-forest/95 via-forest/70 to-forest/25" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-forest/80 via-transparent to-forest/20" />
-
-        <header className="relative z-20 mx-auto w-full max-w-[85rem] px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
-          <div className="nav-glass flex items-center justify-between gap-4 rounded-full py-2.5 pl-5 pr-2.5 sm:pl-6">
-            <a href="#top" className={`flex shrink-0 items-center ${tap}`}>
-              <Logo variant="dark" className="h-10 w-auto sm:h-11" />
-            </a>
-            <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
-              <a className={`nav-link ${tap}`} href="#how">How it works</a>
-              <a className={`nav-link ${tap}`} href="#features">Features</a>
-              <a className={`nav-link ${tap}`} href="#trust">What UniPath does</a>
-              <a className={`nav-link ${tap}`} href="#faq">FAQs</a>
-            </nav>
-            <div className="hidden items-center gap-2 lg:flex">
-              <ButtonLink href="/auth" variant="ghost" className="min-h-11 px-5">Log in</ButtonLink>
-              <ButtonLink href="/auth?mode=signup" variant="lime" className="min-h-11 px-5">
-                Get started <ArrowRight className="size-4" />
-              </ButtonLink>
-            </div>
-            <ThemeToggle />
-            <LandingMenu />
-          </div>
-        </header>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-[85rem] flex-1 items-center px-5 pb-24 pt-14 sm:px-8 lg:px-10">
-          <div className="max-w-3xl">
-            <p className="hero-reveal glass inline-flex rounded-full px-4 py-2 text-xs font-medium text-white sm:text-sm">
-              University applications, made simpler
-            </p>
-            <h1 className="hero-reveal hero-delay-1 mt-7 text-balance text-[clamp(2.75rem,6vw,4.75rem)] leading-[1.02] text-white">
-              A clearer path to university.
-            </h1>
-            <p className="hero-reveal hero-delay-2 mt-7 max-w-xl text-pretty text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
-              UniPath guides you step by step from beginning to admission, and tells you if documents you send look correct and okay to use. You do every official step yourself.
-            </p>
-            <div className="hero-reveal hero-delay-3 mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/auth?mode=signup" variant="lime">
-                Start your guided journey <ArrowRight className="size-4" />
-              </ButtonLink>
-              <ButtonLink href="#how" variant="ghost">See how it works</ButtonLink>
-            </div>
-            <div className="hero-reveal hero-delay-3 mt-10 flex flex-wrap gap-2.5 text-sm text-white/85">
-              {["Free during testing", "Built for Nigeria"].map((text) => (
-                <span key={text} className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-2">
-                  <Check className="size-4 text-lime" />
-                  {text}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <LandingHero />
 
       {/* Highlights + 2027 dates */}
       <section className="relative px-5 py-10 sm:px-8 lg:px-10">
