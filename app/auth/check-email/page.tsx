@@ -160,7 +160,7 @@ function CheckEmailContent() {
 
   return <div className="auth-form-wrap">
     <div className="auth-mobile-brand"><Logo variant="light" className="h-10 w-auto" /></div>
-    <div className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-700"><MailCheck className="size-8" /></div>
+    <div className="auth-mail-icon"><MailCheck /></div>
     <p className="eyebrow-dark mt-6 text-center">Almost there</p>
     <h2 className="text-center">Check your email</h2>
     <p className="mt-3 text-center text-[#667069]">We sent a confirmation code and link to <strong className="text-[#17351f]">{email || 'your email address'}</strong>. Enter the code here, or click the link in the email.</p>
