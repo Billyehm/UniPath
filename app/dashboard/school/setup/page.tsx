@@ -17,7 +17,7 @@ export default async function SchoolSetupPage({
     redirect('/dashboard/school')
   }
   return (
-    <div className="page-stack narrow-page">
+    <div className="page-stack narrow-page up-school-setup">
       <section className="page-intro">
         <div>
           <p className="eyebrow-dark">Schools</p>
