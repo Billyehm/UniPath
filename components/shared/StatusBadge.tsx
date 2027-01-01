@@ -20,7 +20,7 @@ const labels: Record<string, string> = {
 
 /* Tickets and documents both use "pending", but it means different things. */
 export default function StatusBadge({ value, ticket = false }: { value: string; ticket?: boolean }) {
-  return <span className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${styles[value] ?? styles.normal}`}>
+  return <span className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${styles[value] ?? styles.normal}`}>
     <span className="block first-letter:uppercase">{(!ticket && labels[value]) || value.replaceAll('_', ' ')}</span>
   </span>
 }

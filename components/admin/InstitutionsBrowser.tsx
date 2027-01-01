@@ -59,19 +59,19 @@ export default function AdminInstitutionsBrowser({ initialInstitutions }: { init
         {paged.map((institution) => (
           <article key={institution.id} className="card-solid rounded-[20px] flex flex-col p-4 sm:p-5">
             <div className="flex items-start justify-between">
-              <span className="grid size-11 place-items-center rounded-full bg-forest font-bold text-lime">{initials(institution.name)}</span>
-              <span className="rounded-full bg-soft px-3 py-1 text-xs font-bold text-forest-2 font-mono">{typeLabel(institution.type)}</span>
+              <span className="grid size-11 place-items-center rounded-full bg-forest font-semibold text-lime">{initials(institution.name)}</span>
+              <span className="rounded-full bg-soft px-3 py-1 text-xs font-semibold text-forest-2">{typeLabel(institution.type)}</span>
             </div>
-            <h3 className="mt-4 font-bold">{institution.name}</h3>
+            <h3 className="mt-4 font-semibold">{institution.name}</h3>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="size-3.5" />{institution.state} · <span className="capitalize">{institution.ownership}</span></p>
             {institution.yearEstablished ? <p className="mt-1 text-sm text-muted">Established {institution.yearEstablished}</p> : null}
-            <Link href={`/admin/institutions/${institution.id}`} className="mt-auto flex min-h-9 items-center gap-2 pt-3 text-sm font-bold text-forest-2">View courses<ArrowRight className="size-4" /></Link>
+            <Link href={`/admin/institutions/${institution.id}`} className="mt-auto flex min-h-9 items-center gap-2 pt-3 text-sm font-semibold text-forest-2">View courses<ArrowRight className="size-4" /></Link>
           </article>
         ))}
       </section>
     ) : (
       <div className="card-solid rounded-[20px] p-12 text-center">
-        <h3 className="font-bold">No institutions found</h3>
+        <h3 className="font-semibold">No institutions found</h3>
         
       </div>
     )}

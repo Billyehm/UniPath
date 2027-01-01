@@ -109,34 +109,34 @@ export default function NewsReviewPanel() {
 
   return <div className="grid grid-cols-1 gap-4 sm:p-5">
     <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {stats.map(([label, value]) => <article key={label} className="card-solid rounded-[20px] p-4"><p className="text-sm text-muted">{label}</p><p className="mt-1 text-2xl font-bold leading-tight tracking-tight font-mono tabular-nums">{value}</p></article>)}
+      {stats.map(([label, value]) => <article key={label} className="card-solid rounded-[20px] p-4"><p className="text-sm text-muted">{label}</p><p className="mt-1 text-2xl font-semibold leading-tight tracking-tight tabular-nums">{value}</p></article>)}
     </section>
 
     <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
       {Object.entries(TYPE_LABELS).map(([type, label]) => {
         const bucket = data.liveByType[type] ?? { total: 0, verified: 0, candidate: 0, missing: 0 }
-        return <article key={type} className="card-solid rounded-[20px] p-4"><h3 className="font-bold">{label}</h3><div className="mt-3 flex flex-wrap gap-2 text-xs font-bold"><span className="rounded-full bg-soft px-2.5 py-1">{bucket.total} total</span><span className="rounded-full bg-lime px-2.5 py-1 text-forest">{bucket.verified} verified</span><span className="rounded-full bg-warning-soft px-2.5 py-1">{bucket.candidate} candidate</span><span className="rounded-full bg-danger-soft px-2.5 py-1 text-danger">{bucket.missing} missing</span></div></article>
+        return <article key={type} className="card-solid rounded-[20px] p-4"><h3 className="font-semibold">{label}</h3><div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold"><span className="rounded-full bg-soft px-2.5 py-1">{bucket.total} total</span><span className="rounded-full bg-lime px-2.5 py-1 text-forest">{bucket.verified} verified</span><span className="rounded-full bg-warning-soft px-2.5 py-1">{bucket.candidate} candidate</span><span className="rounded-full bg-danger-soft px-2.5 py-1 text-danger">{bucket.missing} missing</span></div></article>
       })}
     </section>
 
     <section className="flex flex-wrap gap-3">
-      <button disabled={Boolean(busy)} onClick={() => void act('poll', () => fetch('/api/admin/news-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'poll' }) }), 'Poll finished.')} className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-bold text-white transition-transform active:scale-95 disabled:opacity-60">{busy === 'poll' ? <span className="spinner" /> : <Rss className="size-4" />}Run poll</button>
-      <button disabled={Boolean(busy)} onClick={() => void act('email', () => fetch('/api/admin/news-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'process-email' }) }), 'Email queue processed.')} className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-bold transition-transform active:scale-95 disabled:opacity-60">{busy === 'email' ? <span className="spinner" /> : <Mail className="size-4" />}Send queued email</button>
-      <span className={`inline-flex h-11 items-center rounded-full px-3 text-xs font-bold font-mono ${data.emailConfigured ? 'bg-soft text-forest' : 'bg-warning-soft text-warning'}`}>{data.emailConfigured ? 'Brevo connected' : 'Brevo not connected'}</span>
-      {Object.entries(data.emails).map(([key, value]) => <span key={key} className="inline-flex h-11 items-center rounded-full bg-cream px-3 text-xs font-bold capitalize font-mono">{key.replace('_', ' ')}: {value}</span>)}
+      <button disabled={Boolean(busy)} onClick={() => void act('poll', () => fetch('/api/admin/news-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'poll' }) }), 'Poll finished.')} className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60">{busy === 'poll' ? <span className="spinner" /> : <Rss className="size-4" />}Run poll</button>
+      <button disabled={Boolean(busy)} onClick={() => void act('email', () => fetch('/api/admin/news-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'process-email' }) }), 'Email queue processed.')} className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold transition-transform active:scale-95 disabled:opacity-60">{busy === 'email' ? <span className="spinner" /> : <Mail className="size-4" />}Send queued email</button>
+      <span className={`inline-flex h-11 items-center rounded-full px-3 text-xs font-semibold ${data.emailConfigured ? 'bg-soft text-forest' : 'bg-warning-soft text-warning'}`}>{data.emailConfigured ? 'Brevo connected' : 'Brevo not connected'}</span>
+      {Object.entries(data.emails).map(([key, value]) => <span key={key} className="inline-flex h-11 items-center rounded-full bg-cream px-3 text-xs font-semibold capitalize">{key.replace('_', ' ')}: {value}</span>)}
     </section>
 
     <section className="overflow-hidden card-solid rounded-[20px]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4 sm:p-5">
-        <h3 className="text-lg font-bold">Review queue</h3>
-        <div className="flex rounded-full border border-line bg-soft p-1 text-sm font-bold">
+        <h3 className="text-lg font-semibold">Review queue</h3>
+        <div className="flex rounded-full border border-line bg-soft p-1 text-sm font-semibold">
           {(['pending', 'approved', 'rejected'] as const).map((item) => <button key={item} onClick={() => { setStatus(item); void load(item) }} className={`min-h-10 rounded-full px-3 capitalize transition-transform active:scale-95 ${status === item ? 'bg-white text-forest shadow-sm' : 'text-moss'}`}>{item}</button>)}
         </div>
       </div>
       {data.candidates.map((candidate) => {
         const edit = edits[candidate.id] ?? { title: candidate.title, summary: candidate.summary, category: candidate.category }
         return <article key={candidate.id} className="border-b border-line p-4 sm:p-5 last:border-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full bg-soft px-2.5 py-1">{candidate.institutionName}</span>
             <span className="rounded-full bg-cream px-2.5 py-1 capitalize">{TYPE_LABELS[candidate.institutionType] ?? candidate.institutionType}</span>
             <span className="rounded-full bg-lime px-2.5 py-1 capitalize text-forest">{candidate.category.replace('-', ' ')}</span>
@@ -148,9 +148,9 @@ export default function NewsReviewPanel() {
           <div className="mt-3 flex flex-wrap items-end gap-3">
             <label className="text-sm font-semibold">Category<select disabled={status !== 'pending'} value={edit.category} onChange={(event) => setEdits({ ...edits, [candidate.id]: { ...edit, category: event.target.value } })} className="mt-1 h-11 rounded-full border border-line bg-white px-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40">{CATEGORIES.map((category) => <option key={category} value={category}>{category.replace('-', ' ')}</option>)}</select></label>
             {status === 'pending' && <>
-              <button disabled={Boolean(busy)} onClick={() => void act(`edit-${candidate.id}`, () => fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'edit', ...edit }) }), 'Saved.')} className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-bold transition-transform active:scale-95 disabled:opacity-60"><Save className="size-4" />Save</button>
-              <button disabled={Boolean(busy)} onClick={() => void act(`approve-${candidate.id}`, async () => { await fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'edit', ...edit }) }); return fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'approve' }) }) }, 'Published to News.')} className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-bold text-white transition-transform active:scale-95 disabled:opacity-60">{busy === `approve-${candidate.id}` ? <span className="spinner" /> : <Check className="size-4" />}Approve</button>
-              <button disabled={Boolean(busy)} onClick={() => void act(`reject-${candidate.id}`, () => fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'reject' }) }), 'Rejected.')} className="inline-flex h-11 items-center gap-2 rounded-full border border-danger-soft bg-danger-soft px-4 text-sm font-bold text-danger transition-transform active:scale-95 disabled:opacity-60"><X className="size-4" />Reject</button>
+              <button disabled={Boolean(busy)} onClick={() => void act(`edit-${candidate.id}`, () => fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'edit', ...edit }) }), 'Saved.')} className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold transition-transform active:scale-95 disabled:opacity-60"><Save className="size-4" />Save</button>
+              <button disabled={Boolean(busy)} onClick={() => void act(`approve-${candidate.id}`, async () => { await fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'edit', ...edit }) }); return fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'approve' }) }) }, 'Published to News.')} className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60">{busy === `approve-${candidate.id}` ? <span className="spinner" /> : <Check className="size-4" />}Approve</button>
+              <button disabled={Boolean(busy)} onClick={() => void act(`reject-${candidate.id}`, () => fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ candidateId: candidate.id, action: 'reject' }) }), 'Rejected.')} className="inline-flex h-11 items-center gap-2 rounded-full border border-danger-soft bg-danger-soft px-4 text-sm font-semibold text-danger transition-transform active:scale-95 disabled:opacity-60"><X className="size-4" />Reject</button>
             </>}
           </div>
         </article>
@@ -160,8 +160,8 @@ export default function NewsReviewPanel() {
 
     <section className="overflow-hidden card-solid rounded-[20px]">
       <div className="grid grid-cols-1 gap-3 border-b border-line p-4 sm:p-5 md:grid-cols-[1fr_220px]">
-        <h3 className="text-lg font-bold">Sources</h3>
-        <span className="text-sm font-bold text-moss md:text-right">{data.sources.length} institutions</span>
+        <h3 className="text-lg font-semibold">Sources</h3>
+        <span className="text-sm font-semibold text-moss md:text-right">{data.sources.length} institutions</span>
         <label className="flex h-11 items-center gap-2 rounded-full border border-line bg-white px-3"><Search className="size-4 text-muted" /><input value={sourceQuery} onChange={(event) => setSourceQuery(event.target.value)} placeholder="Search institutions" className="h-full min-w-0 flex-1 bg-transparent outline-none" /></label>
         <select value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value)} className="h-11 rounded-full border border-line bg-white px-3 outline-none focus:border-moss focus:ring-4 focus:ring-lime/40">
           <option value="all">All sources</option>
@@ -178,7 +178,7 @@ export default function NewsReviewPanel() {
       {visibleSources.map((source) => {
         const edit = sourceEdits[source.institution_id] ?? { url: source.source_url ?? '', verification: source.verification_status }
         return <article key={source.institution_id} className="border-b border-line p-4 sm:p-5 last:border-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="text-sm">{source.institution_name}</span>
             <span className="rounded-full bg-soft px-2.5 py-1">{TYPE_LABELS[source.institution_type] ?? source.institution_type}</span>
             <span className="rounded-full bg-cream px-2.5 py-1">{source.state}</span>
@@ -194,7 +194,7 @@ export default function NewsReviewPanel() {
               <option value="candidate_unverified">Candidate</option>
               <option value="missing">Missing</option>
             </select>
-            <button disabled={Boolean(busy)} onClick={() => void act(`source-${source.institution_id}`, () => fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ institutionId: source.institution_id, action: 'source', sourceUrl: edit.url, verificationStatus: edit.verification }) }), 'Source saved.')} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-4 text-sm font-bold text-white transition-transform active:scale-95 disabled:opacity-60"><RefreshCw className="size-4" />Save source</button>
+            <button disabled={Boolean(busy)} onClick={() => void act(`source-${source.institution_id}`, () => fetch('/api/admin/news-review', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ institutionId: source.institution_id, action: 'source', sourceUrl: edit.url, verificationStatus: edit.verification }) }), 'Source saved.')} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-4 text-sm font-semibold text-white transition-transform active:scale-95 disabled:opacity-60"><RefreshCw className="size-4" />Save source</button>
           </div>
         </article>
       })}

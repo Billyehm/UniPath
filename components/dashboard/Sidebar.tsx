@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ChevronRight, CircleHelp, Settings, X } from 'lucide-react'
+import { ChevronRight, CircleHelp, Settings, UserRound } from 'lucide-react'
 import LogoutButton from '@/components/dashboard/LogoutButton'
 import { blockedSchoolNav, isNavActive, schoolNav, showsUnreadBadge, studentNavGroups } from '@/components/dashboard/nav-items'
 import type { NavItem } from '@/components/dashboard/nav-items'
@@ -21,16 +21,17 @@ function DrawerLink({ item, pathname, unreadNotifications, onClose }: { item: Na
 }
 
 /* Right-side popup menu. Replaces the old fixed left sidebar: the interior
-   shell is now a top header, and this panel carries the full navigation. */
-export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { open: boolean; onClose: () => void; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
+   shell is now a top header, and this panel carries the full navigation.
+   The header stays usable above it: its menu button closes the panel. */
+export default function Sidebar({ open, onClose, unreadNotifications, isSchool, schoolBlocked }: { open: boolean; onClose: () => void; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
   const pathname = usePathname()
-  const closeRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!open) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
+    panelRef.current?.querySelector('a')?.focus()
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose()
@@ -44,22 +45,12 @@ export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl
     }
   }, [open, onClose])
 
-  const initials = name.split(/\s+/).filter(Boolean).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'UP'
-
   if (!open) return null
 
   return (
     <>
       <button type="button" className="up-menu-scrim" aria-label="Close menu" onClick={onClose} />
-      <aside id="up-menu-panel" className="up-menu-panel" role="dialog" aria-modal="true" aria-label="UniPath menu">
-        <div className="up-menu-head">
-          <Link href="/dashboard/profile" onClick={onClose} className="up-menu-profile">
-            <span className="avatar up-menu-avatar">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : <span aria-hidden="true">{initials}</span>}</span>
-            <span className="profile-info"><strong>{name}</strong><small>{isSchool ? (secondaryLabel || 'School profile') : 'Student profile'}</small></span>
-            <ChevronRight aria-hidden="true" />
-          </Link>
-          <button ref={closeRef} type="button" className="up-menu-close" aria-label="Close menu" onClick={onClose}><X aria-hidden="true" /></button>
-        </div>
+      <aside ref={panelRef} id="up-menu-panel" className="up-menu-panel" role="dialog" aria-label="UniPath menu">
         <nav className="up-menu-nav no-scrollbar" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
           {isSchool ? (
             <div className="up-menu-group">
@@ -72,6 +63,8 @@ export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl
             </div>
           ))}
           <div className="up-menu-group">
+            {/* Schools awaiting approval already have School Profile in their own list. */}
+            {!(isSchool && schoolBlocked) && <DrawerLink item={{ href: '/dashboard/profile', label: isSchool ? 'School Profile' : 'Profile', icon: UserRound }} pathname={pathname} unreadNotifications={0} onClose={onClose} />}
             <DrawerLink item={{ href: '/dashboard/support', label: 'Help & Support', icon: CircleHelp }} pathname={pathname} unreadNotifications={0} onClose={onClose} />
             <DrawerLink item={{ href: '/dashboard/settings', label: 'Settings', icon: Settings }} pathname={pathname} unreadNotifications={0} onClose={onClose} />
           </div>

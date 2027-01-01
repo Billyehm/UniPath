@@ -201,7 +201,7 @@ export default function SchoolVerificationsAdmin() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="font-bold leading-snug">{item.name}</h3>
+                <h3 className="font-semibold leading-snug">{item.name}</h3>
                 <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-forest-2">
                   {item.ownershipType === 'public' ? <Landmark className="size-3.5" /> : <Building2 className="size-3.5" />}
                   {ownershipLabel(item.ownershipType)}
@@ -222,7 +222,7 @@ export default function SchoolVerificationsAdmin() {
                 )}
               </div>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold capitalize font-mono ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
                   item.status === 'approved'
                     ? 'bg-soft text-forest-2'
                     : item.status === 'pending_review'
@@ -246,13 +246,13 @@ export default function SchoolVerificationsAdmin() {
         {!detailLoading && detail && (
           <div className="space-y-6">
             <div>
-              <p className="font-mono flex items-center gap-2 text-xs font-bold uppercase tracking-[.08em] text-moss">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.08em] text-moss">
                 {detail.submission?.ownershipType === 'public' || detail.school.schoolType === 'public'
                   ? <Landmark className="size-4" />
                   : <Building2 className="size-4" />}
                 {ownershipLabel(detail.submission?.ownershipType ?? detail.school.schoolType)}
               </p>
-              <h2 className="mt-1 text-xl font-bold leading-tight tracking-tight sm:text-2xl">{detail.school.name}</h2>
+              <h2 className="mt-1 text-xl font-semibold leading-tight tracking-tight sm:text-2xl">{detail.school.name}</h2>
               <p className="mt-2 text-sm leading-6 text-muted">
                 {[detail.school.address, detail.school.city, detail.school.state].filter(Boolean).join(', ') || 'Address not added'}
                 <br />
@@ -260,7 +260,7 @@ export default function SchoolVerificationsAdmin() {
                 {detail.school.contactPhone ? (
                   <>
                     {' · '}
-                    <a className="font-bold text-forest-2" href={`tel:${detail.school.contactPhone}`}>
+                    <a className="font-semibold text-forest-2" href={`tel:${detail.school.contactPhone}`}>
                       <Phone className="mr-1 inline size-3.5" />
                       {detail.school.contactPhone}
                     </a>
@@ -269,7 +269,7 @@ export default function SchoolVerificationsAdmin() {
                 {detail.school.website ? (
                   <>
                     <br />
-                    <a className="font-bold text-forest-2" href={detail.school.website} target="_blank" rel="noreferrer">
+                    <a className="font-semibold text-forest-2" href={detail.school.website} target="_blank" rel="noreferrer">
                       {detail.school.website.replace(/^https?:\/\//, '')}
                     </a>
                   </>
@@ -283,7 +283,7 @@ export default function SchoolVerificationsAdmin() {
 
             {detail.warnings.length > 0 && (
               <div className="rounded-[20px] border border-line bg-warning-soft p-4">
-                <h3 className="flex items-center gap-2 font-bold text-warning">
+                <h3 className="flex items-center gap-2 font-semibold text-warning">
                   <CircleAlert className="size-4" /> Duplicate warnings — check, do not auto-reject
                 </h3>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-warning">
@@ -306,7 +306,7 @@ export default function SchoolVerificationsAdmin() {
                     ['NAPPS membership ID', detail.submission.nappsId],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-2xl bg-soft p-3">
-                      <span className="font-mono text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
+                      <span className="text-xs font-medium text-muted">{label}</span>
                       <strong className="mt-1 block break-words">{value || 'Not provided'}</strong>
                     </div>
                   ))}
@@ -317,7 +317,7 @@ export default function SchoolVerificationsAdmin() {
                   </p>
                 )}
                 <div>
-                  <h3 className="font-bold">Documents</h3>
+                  <h3 className="font-semibold">Documents</h3>
                   <p className="mt-1 text-xs text-muted">
                     Private documents. Links expire in 10 minutes; reload this page for fresh links.
                   </p>
@@ -333,7 +333,7 @@ export default function SchoolVerificationsAdmin() {
                             href={doc.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-10 items-center gap-2 rounded-full bg-forest px-3 font-bold text-lime transition active:scale-[.97]"
+                            className="inline-flex h-10 items-center gap-2 rounded-full bg-forest px-3 font-semibold text-lime transition active:scale-[.97]"
                           >
                             View <ExternalLink className="size-4" />
                           </a>
@@ -356,7 +356,7 @@ export default function SchoolVerificationsAdmin() {
             )}
 
             <div className="border-t border-line pt-5">
-              <h3 className="flex items-center gap-2 font-bold">
+              <h3 className="flex items-center gap-2 font-semibold">
                 <ShieldCheck className="size-5 text-forest-2" /> Review checklist
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
@@ -409,7 +409,7 @@ export default function SchoolVerificationsAdmin() {
                   type="button"
                   disabled={busy}
                   onClick={() => review('approve')}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-bold text-lime transition active:scale-[.97] disabled:opacity-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-semibold text-lime transition active:scale-[.97] disabled:opacity-50"
                 >
                   <BadgeCheck className="size-4" /> Approve school
                 </button>
@@ -417,7 +417,7 @@ export default function SchoolVerificationsAdmin() {
                   type="button"
                   disabled={busy}
                   onClick={() => review('needs_more_info')}
-                  className="h-11 rounded-full border border-warning bg-warning-soft px-4 text-sm font-bold text-warning transition active:scale-[.97] disabled:opacity-50"
+                  className="h-11 rounded-full border border-warning bg-warning-soft px-4 text-sm font-semibold text-warning transition active:scale-[.97] disabled:opacity-50"
                 >
                   Request more information
                 </button>
@@ -425,7 +425,7 @@ export default function SchoolVerificationsAdmin() {
                   type="button"
                   disabled={busy}
                   onClick={() => review('reject')}
-                  className="h-11 rounded-full border border-danger-soft bg-danger-soft px-4 text-sm font-bold text-danger transition active:scale-[.97] disabled:opacity-50"
+                  className="h-11 rounded-full border border-danger-soft bg-danger-soft px-4 text-sm font-semibold text-danger transition active:scale-[.97] disabled:opacity-50"
                 >
                   Reject
                 </button>
@@ -436,7 +436,7 @@ export default function SchoolVerificationsAdmin() {
 
             {detail.history.length > 1 && (
               <div className="border-t border-line pt-5">
-                <h3 className="font-bold">Review history</h3>
+                <h3 className="font-semibold">Review history</h3>
                 <ul className="mt-2 space-y-2 text-sm text-muted">
                   {detail.history.map((item) => (
                     <li key={item.id}>

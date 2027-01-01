@@ -2,7 +2,6 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
   /* UniPath design tokens: change here, whole site follows */
   --color-forest: #17351f;
   --color-forest-2: #244c30;
@@ -13,7 +12,7 @@
   --color-line: #dfe3da;
   --color-ink: #17231b;
   --color-muted: #667069;
-  --color-danger: #dc2626;
+  --color-danger: #b91c1c;
   --color-danger-soft: #f3e2e2;
   --color-warning: #a55218;
   --color-warning-soft: #fff4e8;
@@ -68,11 +67,12 @@
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* Typography: Geist Sans primary, Geist Mono data and small labels */
+/* Typography: Geist Sans is the only typeface. Never style bare elements such as label here:
+   whatever sits inside them inherits it. */
 h1, h2, .section-title { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; font-weight: 650; letter-spacing: -.03em; }
-label, .field-label { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.field-label { font-size: 14px; font-weight: 600; }
 input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
-.font-mono, code, .tabular { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+code, .tabular { font-family: inherit; font-variant-numeric: tabular-nums; }
 
 /* Menu morph: three lines become X, panel grows out of the button */
 .menu-morph { position: relative; }
@@ -92,5 +92,5 @@ input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-
 /* Solid minimal system. Glass is kept only for landing hero chips
    (plus the auth side panel, dashboard next-step hero and guided
    summary in styles/unipath.css); every other card/panel is solid. */
-.glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(10,31,19,.25); }
+.glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(10,31,19,.25); }
 .card-solid { background: #ffffff; border: 1px solid #dfe3da; box-shadow: 0 1px 2px rgba(23,53,31,.05), 0 12px 32px rgba(23,53,31,.07); }

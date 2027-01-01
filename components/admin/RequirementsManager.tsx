@@ -138,7 +138,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-2xl bg-soft text-forest"><Plus className="size-5" /></span>
             <div>
-              <h3 className="font-bold">Add a requirement</h3>
+              <h3 className="font-semibold">Add a requirement</h3>
               
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
             type="button"
             onClick={() => setShowNewForm((open) => !open)}
             aria-expanded={showNewForm}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-bold text-white"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-semibold text-white"
           >
             <Plus className={`size-4 transition-transform ${showNewForm ? 'rotate-45' : ''}`} />{showNewForm ? 'Close' : 'New requirement'}
           </button>
@@ -154,7 +154,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
         {showNewForm && (
           <form onSubmit={create} className="mt-5 space-y-4 border-t border-line pt-5">
             {fields(newForm, changeNew)}
-            <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-bold text-white disabled:opacity-60">
+            <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-semibold text-white disabled:opacity-60">
               <Plus className="size-4" />{saving ? <><span className="spinner" />Saving…</> : 'Add requirement'}
             </button>
           </form>
@@ -163,7 +163,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
 
       <section className="overflow-hidden card-solid rounded-[20px]">
         <div className="border-b border-line px-4 py-4 sm:px-6">
-          <h3 className="font-bold">Published requirements</h3>
+          <h3 className="font-semibold">Published requirements</h3>
           
         </div>
         <div className="divide-y divide-line">
@@ -182,9 +182,9 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
                     aria-expanded={expanded}
                     className={`flex min-w-0 flex-1 items-center gap-3 px-2 py-4 text-left transition hover:bg-soft sm:px-3 ${expanded ? 'bg-soft' : ''}`}
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-sm font-bold text-forest-2">{index + 1}</span>
-                    <span className="min-w-0 flex-1 text-sm font-bold leading-snug sm:text-base">{item.title}</span>
-                    <span className="hidden rounded-full bg-soft px-2.5 py-1 text-xs font-bold text-moss sm:inline font-mono">{modeLabel[item.submissionType]}</span>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-sm font-semibold text-forest-2">{index + 1}</span>
+                    <span className="min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-base">{item.title}</span>
+                    <span className="hidden rounded-full bg-soft px-2.5 py-1 text-xs font-semibold text-moss sm:inline">{modeLabel[item.submissionType]}</span>
                     <ChevronDown className={`size-5 shrink-0 text-moss transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
@@ -192,11 +192,11 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
                   <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-line bg-soft px-4 py-4 sm:px-6">
                     {fields(editForm, changeEdit)}
                     <div className="flex flex-wrap gap-2">
-                      <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-bold text-white disabled:opacity-60">
+                      <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-semibold text-white disabled:opacity-60">
                         {saving ? <><span className="spinner" />Saving…</> : 'Save changes'}
                       </button>
-                      <button type="button" onClick={closeRow} className="h-11 rounded-full border border-line px-4 text-sm font-bold">Cancel</button>
-                      <button type="button" onClick={() => remove(item)} disabled={saving} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-bold text-danger hover:bg-danger-soft disabled:opacity-50">
+                      <button type="button" onClick={closeRow} className="h-11 rounded-full border border-line px-4 text-sm font-semibold">Cancel</button>
+                      <button type="button" onClick={() => remove(item)} disabled={saving} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-danger hover:bg-danger-soft disabled:opacity-50">
                         <Trash2 className="size-4" />Delete
                       </button>
                     </div>
