@@ -195,14 +195,14 @@ export default function SchoolVerificationsAdmin() {
             key={item.schoolId}
             type="button"
             onClick={() => setSelectedId(item.schoolId)}
-            className={`w-full rounded-[20px] border bg-white p-4 text-left transition active:scale-[.99] ${
-              selectedId === item.schoolId ? 'border-forest shadow-sm' : 'border-line hover:border-moss'
+            className={`w-full rounded-[20px] border bg-panel p-4 text-left transition active:scale-[.99] ${
+              selectedId === item.schoolId ? 'border-heading shadow-sm' : 'border-line hover:border-moss'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="font-bold leading-snug">{item.name}</h3>
-                <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-forest-2">
+                <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-heading">
                   {item.ownershipType === 'public' ? <Landmark className="size-3.5" /> : <Building2 className="size-3.5" />}
                   {ownershipLabel(item.ownershipType)}
                 </p>
@@ -224,7 +224,7 @@ export default function SchoolVerificationsAdmin() {
               <span
                 className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold capitalize font-mono ${
                   item.status === 'approved'
-                    ? 'bg-soft text-forest-2'
+                    ? 'bg-soft text-heading'
                     : item.status === 'pending_review'
                       ? 'bg-warning-soft text-warning'
                       : item.status === 'rejected' || item.status === 'needs_more_info'
@@ -260,7 +260,7 @@ export default function SchoolVerificationsAdmin() {
                 {detail.school.contactPhone ? (
                   <>
                     {' · '}
-                    <a className="font-bold text-forest-2" href={`tel:${detail.school.contactPhone}`}>
+                    <a className="font-bold text-heading" href={`tel:${detail.school.contactPhone}`}>
                       <Phone className="mr-1 inline size-3.5" />
                       {detail.school.contactPhone}
                     </a>
@@ -269,7 +269,7 @@ export default function SchoolVerificationsAdmin() {
                 {detail.school.website ? (
                   <>
                     <br />
-                    <a className="font-bold text-forest-2" href={detail.school.website} target="_blank" rel="noreferrer">
+                    <a className="font-bold text-heading" href={detail.school.website} target="_blank" rel="noreferrer">
                       {detail.school.website.replace(/^https?:\/\//, '')}
                     </a>
                   </>
@@ -323,7 +323,7 @@ export default function SchoolVerificationsAdmin() {
                   </p>
                   <ul className="mt-3 space-y-2">
                     {detail.submission.documents.map((doc) => (
-                      <li key={doc.slot} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white p-3 text-sm">
+                      <li key={doc.slot} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-panel p-3 text-sm">
                         <span>
                           <strong>{doc.label}</strong>
                           <span className="block text-xs text-muted">{doc.name}</span>
@@ -357,7 +357,7 @@ export default function SchoolVerificationsAdmin() {
 
             <div className="border-t border-line pt-5">
               <h3 className="flex items-center gap-2 font-bold">
-                <ShieldCheck className="size-5 text-forest-2" /> Review checklist
+                <ShieldCheck className="size-5 text-heading" /> Review checklist
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                 {[
@@ -400,7 +400,7 @@ export default function SchoolVerificationsAdmin() {
                   onChange={(event) => setNote(event.target.value)}
                   rows={3}
                   placeholder="Required for reject, request more information, and manual approval. The school sees this message."
-                  className="mt-2 w-full rounded-[20px] border border-line bg-white p-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
+                  className="mt-2 w-full rounded-[20px] border border-line bg-panel p-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
                 />
               </label>
 
@@ -430,7 +430,7 @@ export default function SchoolVerificationsAdmin() {
                   Reject
                 </button>
               </div>
-              {message && <p role="status" className="mt-3 text-sm font-medium text-forest-2">{message}</p>}
+              {message && <p role="status" className="mt-3 text-sm font-medium text-heading">{message}</p>}
               {error && <p role="alert" className="mt-3 text-sm font-medium text-danger">{error}</p>}
             </div>
 

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Bell, CircleHelp, GraduationCap, Home, Newspaper, Route, School, Search, Settings, ShieldCheck, UserRound } from 'lucide-react'
 import Logo from '@/components/Logo'
+import ThemeToggle from '@/components/shared/ThemeToggle'
 import { blockedSchoolNav, isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboard/nav-items'
 
 const titles: Record<string, string> = {
@@ -51,6 +52,7 @@ export default function Topbar({ onMenu, onNavigate, menuOpen, name, secondaryLa
           </nav>
           <div className="up-header-actions">
             {!schoolBlocked && <Link href="/dashboard/institutions" className="up-search-pill" onClick={onNavigate}><Search aria-hidden="true" /><span>Search institutions</span></Link>}
+            <ThemeToggle />
             <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications" onClick={onNavigate}><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
             <Link href="/dashboard/profile" className="up-avatar-link" onClick={onNavigate} aria-label={`${name}, ${isSchool ? 'school' : 'student'} profile`}>
               <span className="avatar avatar-small">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : initials}</span>

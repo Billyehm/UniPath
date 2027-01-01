@@ -125,7 +125,7 @@ export default function RequirementDetail({ requirement, backHref = '/dashboard/
                     value={text}
                     onChange={(event) => setText(event.target.value)}
                     onBlur={saveText}
-                    className="up-response-textarea mt-2 min-h-32 w-full rounded-xl border border-[#cfd6cc] p-3 text-sm outline-none focus:border-[#64806b]"
+                    className="up-response-textarea mt-2 min-h-32 w-full rounded-xl border border-line p-3 text-sm outline-none focus:border-moss"
                     placeholder="Write your answer here"
                   />
                 </label>

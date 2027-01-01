@@ -40,14 +40,14 @@ export default function AdminInstitutionsBrowser({ initialInstitutions }: { init
 
   return <>
     <div className="flex flex-col gap-4">
-      <label className="flex h-12 w-full max-w-xl items-center gap-2 rounded-full border border-line bg-white px-3">
+      <label className="flex h-12 w-full max-w-xl items-center gap-2 rounded-full border border-line bg-panel px-3">
         <Search className="size-4 shrink-0 text-muted" /><span className="sr-only">Search institutions</span>
         <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="Search by name, state or ownership" className="h-full w-full bg-transparent text-base outline-none placeholder:text-muted" />
       </label>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by institution type">
         {TYPE_FILTERS.map((filter) => (
           <button key={filter.label} type="button" onClick={() => { setType(filter.value); setPage(1) }} aria-pressed={type === filter.value}
-            className={`rounded-full border min-h-10 px-4 text-sm font-semibold transition ${type === filter.value ? 'border-forest bg-forest text-white' : 'border-line bg-white text-ink hover:border-forest'}`}>
+            className={`rounded-full border min-h-10 px-4 text-sm font-semibold transition ${type === filter.value ? 'border-forest bg-forest text-white' : 'border-line bg-panel text-ink hover:border-forest'}`}>
             {filter.label}
           </button>
         ))}
@@ -60,12 +60,12 @@ export default function AdminInstitutionsBrowser({ initialInstitutions }: { init
           <article key={institution.id} className="card-solid rounded-[20px] flex flex-col p-4 sm:p-5">
             <div className="flex items-start justify-between">
               <span className="grid size-11 place-items-center rounded-full bg-forest font-bold text-lime">{initials(institution.name)}</span>
-              <span className="rounded-full bg-soft px-3 py-1 text-xs font-bold text-forest-2 font-mono">{typeLabel(institution.type)}</span>
+              <span className="rounded-full bg-soft px-3 py-1 text-xs font-bold text-heading font-mono">{typeLabel(institution.type)}</span>
             </div>
             <h3 className="mt-4 font-bold">{institution.name}</h3>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="size-3.5" />{institution.state} · <span className="capitalize">{institution.ownership}</span></p>
             {institution.yearEstablished ? <p className="mt-1 text-sm text-muted">Established {institution.yearEstablished}</p> : null}
-            <Link href={`/admin/institutions/${institution.id}`} className="mt-auto flex min-h-9 items-center gap-2 pt-3 text-sm font-bold text-forest-2">View courses<ArrowRight className="size-4" /></Link>
+            <Link href={`/admin/institutions/${institution.id}`} className="mt-auto flex min-h-9 items-center gap-2 pt-3 text-sm font-bold text-heading">View courses<ArrowRight className="size-4" /></Link>
           </article>
         ))}
       </section>

@@ -10,7 +10,7 @@ function errorMessage(error: unknown): string {
 }
 
 const statusStyle: Record<string, string> = {
-  successful: 'bg-soft text-forest-2',
+  successful: 'bg-soft text-heading',
   pending: 'bg-warning-soft text-warning',
   failed: 'bg-danger-soft text-danger',
 }

@@ -1,22 +1,89 @@
 @import 'tailwindcss';
 
+/* UniPath theme tokens: the one token set for the whole site.
+   Landing/auth use them through the Tailwind colours below;
+   styles/unipath.css aliases its --adm-* vars to the same tokens.
+   Brand colours (forest, forest-2, lime) never flip: deep glass
+   nav, heroes and lime surfaces look the same in both themes.
+   Surface/text tokens flip under html.dark (class set before paint
+   by the script in app/layout.tsx, toggled by ThemeToggle). */
+:root {
+  color-scheme: light;
+  --up-canvas: #f7f8f3;
+  --up-panel: #ffffff;
+  --up-soft: #eff4ea;
+  --up-line: #dfe3da;
+  --up-line-strong: #cbd5c8;
+  --up-ink: #17231b;
+  --up-heading: #17351f;
+  --up-muted: #667069;
+  --up-moss: #4a6b53;
+  --up-forest: #17351f;
+  --up-forest-2: #244c30;
+  --up-forest-deep: #102719;
+  --up-lime: #d8ff63;
+  --up-lime-soft: #eff8d2;
+  --up-danger: #dc2626;
+  --up-danger-ink: #a63c36;
+  --up-danger-soft: #f3e2e2;
+  --up-danger-bg: #fff0ee;
+  --up-danger-line: #e6c8c4;
+  --up-warning: #a55218;
+  --up-warning-soft: #fff4e8;
+  --up-warning-line: #e8c96a;
+  --up-success: #2d6838;
+  --up-success-bg: #e8f4e6;
+  --up-info: #35617a;
+  --up-info-bg: #edf5f8;
+  /* Text on lime, which never flips. */
+  --up-on-lime: #17351f;
+  --up-on-lime-muted: #425246;
+}
+
+html.dark {
+  color-scheme: dark;
+  --up-canvas: #0e2415;
+  --up-panel: #244c30;
+  --up-soft: #2f5a3c;
+  --up-line: #35573f;
+  --up-line-strong: #46765c;
+  --up-ink: #f7f8f3;
+  --up-heading: #f7f8f3;
+  --up-muted: #b7c6b4;
+  --up-moss: #a9c4ac;
+  --up-lime-soft: #314d24;
+  --up-danger: #ff9d94;
+  --up-danger-ink: #ffb4a8;
+  --up-danger-soft: #452622;
+  --up-danger-bg: #3d211d;
+  --up-danger-line: #6b3a34;
+  --up-warning: #f0be8a;
+  --up-warning-soft: #3d2c17;
+  --up-warning-line: #7a5a2e;
+  --up-success: #a9ddb0;
+  --up-success-bg: #23402a;
+  --up-info: #a8cfe0;
+  --up-info-bg: #1e333d;
+}
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
-  /* UniPath design tokens: change here, whole site follows */
-  --color-forest: #17351f;
-  --color-forest-2: #244c30;
-  --color-moss: #4a6b53;
-  --color-lime: #d8ff63;
-  --color-cream: #f7f8f3;
-  --color-soft: #eff4ea;
-  --color-line: #dfe3da;
-  --color-ink: #17231b;
-  --color-muted: #667069;
-  --color-danger: #dc2626;
-  --color-danger-soft: #f3e2e2;
-  --color-warning: #a55218;
-  --color-warning-soft: #fff4e8;
+  --color-forest: var(--up-forest);
+  --color-forest-2: var(--up-forest-2);
+  --color-moss: var(--up-moss);
+  --color-lime: var(--up-lime);
+  --color-cream: var(--up-canvas);
+  --color-panel: var(--up-panel);
+  --color-soft: var(--up-soft);
+  --color-line: var(--up-line);
+  --color-ink: var(--up-ink);
+  --color-heading: var(--up-heading);
+  --color-muted: var(--up-muted);
+  --color-danger: var(--up-danger);
+  --color-danger-soft: var(--up-danger-soft);
+  --color-warning: var(--up-warning);
+  --color-warning-soft: var(--up-warning-soft);
   --shadow-card: 0 1px 2px rgba(23,53,31,.05), 0 12px 32px rgba(23,53,31,.07);
   --radius-card: 1rem;
 }
@@ -24,21 +91,21 @@
 @layer base {
   html { scroll-behavior: smooth; overflow-x: clip; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #f7f8f3; color: #17231b; font-size: 16px; overflow-x: clip; }
+  body { margin: 0; background: var(--up-canvas); color: var(--up-ink); font-size: 16px; overflow-x: clip; }
   svg.lucide { flex-shrink: 0; }
   button, a, summary { -webkit-tap-highlight-color: transparent; }
-  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #46765c; outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--up-line-strong); outline-offset: 3px; }
 }
 
 @layer components {
-  .nav-link { @apply text-base font-medium text-white transition-colors hover:text-[#d8ff63]; text-shadow: 0 1px 10px rgba(10,31,19,.85), 0 0 2px rgba(10,31,19,.9); }
-  .mobile-link { @apply rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-[#eff4ea]; }
+  .nav-link { @apply text-base font-medium text-white transition-colors hover:text-lime; text-shadow: 0 1px 10px rgba(10,31,19,.85), 0 0 2px rgba(10,31,19,.9); }
+  .mobile-link { @apply rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-soft; }
   .button-light, .button-lime, .button-dark, .button-ghost { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-base font-semibold transition duration-200; }
-  .button-light { @apply bg-white text-[#17351f] hover:bg-[#d8ff63]; }
-  .button-lime { @apply bg-[#d8ff63] text-[#17351f] hover:bg-white; }
-  .button-dark { @apply bg-[#17351f] text-white hover:bg-[#244c30]; }
-  .button-ghost { @apply border border-[#244c30] bg-[#244c30] text-white hover:bg-[#17351f]; }
-  .eyebrow { @apply text-sm font-semibold uppercase tracking-[.08em] text-[#4a6b53]; }
+  .button-light { @apply bg-panel text-heading hover:bg-lime hover:text-forest; }
+  .button-lime { @apply bg-lime text-forest hover:bg-white; }
+  .button-dark { @apply bg-forest text-white hover:bg-forest-2; }
+  .button-ghost { @apply border border-forest-2 bg-forest-2 text-white hover:bg-forest; }
+  .eyebrow { @apply text-sm font-semibold uppercase tracking-[.08em] text-moss; }
   .section-title { @apply text-balance text-3xl font-semibold leading-[1.12] tracking-[-.025em] sm:text-4xl lg:text-[2.75rem]; }
 }
 
@@ -94,6 +161,17 @@ input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-
    summary in styles/unipath.css) and the nav bars, which use the
    deep forest glass below; every other card/panel is solid. */
 .glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(10,31,19,.25); }
-.card-solid { background: #ffffff; border: 1px solid #dfe3da; box-shadow: 0 1px 2px rgba(23,53,31,.05), 0 12px 32px rgba(23,53,31,.07); }
+.card-solid { background: var(--up-panel); border: 1px solid var(--up-line); box-shadow: 0 1px 2px rgba(23,53,31,.05), 0 12px 32px rgba(23,53,31,.07); }
 /* Nav bars only: deep forest glass, barely see-through. */
 .nav-glass { background: rgba(23,53,31,.86); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 18px 40px rgba(10,31,19,.28); }
+
+/* Dark theme shared exceptions. Lime surfaces never flip, so text
+   sitting on them keeps its light-theme forest/moss colours even
+   though the heading/muted/moss tokens flip to cream tones. */
+html.dark .bg-lime { color: var(--up-on-lime); }
+html.dark .bg-lime :is(.text-heading, .text-ink) { color: var(--up-on-lime); }
+html.dark .bg-lime :is(.text-muted, .text-moss, .eyebrow) { color: var(--up-on-lime-muted); }
+/* Forest buttons on forest-2 cards need a visible edge in dark. */
+html.dark .button-dark { border: 1px solid var(--up-line-strong); }
+/* Forest logo on canvas surfaces becomes the lime logo in dark. */
+html.dark .logo-on-canvas { content: url('/logo-lime.png'); }

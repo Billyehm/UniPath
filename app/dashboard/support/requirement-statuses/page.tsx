@@ -13,7 +13,7 @@ export default function RequirementStatusesGuide() {
     <Link className="back-link" href="/dashboard/support"><ArrowLeft />Help & Support</Link>
     <section className="adm-card up-guide-card">
       <div className="flex items-start gap-4 up-guide-head">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-soft text-forest up-guide-icon"><FileWarning className="size-6" /></span>
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-soft text-heading up-guide-icon"><FileWarning className="size-6" /></span>
         <div>
           <p className="eyebrow-dark">Guidance</p>
           <h2 className="mt-1 text-2xl font-bold up-guide-title">Requirement statuses</h2>
@@ -23,7 +23,7 @@ export default function RequirementStatusesGuide() {
         <div className="guide-status-list">
           {statuses.map(({ icon: Icon, name, text }) => (
             <div key={name} className="guide-status-row">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#eff4ea] text-[#17351f] up-guide-status-icon"><Icon className="size-5" /></span>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-soft text-heading up-guide-status-icon"><Icon className="size-5" /></span>
               <div><strong>{name}</strong><p>{text}</p></div>
             </div>
           ))}

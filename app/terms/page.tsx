@@ -36,16 +36,16 @@ const sections: [string, string[]][] = [
 ]
 
 export default function TermsPage() {
-  return <main className="min-h-screen bg-[#f7f8f3] px-5 py-10 text-[#17231b] sm:px-8">
+  return <main className="min-h-screen bg-cream px-5 py-10 text-ink sm:px-8">
     <div className="mx-auto max-w-3xl">
       <Link href="/" className="inline-flex"><Logo variant="light" className="h-11 w-auto" /></Link>
       <h1 className="mt-8 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Terms of Use</h1>
-      <p className="mt-3 text-sm text-[#667069]">Last updated 29 December 2026</p>
+      <p className="mt-3 text-sm text-muted">Last updated 29 December 2026</p>
       {sections.map(([title, paragraphs]) => <section key={title} className="mt-8">
-        <h2 className="text-lg font-bold text-[#17351f]">{title}</h2>
-        {paragraphs.map(text => <p key={text} className="mt-3 leading-7 text-[#425246]">{text}</p>)}
+        <h2 className="text-lg font-bold text-heading">{title}</h2>
+        {paragraphs.map(text => <p key={text} className="mt-3 leading-7 text-muted">{text}</p>)}
       </section>)}
-      <p className="mt-12 text-sm text-[#667069]"><Link className="font-semibold text-[#17351f] underline" href="/privacy">Privacy Policy</Link> · <Link className="font-semibold text-[#17351f] underline" href="/auth">Back to UniPath</Link></p>
+      <p className="mt-12 text-sm text-muted"><Link className="font-semibold text-heading underline" href="/privacy">Privacy Policy</Link> · <Link className="font-semibold text-heading underline" href="/auth">Back to UniPath</Link></p>
     </div>
   </main>
 }

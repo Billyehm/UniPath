@@ -163,8 +163,8 @@ function CheckEmailContent() {
     <div className="auth-mail-icon"><MailCheck /></div>
     <p className="eyebrow-dark mt-6 text-center">Almost there</p>
     <h2 className="text-center">Check your email</h2>
-    <p className="mt-3 text-center text-[#667069]">We sent a confirmation code and link to <strong className="text-[#17351f]">{email || 'your email address'}</strong>. Enter the code here, or click the link in the email.</p>
-    <p className="mt-3 text-center text-sm text-[#667069]">Can’t find it? Check your spam or junk folder.</p>
+    <p className="mt-3 text-center text-muted">We sent a confirmation code and link to <strong className="text-heading">{email || 'your email address'}</strong>. Enter the code here, or click the link in the email.</p>
+    <p className="mt-3 text-center text-sm text-muted">Can’t find it? Check your spam or junk folder.</p>
     {notice && <p role="alert" className={noticeType === 'success' ? 'mt-4 text-center text-sm font-medium text-emerald-700' : 'mt-4 text-center text-sm font-medium text-red-600'}>{notice}</p>}
     <form className="auth-form mt-6" onSubmit={(event) => { event.preventDefault(); verifyCode() }}>
       <div className="otp-field">
@@ -190,7 +190,7 @@ function CheckEmailContent() {
             />
           ))}
         </div>
-        <small className="text-sm font-normal text-[#667069]">You can paste the full code into the first box.</small>
+        <small className="text-sm font-normal text-muted">You can paste the full code into the first box.</small>
       </div>
       <button type="submit" disabled={verifying || !email || code.length !== 6} className="adm-button button-primary full-button">{verifying ? <><span className="spinner" />Verifying…</> : 'Verify code'}</button>
     </form>

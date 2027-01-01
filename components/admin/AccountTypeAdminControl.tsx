@@ -52,7 +52,7 @@ export default function AccountTypeAdminControl({
           id={`account-type-${userId}`}
           value={value}
           onChange={(event) => setValue(event.target.value as Value)}
-          className="h-11 rounded-full border border-line bg-white px-3 text-sm font-semibold outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
+          className="h-11 rounded-full border border-line bg-panel px-3 text-sm font-semibold outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
         >
           <option value="">Blank — user chooses on login</option>
           <option value="student">Student</option>
@@ -71,7 +71,7 @@ export default function AccountTypeAdminControl({
         This is the same field as <strong>public.users.account_type</strong> in Supabase Table Editor.
         School data is kept when changed to Student; it just stops being used.
       </p>
-      {message && <p role="status" className="mt-2 text-sm font-medium text-forest-2">{message}</p>}
+      {message && <p role="status" className="mt-2 text-sm font-medium text-heading">{message}</p>}
       {error && <p role="alert" className="mt-2 text-sm font-medium text-danger">{error}</p>}
     </div>
   )

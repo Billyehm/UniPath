@@ -21,7 +21,7 @@ export default async function AdminInstitutionDetailsPage({ params }: { params: 
   }
   const { institution, courseCount } = result
   return <div className="admin-page">
-    <Link href="/admin/institutions" className="flex min-h-9 w-fit items-center gap-2 text-sm font-semibold text-muted hover:text-forest"><ArrowLeft className="size-4" />Back to institutions</Link>
+    <Link href="/admin/institutions" className="flex min-h-9 w-fit items-center gap-2 text-sm font-semibold text-muted hover:text-heading"><ArrowLeft className="size-4" />Back to institutions</Link>
     <section className="card-solid rounded-[20px] p-5 md:p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-4">
@@ -32,13 +32,13 @@ export default async function AdminInstitutionDetailsPage({ params }: { params: 
             <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="size-3.5" />{institution.state}</p>
           </div>
         </div>
-        <span className="flex items-center gap-2 rounded-full bg-soft px-4 py-2 text-sm font-bold text-forest-2"><Building2 className="size-4" />{courseCount} courses</span>
+        <span className="flex items-center gap-2 rounded-full bg-soft px-4 py-2 text-sm font-bold text-heading"><Building2 className="size-4" />{courseCount} courses</span>
       </div>
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl bg-soft p-4"><dt className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">Type</dt><dd className="mt-1 text-sm font-bold">{typeLabel(institution.type)}</dd></div>
         <div className="rounded-2xl bg-soft p-4"><dt className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">Ownership</dt><dd className="mt-1 text-sm font-bold capitalize">{institution.ownership}</dd></div>
         <div className="rounded-2xl bg-soft p-4"><dt className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">Established</dt><dd className="mt-1 flex items-center gap-1 text-sm font-bold"><CalendarDays className="size-3.5" />{institution.yearEstablished ?? 'Not recorded'}</dd></div>
-        <div className="rounded-2xl bg-soft p-4"><dt className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">Website</dt><dd className="mt-1 truncate text-sm font-bold">{institution.website ? <a href={institution.website} target="_blank" rel="noreferrer" className="flex min-w-0 items-center gap-1 text-forest-2 hover:underline"><Globe className="size-3.5" /><span className="truncate">{institution.website.replace(/^https?:\/\//, '')}</span></a> : 'Not recorded'}</dd></div>
+        <div className="rounded-2xl bg-soft p-4"><dt className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">Website</dt><dd className="mt-1 truncate text-sm font-bold">{institution.website ? <a href={institution.website} target="_blank" rel="noreferrer" className="flex min-w-0 items-center gap-1 text-heading hover:underline"><Globe className="size-3.5" /><span className="truncate">{institution.website.replace(/^https?:\/\//, '')}</span></a> : 'Not recorded'}</dd></div>
       </dl>
     </section>
     <AdminInstitutionCourses institutionId={institution.id} total={courseCount} />

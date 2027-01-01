@@ -4,7 +4,7 @@ import StatusBadge from '@/components/shared/StatusBadge'
 import { formatDate } from '@/lib/format'
 
 export default function SupportTicketCard({ ticket, active, onSelect }: { ticket: SupportTicket; active: boolean; onSelect: () => void }) {
-  return <button onClick={onSelect} className={`w-full rounded-[20px] border p-4 text-left transition active:scale-[.99] ${active ? 'border-line bg-soft shadow-card' : 'border-line bg-white hover:bg-white'}`}>
+  return <button onClick={onSelect} className={`w-full rounded-[20px] border p-4 text-left transition active:scale-[.99] ${active ? 'border-line bg-soft shadow-card' : 'border-line bg-panel hover:bg-white'}`}>
     <div className="flex items-start justify-between gap-3"><StatusBadge ticket value={ticket.status} /><StatusBadge ticket value={ticket.priority} /></div>
     <h3 className="mt-2.5 font-bold leading-snug text-ink">{ticket.subject}</h3>
     <p className="mt-1 break-words text-sm text-muted">{ticket.applicantName} · {ticket.applicantEmail}</p>

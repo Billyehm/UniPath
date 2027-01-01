@@ -6,6 +6,7 @@ import {
 } from "lucide-react"
 import HeroSlideshow from "@/components/HeroSlideshow"
 import Logo from "@/components/Logo"
+import ThemeToggle from "@/components/shared/ThemeToggle"
 import { ButtonLink, Eyebrow } from "@/components/ui"
 
 const steps = [
@@ -77,6 +78,7 @@ export default function Page() {
                 Get started <ArrowRight className="size-4" />
               </ButtonLink>
             </div>
+            <ThemeToggle />
             <LandingMenu />
           </div>
         </header>
@@ -116,7 +118,7 @@ export default function Page() {
           <div className="card-solid grid grid-cols-2 rounded-[20px] md:grid-cols-4">
             {highlights.map(([value, label]) => (
               <div key={label} className="border-line px-5 py-5 text-center odd:border-r md:border-r md:last:border-r-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0">
-                <p className="text-base font-semibold tracking-[-.02em] text-forest sm:text-lg">{value}</p>
+                <p className="text-base font-semibold tracking-[-.02em] text-heading sm:text-lg">{value}</p>
                 <p className="mt-1.5 text-sm text-muted">{label}</p>
               </div>
             ))}
@@ -124,9 +126,9 @@ export default function Page() {
           <div className="card-solid mt-4 rounded-[20px] p-5">
             <div className="flex flex-col gap-2 text-sm leading-6 text-moss sm:flex-row sm:items-center sm:justify-between sm:gap-10">
               <p>
-                <strong className="text-forest">2027 UTME:</strong> e-PIN sales close{" "}
-                <strong className="whitespace-nowrap text-forest">15 January 2027</strong>. Registration closes{" "}
-                <strong className="whitespace-nowrap text-forest">17 January 2027</strong>.
+                <strong className="text-heading">2027 UTME:</strong> e-PIN sales close{" "}
+                <strong className="whitespace-nowrap text-heading">15 January 2027</strong>. Registration closes{" "}
+                <strong className="whitespace-nowrap text-heading">17 January 2027</strong>.
               </p>
               <p className="sm:max-w-md">
                 Mock UTME is optional. Choose it during registration if you want it, and confirm availability on the official route before paying the higher e-PIN fee.
@@ -140,17 +142,17 @@ export default function Page() {
       <section id="how" className="relative scroll-mt-16 px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="relative mx-auto max-w-7xl">
           <Eyebrow>A calmer way to apply</Eyebrow>
-          <h2 className="section-title mt-4 max-w-2xl text-forest">Three steps. One place. No guesswork.</h2>
+          <h2 className="section-title mt-4 max-w-2xl text-heading">Three steps. One place. No guesswork.</h2>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {steps.map(([number, title, text]) => (
               <article key={number} className="card-solid group rounded-[20px] p-5 transition duration-300 hover:-translate-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-semibold uppercase tracking-[.14em] text-moss">STEP {number}</span>
-                  <span className="grid size-10 place-items-center rounded-full bg-soft text-forest transition duration-300 group-hover:bg-forest group-hover:text-lime">
+                  <span className="grid size-10 place-items-center rounded-full bg-soft text-heading transition duration-300 group-hover:bg-forest group-hover:text-lime">
                     <ArrowRight className="size-4 -rotate-45" />
                   </span>
                 </div>
-                <h3 className="mt-8 text-xl font-semibold tracking-tight text-forest">{title}</h3>
+                <h3 className="mt-8 text-xl font-semibold tracking-tight text-heading">{title}</h3>
                 <p className="mt-2.5 text-sm leading-6 text-muted">{text}</p>
               </article>
             ))}
@@ -172,7 +174,7 @@ export default function Page() {
                 <Image src="/hero-study.jpg" alt="Students studying together on a university campus" fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest/70 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3.5 rounded-2xl bg-forest p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-soft text-forest">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-soft text-heading">
                     <Check className="size-5" />
                   </span>
                   <div>
@@ -201,14 +203,14 @@ export default function Page() {
       <section id="trust" className="relative scroll-mt-16 px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="relative mx-auto max-w-7xl">
           <Eyebrow>Clear boundaries</Eyebrow>
-          <h2 className="section-title mt-4 max-w-2xl text-forest">What UniPath does, and what it does not do.</h2>
+          <h2 className="section-title mt-4 max-w-2xl text-heading">What UniPath does, and what it does not do.</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             <article className="card-solid rounded-[20px] p-5 sm:p-5">
-              <h3 className="text-xl font-semibold tracking-tight text-forest">UniPath does</h3>
+              <h3 className="text-xl font-semibold tracking-tight text-heading">UniPath does</h3>
               <ul className="mt-6 space-y-4 text-sm leading-6 text-moss">
                 {does.map((text) => (
                   <li key={text} className="flex gap-3">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-soft text-forest">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-soft text-heading">
                       <Check className="size-3" />
                     </span>
                     {text}
@@ -217,7 +219,7 @@ export default function Page() {
               </ul>
             </article>
             <article className="card-solid rounded-[20px] p-5 sm:p-5">
-              <h3 className="text-xl font-semibold tracking-tight text-forest">UniPath does not</h3>
+              <h3 className="text-xl font-semibold tracking-tight text-heading">UniPath does not</h3>
               <ul className="mt-6 space-y-4 text-sm leading-6 text-moss">
                 {doesNot.map((text) => (
                   <li key={text} className="flex gap-3">
@@ -239,14 +241,14 @@ export default function Page() {
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
           <div>
             <Eyebrow>Questions, answered</Eyebrow>
-            <h2 className="section-title mt-4 text-forest">A few things you may want to know.</h2>
+            <h2 className="section-title mt-4 text-heading">A few things you may want to know.</h2>
           </div>
           <div className="flex flex-col gap-3">
             {faqs.map(([question, answer]) => (
               <details key={question} className="card-solid group rounded-[20px]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-semibold text-forest transition duration-200 active:scale-[.99] sm:text-lg [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-semibold text-heading transition duration-200 active:scale-[.99] sm:text-lg [&::-webkit-details-marker]:hidden">
                   {question}
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-forest transition duration-300 group-open:rotate-180">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-heading transition duration-300 group-open:rotate-180">
                     <ChevronDown className="size-4" />
                   </span>
                 </summary>
@@ -260,10 +262,10 @@ export default function Page() {
       {/* Final call to action */}
       <section id="contact" className="px-3 pb-3 sm:px-5 lg:px-8">
         <div className="relative mx-auto max-w-[85rem] overflow-hidden rounded-[20px] bg-lime px-6 py-14 sm:px-12 sm:py-20 lg:px-20">
-          <Building2 aria-hidden className="absolute -right-4 top-1/2 size-52 -translate-y-1/2 text-forest/10 sm:size-72" />
+          <Building2 aria-hidden className="absolute -right-4 top-1/2 size-52 -translate-y-1/2 text-heading/10 sm:size-72" />
           <div className="relative max-w-3xl">
             <Eyebrow>Your next step</Eyebrow>
-            <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.12] tracking-[-.025em] text-forest sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.12] tracking-[-.025em] text-heading sm:text-4xl lg:text-5xl">
               Make your application easier to manage.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-moss sm:text-lg">
@@ -283,14 +285,14 @@ export default function Page() {
               <span className="grid size-9 place-items-center rounded-xl bg-forest text-lime">
                 <GraduationCap className="size-5" />
               </span>
-              <span className="text-xl font-semibold text-forest">UniPath</span>
+              <span className="text-xl font-semibold text-heading">UniPath</span>
             </a>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-              <a href="#features" className={`inline-block hover:text-forest ${tap}`}>Features</a>
-              <a href="#faq" className={`inline-block hover:text-forest ${tap}`}>FAQs</a>
-              <a href="/terms" className={`inline-block hover:text-forest ${tap}`}>Terms</a>
-              <a href="/privacy" className={`inline-block hover:text-forest ${tap}`}>Privacy</a>
-              <a href="mailto:hello@unipath.ng" className={`inline-flex items-center gap-1.5 hover:text-forest ${tap}`}>
+              <a href="#features" className={`inline-block hover:text-heading ${tap}`}>Features</a>
+              <a href="#faq" className={`inline-block hover:text-heading ${tap}`}>FAQs</a>
+              <a href="/terms" className={`inline-block hover:text-heading ${tap}`}>Terms</a>
+              <a href="/privacy" className={`inline-block hover:text-heading ${tap}`}>Privacy</a>
+              <a href="mailto:hello@unipath.ng" className={`inline-flex items-center gap-1.5 hover:text-heading ${tap}`}>
                 <Mail className="size-4" />
                 hello@unipath.ng
               </a>
