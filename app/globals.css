@@ -42,16 +42,16 @@
 
 html.dark {
   color-scheme: dark;
-  --up-canvas: #0e2415;
-  --up-panel: #244c30;
-  --up-soft: #2f5a3c;
-  --up-line: #35573f;
-  --up-line-strong: #46765c;
+  --up-canvas: #000000;
+  --up-panel: #111411;
+  --up-soft: #1a1f1a;
+  --up-line: #262b26;
+  --up-line-strong: #39413a;
   --up-ink: #f7f8f3;
   --up-heading: #f7f8f3;
-  --up-muted: #b7c6b4;
-  --up-moss: #a9c4ac;
-  --up-lime-soft: #314d24;
+  --up-muted: #a8b3a8;
+  --up-moss: #9db8a2;
+  --up-lime-soft: #26331a;
   --up-danger: #ff9d94;
   --up-danger-ink: #ffb4a8;
   --up-danger-soft: #452622;
