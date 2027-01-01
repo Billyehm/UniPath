@@ -62,8 +62,8 @@ export default function LandingHero() {
         />
         {/* Legibility shading over the map, lighter than the old slideshow
             gradients now that the copy sits in its own glass panel. */}
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-forest/60 via-transparent to-transparent" />
-        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-forest/60 via-transparent to-forest/30" />
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-forest/25 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-forest/25 via-transparent to-transparent" />
 
         <header className="relative z-20 mx-auto w-full max-w-[85rem] px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
           <div className="nav-glass flex items-center justify-between gap-4 rounded-full py-2.5 pl-5 pr-2.5 sm:pl-6">
@@ -89,7 +89,7 @@ export default function LandingHero() {
 
         <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[85rem] flex-1 items-center px-5 pb-10 pt-6 sm:pb-16 sm:pt-10 sm:px-8 lg:px-10">
           <div
-            className="max-w-3xl rounded-[28px] border border-white/15 bg-[#0a2422]/55 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_24px_60px_rgba(10,31,19,.45)] backdrop-blur-xl sm:p-10"
+            className="max-w-3xl rounded-[28px] border border-white/15 bg-[#0a2422]/35 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_24px_60px_rgba(10,31,19,.45)] backdrop-blur-md sm:p-10"
             style={{
               opacity: 1 - panelFade,
               transform: `translateY(${-progress * 140}px) scale(${1 - progress * 0.02})`,

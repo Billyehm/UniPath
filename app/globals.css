@@ -201,3 +201,5 @@ html.dark .logo-on-canvas { content: url('/logo-lime.png'); }
 .nm-zones { position: absolute; right: 10px; bottom: 10px; z-index: 5; background: rgba(10,36,34,.78); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 6px 7px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none; }
 .nm-zones div { display: flex; align-items: center; gap: 5px; color: #eafff2; font-size: 8px; line-height: 1.5; }
 .nm-zones i { width: 7px; height: 7px; border-radius: 3px; display: inline-block; }
+
+@media (max-width: 640px) { .nm-tilt { width: min(900px, 175vw, 150svh); } }
