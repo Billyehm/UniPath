@@ -25,6 +25,7 @@ export default function LandingMenu() {
         <a className="mobile-link" href="#trust" onClick={() => setOpen(false)}>What UniPath does</a>
         <a className="mobile-link" href="#faq" onClick={() => setOpen(false)}>FAQs</a>
         <a className="mt-1 rounded-xl bg-[#17351f] px-4 py-3 text-center text-sm font-semibold text-white" href="/auth?mode=signup">Get started</a>
+        <a className="mt-1 rounded-xl border-2 border-[#17351f] bg-white px-4 py-3 text-center text-sm font-semibold text-[#17351f]" href="/auth">Log in</a>
       </nav>
     </div>
   )
