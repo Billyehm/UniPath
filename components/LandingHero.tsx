@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, ChevronDown, MousePointerClick } from 'lucide-react'
+import { ArrowRight, ChevronDown, MousePointerClick } from 'lucide-react'
 import LandingMenu from '@/components/LandingMenu'
 import Logo from '@/components/Logo'
 import NigeriaMap from '@/components/NigeriaMap'
@@ -114,14 +114,6 @@ export default function LandingHero() {
                 Start your guided journey <ArrowRight className="size-4" />
               </ButtonLink>
               <ButtonLink href="#how" variant="ghost">See how it works</ButtonLink>
-            </div>
-            <div className="hero-reveal hero-delay-3 mt-6 flex flex-wrap sm:mt-10 gap-2.5 text-sm text-white/85">
-              {['Free during testing', 'Built for Nigeria'].map((text) => (
-                <span key={text} className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-2">
-                  <Check className="size-4 text-lime" />
-                  {text}
-                </span>
-              ))}
             </div>
           </div>
         </div>
