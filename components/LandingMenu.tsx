@@ -23,17 +23,17 @@ export default function LandingMenu() {
     <div ref={ref} className="relative lg:hidden">
       <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
         onClick={() => setOpen(v => !v)}
-        className={`menu-morph grid border border-forest-2 bg-forest-2 size-11 place-items-center rounded-full text-lime transition duration-200 active:scale-95 ${open ? 'open' : ''}`}>
+        className={`menu-morph grid border border-white/15 bg-white/10 size-11 place-items-center rounded-full text-lime transition duration-200 active:scale-95 ${open ? 'open' : ''}`}>
         <span /><span /><span />
       </button>
-      <nav className={`menu-pop card-solid absolute right-0 top-14 flex w-60 flex-col gap-1 rounded-[20px] p-2 ${open ? 'open' : ''}`} aria-hidden={!open}>
+      <nav className={`menu-pop nav-glass absolute right-0 top-14 flex w-60 flex-col gap-1 rounded-[20px] p-2 ${open ? 'open' : ''}`} aria-hidden={!open}>
         {links.map(([href, label]) => (
-          <a key={href} className="mobile-link text-forest transition duration-200 active:scale-[.97]" href={href}
+          <a key={href} className="mobile-link text-white transition duration-200 hover:bg-white/10 active:scale-[.97]" href={href}
             tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{label}</a>
         ))}
-        <a className="mt-1 rounded-2xl bg-forest px-4 py-3 text-center text-sm font-semibold text-white transition duration-200 hover:bg-forest-2 active:scale-[.97]"
+        <a className="mt-1 rounded-2xl bg-lime px-4 py-3 text-center text-sm font-semibold text-forest transition duration-200 hover:bg-white active:scale-[.97]"
           href="/auth?mode=signup" tabIndex={open ? 0 : -1}>Get started</a>
-        <a className="mt-1 rounded-2xl border-2 border-forest bg-white px-4 py-3 text-center text-sm font-semibold text-forest transition duration-200 hover:bg-soft active:scale-[.97]"
+        <a className="mt-1 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-white transition duration-200 hover:bg-white/15 active:scale-[.97]"
           href="/auth" tabIndex={open ? 0 : -1}>Log in</a>
       </nav>
     </div>

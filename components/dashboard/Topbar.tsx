@@ -42,7 +42,7 @@ export default function Topbar({ onMenu, onNavigate, menuOpen, name, secondaryLa
       <header className="adm-topbar up-header">
         <div className="up-header-inner">
           <Link href={isSchool ? (schoolBlocked ? '/dashboard/school/setup' : '/dashboard/school') : '/dashboard'} className="up-brand" aria-label="UniPath home" onClick={onNavigate}>
-            <Logo variant="light" className="h-10 w-auto" />
+            <Logo variant="dark" className="h-10 w-auto" />
           </Link>
           <nav className="up-primary-nav" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
             {primary.map(({ href, label }) => (

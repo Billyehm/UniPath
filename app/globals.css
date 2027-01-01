@@ -91,6 +91,9 @@ input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-
 
 /* Solid minimal system. Glass is kept only for landing hero chips
    (plus the auth side panel, dashboard next-step hero and guided
-   summary in styles/unipath.css); every other card/panel is solid. */
+   summary in styles/unipath.css) and the nav bars, which use the
+   deep forest glass below; every other card/panel is solid. */
 .glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(10,31,19,.25); }
 .card-solid { background: #ffffff; border: 1px solid #dfe3da; box-shadow: 0 1px 2px rgba(23,53,31,.05), 0 12px 32px rgba(23,53,31,.07); }
+/* Nav bars only: deep forest glass, barely see-through. */
+.nav-glass { background: rgba(23,53,31,.86); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 18px 40px rgba(10,31,19,.28); }

@@ -61,7 +61,7 @@ export default function Page() {
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-forest/80 via-transparent to-forest/20" />
 
         <header className="relative z-20 mx-auto w-full max-w-[85rem] px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
-          <div className="flex items-center justify-between gap-4 rounded-full border border-forest-2 bg-forest py-2.5 pl-5 pr-2.5 shadow-card sm:pl-6">
+          <div className="nav-glass flex items-center justify-between gap-4 rounded-full py-2.5 pl-5 pr-2.5 sm:pl-6">
             <a href="#top" className={`flex shrink-0 items-center ${tap}`}>
               <Logo variant="dark" className="h-10 w-auto sm:h-11" />
             </a>
