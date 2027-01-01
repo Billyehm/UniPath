@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import ThemeToggle from '@/components/shared/ThemeToggle'
 
 const links = [
   ['#how', 'How it works'],
@@ -27,6 +28,7 @@ export default function LandingMenu() {
         <span /><span /><span />
       </button>
       <nav className={`menu-pop nav-glass absolute right-0 top-14 flex w-60 flex-col gap-1 rounded-[20px] p-2 ${open ? 'open' : ''}`} aria-hidden={!open}>
+        <div className="flex items-center justify-between px-3 py-2"><span className="text-sm font-medium text-white">Theme</span><ThemeToggle /></div>
         {links.map(([href, label]) => (
           <a key={href} className="mobile-link text-white transition duration-200 hover:bg-white/10 active:scale-[.97]" href={href}
             tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{label}</a>

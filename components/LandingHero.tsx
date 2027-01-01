@@ -85,7 +85,7 @@ export default function LandingHero() {
                 Get started <ArrowRight className="size-4" />
               </ButtonLink>
             </div>
-            <ThemeToggle />
+            <span className="hidden lg:block"><ThemeToggle /></span>
             <LandingMenu />
           </div>
         </header>
