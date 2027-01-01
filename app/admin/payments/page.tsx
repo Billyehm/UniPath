@@ -25,8 +25,8 @@ export default async function AdminPaymentsPage() {
   }
   return <div className="admin-page">
     <PageHeader eyebrow="Money in" title="Payments" description="Every Monnify payment attempt, newest first." />
-    {loadError && <div className="rounded-3xl border border-white/70 bg-danger-soft/85 backdrop-blur p-5 text-sm font-medium text-danger">{loadError}</div>}
-    {!loadError && <section className="overflow-hidden glass-light rounded-3xl">
+    {loadError && <div className="rounded-[20px] border border-line bg-danger-soft p-5 text-sm font-medium text-danger">{loadError}</div>}
+    {!loadError && <section className="overflow-hidden card-solid rounded-[20px]">
       <div className="divide-y divide-line">
         {payments.map((payment) => (
           <article key={payment.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_104px] sm:px-6">

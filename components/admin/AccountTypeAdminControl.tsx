@@ -43,7 +43,7 @@ export default function AccountTypeAdminControl({
   }
 
   return (
-    <div className="glass-light rounded-3xl p-4">
+    <div className="card-solid rounded-[20px] p-4">
       <label className="font-mono text-xs font-bold uppercase tracking-wide text-muted" htmlFor={`account-type-${userId}`}>
         Account type
       </label>
@@ -52,7 +52,7 @@ export default function AccountTypeAdminControl({
           id={`account-type-${userId}`}
           value={value}
           onChange={(event) => setValue(event.target.value as Value)}
-          className="h-11 rounded-full border border-white/80 bg-white/75 backdrop-blur px-3 text-sm font-semibold outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
+          className="h-11 rounded-full border border-line bg-white px-3 text-sm font-semibold outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
         >
           <option value="">Blank — user chooses on login</option>
           <option value="student">Student</option>

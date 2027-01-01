@@ -61,7 +61,7 @@ export default function Page() {
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-forest/80 via-transparent to-forest/20" />
 
         <header className="relative z-20 mx-auto w-full max-w-[85rem] px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
-          <div className="glass flex items-center justify-between gap-4 rounded-full py-2.5 pl-5 pr-2.5 sm:pl-6">
+          <div className="flex items-center justify-between gap-4 rounded-full border border-forest-2 bg-forest py-2.5 pl-5 pr-2.5 shadow-card sm:pl-6">
             <a href="#top" className={`flex shrink-0 items-center ${tap}`}>
               <Logo variant="dark" className="h-10 w-auto sm:h-11" />
             </a>
@@ -112,17 +112,16 @@ export default function Page() {
 
       {/* Highlights + 2027 dates */}
       <section className="relative px-5 py-10 sm:px-8 lg:px-10">
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-0 size-80 rounded-full bg-lime/25 blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
-          <div className="glass-light grid grid-cols-2 rounded-3xl md:grid-cols-4">
+          <div className="card-solid grid grid-cols-2 rounded-[20px] md:grid-cols-4">
             {highlights.map(([value, label]) => (
-              <div key={label} className="border-line/70 px-5 py-8 text-center odd:border-r md:border-r md:last:border-r-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0">
+              <div key={label} className="border-line px-5 py-5 text-center odd:border-r md:border-r md:last:border-r-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0">
                 <p className="text-base font-semibold tracking-[-.02em] text-forest sm:text-lg">{value}</p>
                 <p className="mt-1.5 text-sm text-muted">{label}</p>
               </div>
             ))}
           </div>
-          <div className="glass-light mt-4 rounded-3xl bg-soft/60 px-6 py-6 sm:px-8">
+          <div className="card-solid mt-4 rounded-[20px] p-5">
             <div className="flex flex-col gap-2 text-sm leading-6 text-moss sm:flex-row sm:items-center sm:justify-between sm:gap-10">
               <p>
                 <strong className="text-forest">2027 UTME:</strong> e-PIN sales close{" "}
@@ -139,16 +138,15 @@ export default function Page() {
 
       {/* How it works */}
       <section id="how" className="relative scroll-mt-16 px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
-        <div aria-hidden className="pointer-events-none absolute -right-32 top-24 size-96 rounded-full bg-soft blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
           <Eyebrow>A calmer way to apply</Eyebrow>
           <h2 className="section-title mt-4 max-w-2xl text-forest">Three steps. One place. No guesswork.</h2>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {steps.map(([number, title, text]) => (
-              <article key={number} className="glass-light group rounded-3xl p-7 transition duration-300 hover:-translate-y-1">
+              <article key={number} className="card-solid group rounded-[20px] p-5 transition duration-300 hover:-translate-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-semibold uppercase tracking-[.14em] text-moss">STEP {number}</span>
-                  <span className="grid size-10 place-items-center rounded-full bg-soft text-forest transition duration-300 group-hover:bg-lime">
+                  <span className="grid size-10 place-items-center rounded-full bg-soft text-forest transition duration-300 group-hover:bg-forest group-hover:text-lime">
                     <ArrowRight className="size-4 -rotate-45" />
                   </span>
                 </div>
@@ -162,9 +160,7 @@ export default function Page() {
 
       {/* Features */}
       <section id="features" className="scroll-mt-16 px-3 py-3 sm:px-5 lg:px-8">
-        <div className="relative mx-auto max-w-[85rem] overflow-hidden rounded-[2rem] bg-forest px-5 py-16 text-white sm:px-10 sm:py-24 lg:px-14">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-lime/15 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full bg-forest-2/70 blur-3xl" />
+        <div className="relative mx-auto max-w-[85rem] overflow-hidden rounded-[20px] bg-forest px-5 py-16 text-white sm:px-10 sm:py-24 lg:px-14">
           <div className="relative grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-lime">Everything in view</p>
@@ -172,11 +168,11 @@ export default function Page() {
               <p className="mt-6 max-w-lg text-base leading-7 text-white/70 sm:text-lg">
                 UniPath turns the admission journey into clear steps you can follow, with document checking if you send a document.
               </p>
-              <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl">
+              <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[20px]">
                 <Image src="/hero-study.jpg" alt="Students studying together on a university campus" fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest/70 to-transparent" />
-                <div className="glass absolute bottom-5 left-5 right-5 flex items-center gap-3.5 rounded-2xl p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime text-forest">
+                <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3.5 rounded-2xl bg-forest p-4">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-soft text-forest">
                     <Check className="size-5" />
                   </span>
                   <div>
@@ -188,8 +184,8 @@ export default function Page() {
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {features.map(([Icon, title, text]) => (
-                <article key={title} className="glass rounded-3xl p-6 transition duration-300 hover:-translate-y-1">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-lime text-forest">
+                <article key={title} className="rounded-[20px] border border-forest-2 bg-forest-2 p-5 transition duration-300 hover:-translate-y-1">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-forest text-lime">
                     <Icon className="size-5" />
                   </span>
                   <h3 className="mt-6 text-lg font-semibold tracking-[-.02em]">{title}</h3>
@@ -203,17 +199,16 @@ export default function Page() {
 
       {/* What UniPath does / does not do */}
       <section id="trust" className="relative scroll-mt-16 px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
-        <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 size-96 rounded-full bg-lime/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
           <Eyebrow>Clear boundaries</Eyebrow>
           <h2 className="section-title mt-4 max-w-2xl text-forest">What UniPath does, and what it does not do.</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <article className="glass-light rounded-3xl p-7 sm:p-8">
+            <article className="card-solid rounded-[20px] p-5 sm:p-5">
               <h3 className="text-xl font-semibold tracking-tight text-forest">UniPath does</h3>
               <ul className="mt-6 space-y-4 text-sm leading-6 text-moss">
                 {does.map((text) => (
                   <li key={text} className="flex gap-3">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-lime text-forest">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-soft text-forest">
                       <Check className="size-3" />
                     </span>
                     {text}
@@ -221,7 +216,7 @@ export default function Page() {
                 ))}
               </ul>
             </article>
-            <article className="glass-light rounded-3xl p-7 sm:p-8">
+            <article className="card-solid rounded-[20px] p-5 sm:p-5">
               <h3 className="text-xl font-semibold tracking-tight text-forest">UniPath does not</h3>
               <ul className="mt-6 space-y-4 text-sm leading-6 text-moss">
                 {doesNot.map((text) => (
@@ -241,7 +236,6 @@ export default function Page() {
 
       {/* FAQ */}
       <section id="faq" className="relative scroll-mt-16 px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
-        <div aria-hidden className="pointer-events-none absolute -right-32 top-16 size-96 rounded-full bg-soft blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
           <div>
             <Eyebrow>Questions, answered</Eyebrow>
@@ -249,14 +243,14 @@ export default function Page() {
           </div>
           <div className="flex flex-col gap-3">
             {faqs.map(([question, answer]) => (
-              <details key={question} className="glass-light group rounded-3xl">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-base font-semibold text-forest transition duration-200 active:scale-[.99] sm:text-lg [&::-webkit-details-marker]:hidden">
+              <details key={question} className="card-solid group rounded-[20px]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-semibold text-forest transition duration-200 active:scale-[.99] sm:text-lg [&::-webkit-details-marker]:hidden">
                   {question}
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-forest transition duration-300 group-open:rotate-180">
                     <ChevronDown className="size-4" />
                   </span>
                 </summary>
-                <p className="max-w-2xl px-6 pb-6 leading-7 text-muted">{answer}</p>
+                <p className="max-w-2xl px-5 pb-5 leading-7 text-muted">{answer}</p>
               </details>
             ))}
           </div>
@@ -265,9 +259,8 @@ export default function Page() {
 
       {/* Final call to action */}
       <section id="contact" className="px-3 pb-3 sm:px-5 lg:px-8">
-        <div className="relative mx-auto max-w-[85rem] overflow-hidden rounded-[2rem] bg-lime px-6 py-14 sm:px-12 sm:py-20 lg:px-20">
+        <div className="relative mx-auto max-w-[85rem] overflow-hidden rounded-[20px] bg-lime px-6 py-14 sm:px-12 sm:py-20 lg:px-20">
           <Building2 aria-hidden className="absolute -right-4 top-1/2 size-52 -translate-y-1/2 text-forest/10 sm:size-72" />
-          <div aria-hidden className="pointer-events-none absolute -left-20 -top-20 size-72 rounded-full bg-white/40 blur-3xl" />
           <div className="relative max-w-3xl">
             <Eyebrow>Your next step</Eyebrow>
             <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.12] tracking-[-.025em] text-forest sm:text-4xl lg:text-5xl">

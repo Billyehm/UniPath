@@ -55,7 +55,7 @@ export default function HeroSlideshow() {
             key={slide.src}
             onClick={() => go(i)}
             aria-label={`Go to slide ${i + 1}`}
-            className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-[#d8ff63]' : 'w-2 bg-white/40 hover:bg-white/70'}`}
+            className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-[#d8ff63]' : 'w-2 bg-white/40 hover:bg-white'}`}
           />
         ))}
       </div>

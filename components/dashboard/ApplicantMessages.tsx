@@ -83,7 +83,7 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
           </article>
         })}
         {creating && <div className="up-chat-empty m-auto max-w-xs text-center text-[#667069]">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#eff4ea] text-[#31583b]"><MessageCircle className="size-5" /></span>
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-soft text-forest"><MessageCircle className="size-5" /></span>
           <p className="mt-4 text-sm leading-6">Write it plainly below. Example: “I paid but my page still says pending. My reference is …”</p>
         </div>}
       </div>

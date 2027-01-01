@@ -174,7 +174,7 @@ export default function SchoolVerificationsAdmin() {
 
   if (schemaNeeded) {
     return (
-      <div className="rounded-3xl border border-white/70 bg-warning-soft/85 backdrop-blur p-5 text-sm text-warning">
+      <div className="rounded-[20px] border border-line bg-warning-soft p-5 text-sm text-warning">
         School verification is waiting for the database update
         (<strong>20261224000003_school_verification.sql</strong>). Schools are not locked out before it runs.
       </div>
@@ -195,7 +195,7 @@ export default function SchoolVerificationsAdmin() {
             key={item.schoolId}
             type="button"
             onClick={() => setSelectedId(item.schoolId)}
-            className={`w-full rounded-3xl border bg-white/65 p-4 backdrop-blur text-left transition active:scale-[.99] ${
+            className={`w-full rounded-[20px] border bg-white p-4 text-left transition active:scale-[.99] ${
               selectedId === item.schoolId ? 'border-forest shadow-sm' : 'border-line hover:border-moss'
             }`}
           >
@@ -240,7 +240,7 @@ export default function SchoolVerificationsAdmin() {
         {!items.length && <p className="py-10 text-center text-sm text-muted">No school accounts yet.</p>}
       </section>
 
-      <section className="glass-light rounded-3xl p-4 sm:p-6">
+      <section className="card-solid rounded-[20px] p-4 sm:p-5">
         {detailLoading && <p className="text-sm text-muted">Loading school…</p>}
         {!detailLoading && !detail && <p className="text-sm text-muted">Choose a school to check.</p>}
         {!detailLoading && detail && (
@@ -282,7 +282,7 @@ export default function SchoolVerificationsAdmin() {
             </div>
 
             {detail.warnings.length > 0 && (
-              <div className="rounded-3xl border border-white/70 bg-warning-soft/85 backdrop-blur p-4">
+              <div className="rounded-[20px] border border-line bg-warning-soft p-4">
                 <h3 className="flex items-center gap-2 font-bold text-warning">
                   <CircleAlert className="size-4" /> Duplicate warnings — check, do not auto-reject
                 </h3>
@@ -305,14 +305,14 @@ export default function SchoolVerificationsAdmin() {
                     ['State EMIS / school code', detail.submission.stateSchoolCode],
                     ['NAPPS membership ID', detail.submission.nappsId],
                   ].map(([label, value]) => (
-                    <div key={label} className="rounded-2xl bg-soft/70 p-3">
+                    <div key={label} className="rounded-2xl bg-soft p-3">
                       <span className="font-mono text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
                       <strong className="mt-1 block break-words">{value || 'Not provided'}</strong>
                     </div>
                   ))}
                 </div>
                 {detail.submission.notes && (
-                  <p className="rounded-2xl bg-soft/70 p-4 text-sm leading-6">
+                  <p className="rounded-2xl bg-soft p-4 text-sm leading-6">
                     <strong>School note:</strong> {detail.submission.notes}
                   </p>
                 )}
@@ -323,7 +323,7 @@ export default function SchoolVerificationsAdmin() {
                   </p>
                   <ul className="mt-3 space-y-2">
                     {detail.submission.documents.map((doc) => (
-                      <li key={doc.slot} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white/60 backdrop-blur p-3 text-sm">
+                      <li key={doc.slot} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white p-3 text-sm">
                         <span>
                           <strong>{doc.label}</strong>
                           <span className="block text-xs text-muted">{doc.name}</span>
@@ -349,7 +349,7 @@ export default function SchoolVerificationsAdmin() {
                 </div>
               </>
             ) : (
-              <p className="rounded-3xl bg-soft/70 p-4 text-sm leading-6 text-muted">
+              <p className="rounded-[20px] bg-soft p-4 text-sm leading-6 text-muted">
                 This school has not sent documents yet. If you already checked a known pilot
                 school offline, you can manually approve below and write how it was checked.
               </p>
@@ -366,7 +366,7 @@ export default function SchoolVerificationsAdmin() {
                   ['authorizationMatch', 'Authorization signer and contact person/email/phone match'],
                   ['callbackDone', 'Callback to the school phone number done'],
                 ].map(([key, label]) => (
-                  <label key={key} className="flex items-start gap-2 rounded-2xl bg-soft/70 p-3">
+                  <label key={key} className="flex items-start gap-2 rounded-2xl bg-soft p-3">
                     <input
                       type="checkbox"
                       className="mt-0.5 size-4 accent-forest"
@@ -400,7 +400,7 @@ export default function SchoolVerificationsAdmin() {
                   onChange={(event) => setNote(event.target.value)}
                   rows={3}
                   placeholder="Required for reject, request more information, and manual approval. The school sees this message."
-                  className="mt-2 w-full rounded-3xl border border-line bg-white/75 backdrop-blur p-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
+                  className="mt-2 w-full rounded-[20px] border border-line bg-white p-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
                 />
               </label>
 

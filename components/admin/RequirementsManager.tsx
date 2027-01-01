@@ -10,8 +10,8 @@ type FormValues = { title: string; subtitle: string; guidance: string; submissio
 const blankForm: FormValues = { title: '', subtitle: '', guidance: '', submissionType: 'file', amountNaira: '' }
 const modeLabel = { file: 'File for checking', text: 'Text answer', both: 'File for checking + text', payment: 'Payment (Monnify)' }
 
-const inputClass = 'mt-1 h-11 w-full rounded-full border border-white/80 bg-white/75 px-4 font-normal outline-none backdrop-blur focus:border-moss focus:ring-4 focus:ring-lime/40'
-const areaClass = 'mt-1 min-h-20 w-full rounded-3xl border border-white/80 bg-white/75 p-3 font-normal outline-none backdrop-blur focus:border-moss focus:ring-4 focus:ring-lime/40'
+const inputClass = 'mt-1 h-11 w-full rounded-full border border-line bg-white px-4 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40'
+const areaClass = 'mt-1 min-h-20 w-full rounded-[20px] border border-line bg-white p-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40'
 
 export default function RequirementsManager({ initialRequirements }: { initialRequirements: AdminRequirement[] }) {
   const router = useRouter()
@@ -109,9 +109,9 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
         <legend className="text-sm font-semibold">Submission type</legend>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {(['file', 'text', 'both', 'payment'] as const).map((mode) => (
-            <label key={mode} className={`flex cursor-pointer items-center gap-3 rounded-2xl border bg-white/60 p-3 backdrop-blur text-sm transition ${form.submissionType === mode ? 'border-moss bg-soft' : 'border-line'}`}>
+            <label key={mode} className={`flex cursor-pointer items-center gap-3 rounded-2xl border bg-white p-3 text-sm transition ${form.submissionType === mode ? 'border-moss bg-soft' : 'border-line'}`}>
               <input type="radio" checked={form.submissionType === mode} onChange={() => change('submissionType', mode)} className="accent-forest-2" />
-              <span className="grid size-8 place-items-center rounded-full bg-white text-moss">{mode === 'file' ? <FileText className="size-4" /> : mode === 'payment' ? <CreditCard className="size-4" /> : <Type className="size-4" />}</span>
+              <span className="grid size-8 place-items-center rounded-full bg-soft text-forest">{mode === 'file' ? <FileText className="size-4" /> : mode === 'payment' ? <CreditCard className="size-4" /> : <Type className="size-4" />}</span>
               <span><strong>{modeLabel[mode]}</strong>{mode === 'both' && <small className="block text-muted">Student provides both items</small>}</span>
             </label>
           ))}
@@ -133,10 +133,10 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
 
   return (
     <div className="grid grid-cols-1 gap-5">
-      <section className="glass-light rounded-3xl p-4 sm:p-6">
+      <section className="card-solid rounded-[20px] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-2xl bg-soft/85 text-forest"><Plus className="size-5" /></span>
+            <span className="grid size-10 place-items-center rounded-2xl bg-soft text-forest"><Plus className="size-5" /></span>
             <div>
               <h3 className="font-bold">Add a requirement</h3>
               
@@ -161,7 +161,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
         )}
       </section>
 
-      <section className="overflow-hidden glass-light rounded-3xl">
+      <section className="overflow-hidden card-solid rounded-[20px]">
         <div className="border-b border-line px-4 py-4 sm:px-6">
           <h3 className="font-bold">Published requirements</h3>
           
@@ -180,7 +180,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
                     type="button"
                     onClick={() => toggleRow(item)}
                     aria-expanded={expanded}
-                    className={`flex min-w-0 flex-1 items-center gap-3 px-2 py-4 text-left transition hover:bg-soft/60 sm:px-3 ${expanded ? 'bg-soft/60' : ''}`}
+                    className={`flex min-w-0 flex-1 items-center gap-3 px-2 py-4 text-left transition hover:bg-soft sm:px-3 ${expanded ? 'bg-soft' : ''}`}
                   >
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-sm font-bold text-forest-2">{index + 1}</span>
                     <span className="min-w-0 flex-1 text-sm font-bold leading-snug sm:text-base">{item.title}</span>
@@ -189,7 +189,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
                   </button>
                 </div>
                 {expanded && (
-                  <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-white/60 bg-soft/50 px-4 py-4 sm:px-6">
+                  <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-line bg-soft px-4 py-4 sm:px-6">
                     {fields(editForm, changeEdit)}
                     <div className="flex flex-wrap gap-2">
                       <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-bold text-white disabled:opacity-60">

@@ -61,7 +61,7 @@ export default function StoriesRotator() {
     <figure
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="rounded-[30px] bg-white p-7 shadow-[0_20px_60px_rgba(23,53,31,.07)] sm:p-8"
+      className="rounded-[20px] bg-white p-5 shadow-[0_20px_60px_rgba(23,53,31,.07)] sm:p-5"
     >
       <div className="flex gap-1 text-[#658617]">
         {[1, 2, 3, 4, 5].map((x) => <Star key={x} className="size-4 fill-current" />)}

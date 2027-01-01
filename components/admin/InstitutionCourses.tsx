@@ -39,23 +39,23 @@ export default function AdminInstitutionCourses({ institutionId, total }: { inst
     return () => { cancelled = true }
   }, [institutionId, debouncedQuery])
 
-  return <section className="glass-light rounded-3xl p-5 md:p-7">
+  return <section className="card-solid rounded-[20px] p-5 md:p-5">
     <h2 className="text-lg font-bold">Courses</h2>
     
-    <label className="mt-4 flex h-12 w-full max-w-xl items-center gap-2 rounded-full border border-white/80 bg-white/75 backdrop-blur px-3">
+    <label className="mt-4 flex h-12 w-full max-w-xl items-center gap-2 rounded-full border border-line bg-white px-3">
       <Search className="size-4 shrink-0 text-muted" /><span className="sr-only">Search courses</span>
       <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search courses, e.g. Computer Science" className="h-full w-full bg-transparent text-base outline-none placeholder:text-muted" />
     </label>
     <p className="mt-3 text-sm text-muted">{loading ? 'Searching…' : `${resultTotal} course${resultTotal === 1 ? '' : 's'}`}</p>
     {loaded && !courses.length ? (
-      <div className="mt-4 rounded-2xl bg-soft/70 p-10 text-center">
+      <div className="mt-4 rounded-2xl bg-soft p-10 text-center">
         <h3 className="font-bold">No courses found</h3>
         <p className="mt-1 text-sm text-muted">{query ? 'Try a different search term.' : 'Course data for this institution is not available yet.'}</p>
       </div>
     ) : (
       <ul className="mt-4 flex flex-col gap-2">
         {courses.map((course) => (
-          <li key={course.id} className="flex items-center gap-3 rounded-2xl border border-line bg-white/60 backdrop-blur px-3 py-3 sm:px-4">
+          <li key={course.id} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3 py-3 sm:px-4">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-forest-2"><BookOpen className="size-4" /></span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold">{course.qualification} {course.courseName}</p>

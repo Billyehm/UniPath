@@ -5,9 +5,8 @@ const btnVariants = {
   primary: 'bg-forest text-white hover:bg-forest-2',
   lime: 'bg-lime text-forest hover:bg-white',
   outline: 'border-2 border-forest bg-white text-forest hover:bg-soft',
-  ghost: 'border border-white/25 bg-white/10 text-white backdrop-blur-sm hover:bg-white/15',
+  ghost: 'border border-forest-2 bg-forest-2 text-white hover:bg-forest',
   danger: 'bg-danger text-white hover:brightness-110',
-  glass: 'border border-white/80 bg-white/65 text-forest shadow-card backdrop-blur hover:bg-white/90',
 } as const
 
 export function Button({ variant = 'primary', className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof btnVariants }) {
@@ -19,14 +18,14 @@ export function ButtonLink({ variant = 'primary', className = '', href, children
 }
 
 export function Card({ className = '', children }: { className?: string; children: ReactNode }) {
-  return <section className={`glass-light rounded-3xl p-6 ${className}`}>{children}</section>
+  return <section className={`card-solid rounded-[20px] p-5 ${className}`}>{children}</section>
 }
 
 export function Field({ label, className = '', ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
     <label className="block">
       <span className="field-label text-muted">{label}</span>
-      <input className={`mt-2 h-12 w-full rounded-full border border-white/80 bg-white/75 px-4 backdrop-blur text-base text-ink outline-none transition focus:border-forest focus:ring-2 focus:ring-lime/60 ${className}`} {...props} />
+      <input className={`mt-2 h-12 w-full rounded-full border border-line bg-white px-4 text-base text-ink outline-none transition focus:border-forest focus:ring-2 focus:ring-lime/60 ${className}`} {...props} />
     </label>
   )
 }
@@ -38,7 +37,7 @@ export function Badge({ tone = 'soft', className = '', children }: { tone?: 'sof
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-3xl border border-dashed border-line bg-white/50 px-6 py-12 text-center backdrop-blur">
+    <div className="rounded-[20px] border border-dashed border-line bg-white px-5 py-8 text-center">
       <h3 className="text-lg font-semibold tracking-tight text-forest">{title}</h3>
       {children ? <div className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">{children}</div> : null}
     </div>
