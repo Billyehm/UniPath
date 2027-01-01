@@ -56,7 +56,7 @@ export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarU
               <span className="avatar avatar-small">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : initials}</span>
               <span className="up-avatar-name"><strong>{isSchool ? name : name.split(' ')[0]}</strong><small>{isSchool ? (secondaryLabel || 'School profile') : title}</small></span>
             </Link>
-            <button id="up-menu-button" type="button" className="up-hamburger" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="up-menu-panel" onClick={onMenu}><Menu aria-hidden="true" /></button>
+            <button id="up-menu-button" type="button" className={`up-hamburger menu-morph ${menuOpen ? 'open' : ''}`} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="up-menu-panel" onClick={onMenu}><span /><span /><span /></button>
           </div>
         </div>
       </header>
