@@ -10,8 +10,8 @@ type FormValues = { title: string; subtitle: string; guidance: string; submissio
 const blankForm: FormValues = { title: '', subtitle: '', guidance: '', submissionType: 'file', amountNaira: '' }
 const modeLabel = { file: 'File for checking', text: 'Text answer', both: 'File for checking + text', payment: 'Payment (Monnify)' }
 
-const inputClass = 'mt-1 h-11 w-full rounded-xl border border-[#cfd6cc] px-3 font-normal outline-none focus:border-[#64806b]'
-const areaClass = 'mt-1 min-h-20 w-full rounded-xl border border-[#cfd6cc] p-3 font-normal outline-none focus:border-[#64806b]'
+const inputClass = 'mt-1 h-11 w-full rounded-full border border-white/80 bg-white/75 px-4 font-normal outline-none backdrop-blur focus:border-moss focus:ring-4 focus:ring-lime/40'
+const areaClass = 'mt-1 min-h-20 w-full rounded-3xl border border-white/80 bg-white/75 p-3 font-normal outline-none backdrop-blur focus:border-moss focus:ring-4 focus:ring-lime/40'
 
 export default function RequirementsManager({ initialRequirements }: { initialRequirements: AdminRequirement[] }) {
   const router = useRouter()
@@ -109,10 +109,10 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
         <legend className="text-sm font-semibold">Submission type</legend>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {(['file', 'text', 'both', 'payment'] as const).map((mode) => (
-            <label key={mode} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${form.submissionType === mode ? 'border-[#64806b] bg-[#eff4ea]' : 'border-[#dfe3da]'}`}>
-              <input type="radio" checked={form.submissionType === mode} onChange={() => change('submissionType', mode)} className="accent-[#31583b]" />
-              <span className="grid size-8 place-items-center rounded-lg bg-white text-[#54725d]">{mode === 'file' ? <FileText className="size-4" /> : mode === 'payment' ? <CreditCard className="size-4" /> : <Type className="size-4" />}</span>
-              <span><strong>{modeLabel[mode]}</strong>{mode === 'both' && <small className="block text-[#667069]">Student provides both items</small>}</span>
+            <label key={mode} className={`flex cursor-pointer items-center gap-3 rounded-2xl border bg-white/60 p-3 backdrop-blur text-sm transition ${form.submissionType === mode ? 'border-moss bg-soft' : 'border-line'}`}>
+              <input type="radio" checked={form.submissionType === mode} onChange={() => change('submissionType', mode)} className="accent-forest-2" />
+              <span className="grid size-8 place-items-center rounded-full bg-white text-moss">{mode === 'file' ? <FileText className="size-4" /> : mode === 'payment' ? <CreditCard className="size-4" /> : <Type className="size-4" />}</span>
+              <span><strong>{modeLabel[mode]}</strong>{mode === 'both' && <small className="block text-muted">Student provides both items</small>}</span>
             </label>
           ))}
         </div>
@@ -133,10 +133,10 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
 
   return (
     <div className="grid grid-cols-1 gap-5">
-      <section className="rounded-2xl border border-[#dfe3da] bg-white p-4 sm:p-6">
+      <section className="glass-light rounded-3xl p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-[#eff4ea] text-[#17351f]"><Plus className="size-5" /></span>
+            <span className="grid size-10 place-items-center rounded-2xl bg-soft/85 text-forest"><Plus className="size-5" /></span>
             <div>
               <h3 className="font-bold">Add a requirement</h3>
               
@@ -146,57 +146,57 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
             type="button"
             onClick={() => setShowNewForm((open) => !open)}
             aria-expanded={showNewForm}
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#17351f] px-5 text-sm font-bold text-white"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-bold text-white"
           >
             <Plus className={`size-4 transition-transform ${showNewForm ? 'rotate-45' : ''}`} />{showNewForm ? 'Close' : 'New requirement'}
           </button>
         </div>
         {showNewForm && (
-          <form onSubmit={create} className="mt-5 space-y-4 border-t border-[#edf0e9] pt-5">
+          <form onSubmit={create} className="mt-5 space-y-4 border-t border-line pt-5">
             {fields(newForm, changeNew)}
-            <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#17351f] px-6 text-sm font-bold text-white disabled:opacity-60">
+            <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-bold text-white disabled:opacity-60">
               <Plus className="size-4" />{saving ? <><span className="spinner" />Saving…</> : 'Add requirement'}
             </button>
           </form>
         )}
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#dfe3da] bg-white">
-        <div className="border-b border-[#dfe3da] px-4 py-4 sm:px-6">
+      <section className="overflow-hidden glass-light rounded-3xl">
+        <div className="border-b border-line px-4 py-4 sm:px-6">
           <h3 className="font-bold">Published requirements</h3>
           
         </div>
-        <div className="divide-y divide-[#edf0e9]">
+        <div className="divide-y divide-line">
           {requirements.map((item, index) => {
             const expanded = expandedId === item.id
             return (
               <article key={item.id}>
                 <div className="flex items-center gap-1 px-2 sm:px-4">
                   <span className="flex shrink-0 flex-col">
-                    <button type="button" onClick={() => void move(index, -1)} disabled={index === 0 || saving} aria-label={`Move ${item.title} up`} className="grid size-9 place-items-center rounded-lg text-[#54725d] hover:bg-[#eff4ea] disabled:opacity-30"><ArrowUp className="size-4" /></button>
-                    <button type="button" onClick={() => void move(index, 1)} disabled={index === requirements.length - 1 || saving} aria-label={`Move ${item.title} down`} className="grid size-9 place-items-center rounded-lg text-[#54725d] hover:bg-[#eff4ea] disabled:opacity-30"><ArrowDown className="size-4" /></button>
+                    <button type="button" onClick={() => void move(index, -1)} disabled={index === 0 || saving} aria-label={`Move ${item.title} up`} className="grid size-9 place-items-center rounded-full text-moss hover:bg-soft disabled:opacity-30"><ArrowUp className="size-4" /></button>
+                    <button type="button" onClick={() => void move(index, 1)} disabled={index === requirements.length - 1 || saving} aria-label={`Move ${item.title} down`} className="grid size-9 place-items-center rounded-full text-moss hover:bg-soft disabled:opacity-30"><ArrowDown className="size-4" /></button>
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleRow(item)}
                     aria-expanded={expanded}
-                    className={`flex min-w-0 flex-1 items-center gap-3 px-2 py-4 text-left transition hover:bg-[#f7f9f4] sm:px-3 ${expanded ? 'bg-[#f7f9f4]' : ''}`}
+                    className={`flex min-w-0 flex-1 items-center gap-3 px-2 py-4 text-left transition hover:bg-soft/60 sm:px-3 ${expanded ? 'bg-soft/60' : ''}`}
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#eff4ea] text-sm font-bold text-[#31583b]">{index + 1}</span>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-sm font-bold text-forest-2">{index + 1}</span>
                     <span className="min-w-0 flex-1 text-sm font-bold leading-snug sm:text-base">{item.title}</span>
-                    <span className="hidden rounded-full bg-[#f0f4ec] px-2.5 py-1 text-xs font-bold text-[#54725d] sm:inline">{modeLabel[item.submissionType]}</span>
-                    <ChevronDown className={`size-5 shrink-0 text-[#54725d] transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                    <span className="hidden rounded-full bg-soft px-2.5 py-1 text-xs font-bold text-moss sm:inline font-mono">{modeLabel[item.submissionType]}</span>
+                    <ChevronDown className={`size-5 shrink-0 text-moss transition-transform ${expanded ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
                 {expanded && (
-                  <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-[#edf0e9] bg-[#fbfdf9] px-4 py-4 sm:px-6">
+                  <form onSubmit={(event) => saveEdit(event, item)} className="space-y-4 border-t border-white/60 bg-soft/50 px-4 py-4 sm:px-6">
                     {fields(editForm, changeEdit)}
                     <div className="flex flex-wrap gap-2">
-                      <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#17351f] px-6 text-sm font-bold text-white disabled:opacity-60">
+                      <button disabled={saving} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-forest px-6 text-sm font-bold text-white disabled:opacity-60">
                         {saving ? <><span className="spinner" />Saving…</> : 'Save changes'}
                       </button>
-                      <button type="button" onClick={closeRow} className="h-11 rounded-xl border border-[#cfd6cc] px-4 text-sm font-bold">Cancel</button>
-                      <button type="button" onClick={() => remove(item)} disabled={saving} className="ml-auto inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-50">
+                      <button type="button" onClick={closeRow} className="h-11 rounded-full border border-line px-4 text-sm font-bold">Cancel</button>
+                      <button type="button" onClick={() => remove(item)} disabled={saving} className="ml-auto inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-bold text-danger hover:bg-danger-soft disabled:opacity-50">
                         <Trash2 className="size-4" />Delete
                       </button>
                     </div>
@@ -205,7 +205,7 @@ export default function RequirementsManager({ initialRequirements }: { initialRe
               </article>
             )
           })}
-          {!requirements.length && <div className="px-6 py-16 text-center text-sm text-[#667069]">No requirements yet. Add the first one using the form above.</div>}
+          {!requirements.length && <div className="px-6 py-16 text-center text-sm text-muted">No requirements yet. Add the first one using the form above.</div>}
         </div>
       </section>
       {error && <Toast message={error} onDismiss={() => setError('')} />}

@@ -10,9 +10,9 @@ function errorMessage(error: unknown): string {
 }
 
 const statusStyle: Record<string, string> = {
-  successful: 'bg-emerald-100 text-emerald-800',
-  pending: 'bg-amber-100 text-amber-800',
-  failed: 'bg-rose-100 text-rose-700',
+  successful: 'bg-soft text-forest-2',
+  pending: 'bg-warning-soft text-warning',
+  failed: 'bg-danger-soft text-danger',
 }
 
 export default async function AdminPaymentsPage() {
@@ -25,23 +25,23 @@ export default async function AdminPaymentsPage() {
   }
   return <div className="admin-page">
     <PageHeader eyebrow="Money in" title="Payments" description="Every Monnify payment attempt, newest first." />
-    {loadError && <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm font-medium text-rose-700">{loadError}</div>}
-    {!loadError && <section className="overflow-hidden rounded-2xl border border-[#dfe3da] bg-white">
-      <div className="divide-y divide-[#edf0e9]">
+    {loadError && <div className="rounded-3xl border border-white/70 bg-danger-soft/85 backdrop-blur p-5 text-sm font-medium text-danger">{loadError}</div>}
+    {!loadError && <section className="overflow-hidden glass-light rounded-3xl">
+      <div className="divide-y divide-line">
         {payments.map((payment) => (
           <article key={payment.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_104px] sm:px-6">
             <div className="min-w-0">
               <p className="truncate font-bold">{payment.studentName}</p>
-              <p className="truncate text-sm text-[#667069]">{payment.studentEmail}</p>
+              <p className="truncate text-sm text-muted">{payment.studentEmail}</p>
             </div>
             <div className="text-right">
-              <p className="font-bold">{formatNaira(payment.amountKobo)}</p>
-              <p className="text-xs text-[#667069]">{payment.reference}</p>
+              <p className="font-mono font-bold tabular-nums">{formatNaira(payment.amountKobo)}</p>
+              <p className="font-mono text-xs text-muted">{payment.reference}</p>
             </div>
-            <span className={`w-fit rounded-full sm:justify-self-end px-2.5 py-1 text-xs font-bold capitalize ${statusStyle[payment.status]}`}>{payment.status}</span>
+            <span className={`w-fit rounded-full sm:justify-self-end px-2.5 py-1 text-xs font-bold capitalize font-mono ${statusStyle[payment.status]}`}>{payment.status}</span>
           </article>
         ))}
-        {!payments.length && <div className="px-6 py-16 text-center text-sm text-[#667069]">No payments yet.</div>}
+        {!payments.length && <div className="px-6 py-16 text-center text-sm text-muted">No payments yet.</div>}
       </div>
     </section>}
   </div>

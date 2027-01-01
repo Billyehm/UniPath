@@ -170,11 +170,11 @@ export default function SchoolVerificationsAdmin() {
     if (refreshed?.school) setDetail(refreshed as Detail)
   }
 
-  if (loading) return <p className="text-sm text-[#667069]">Loading school verifications…</p>
+  if (loading) return <p className="text-sm text-muted">Loading school verifications…</p>
 
   if (schemaNeeded) {
     return (
-      <div className="rounded-2xl border border-[#f0d9b5] bg-[#fff4e8] p-5 text-sm text-[#7a4a12]">
+      <div className="rounded-3xl border border-white/70 bg-warning-soft/85 backdrop-blur p-5 text-sm text-warning">
         School verification is waiting for the database update
         (<strong>20261224000003_school_verification.sql</strong>). Schools are not locked out before it runs.
       </div>
@@ -186,8 +186,8 @@ export default function SchoolVerificationsAdmin() {
   return (
     <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(280px,340px)_minmax(0,1fr)]">
       <section className="space-y-3">
-        <p className="text-sm text-[#667069]">
-          <strong className="text-[#17231b]">{pendingCount}</strong> waiting for review · {items.length} school
+        <p className="text-sm text-muted">
+          <strong className="text-ink">{pendingCount}</strong> waiting for review · {items.length} school
           {items.length === 1 ? '' : 's'} total. Schools waiting for checking are listed first.
         </p>
         {items.map((item) => (
@@ -195,41 +195,41 @@ export default function SchoolVerificationsAdmin() {
             key={item.schoolId}
             type="button"
             onClick={() => setSelectedId(item.schoolId)}
-            className={`w-full rounded-2xl border bg-white p-4 text-left transition active:scale-[.99] ${
-              selectedId === item.schoolId ? 'border-[#17351f] shadow-sm' : 'border-[#dfe3da] hover:border-[#8ea992]'
+            className={`w-full rounded-3xl border bg-white/65 p-4 backdrop-blur text-left transition active:scale-[.99] ${
+              selectedId === item.schoolId ? 'border-forest shadow-sm' : 'border-line hover:border-moss'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="font-bold leading-snug">{item.name}</h3>
-                <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#31583b]">
+                <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-forest-2">
                   {item.ownershipType === 'public' ? <Landmark className="size-3.5" /> : <Building2 className="size-3.5" />}
                   {ownershipLabel(item.ownershipType)}
                 </p>
-                <p className="mt-1 truncate text-sm text-[#667069]">
+                <p className="mt-1 truncate text-sm text-muted">
                   {[item.city, item.state].filter(Boolean).join(', ') || 'Location not added'} · {item.contactName || item.contactEmail}
                 </p>
-                <p className="mt-1 text-xs text-[#667069]">
+                <p className="mt-1 text-xs text-muted">
                   {item.submittedAt
                     ? `Sent ${new Date(item.submittedAt).toLocaleDateString()} · ${item.documentCount} document${item.documentCount === 1 ? '' : 's'}`
                     : 'No documents sent yet'}
                 </p>
                 {item.warnings.length > 0 && (
-                  <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-[#a55218]">
+                  <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-warning">
                     <CircleAlert className="mt-0.5 size-3.5 shrink-0" />
                     {item.warnings.length} duplicate warning{item.warnings.length === 1 ? '' : 's'}
                   </p>
                 )}
               </div>
               <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold capitalize ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold capitalize font-mono ${
                   item.status === 'approved'
-                    ? 'bg-[#eff8d2] text-[#31583b]'
+                    ? 'bg-soft text-forest-2'
                     : item.status === 'pending_review'
-                      ? 'bg-[#fff4e8] text-[#a55218]'
+                      ? 'bg-warning-soft text-warning'
                       : item.status === 'rejected' || item.status === 'needs_more_info'
-                        ? 'bg-[#fff0ee] text-[#a63c36]'
-                        : 'bg-[#eff4ea] text-[#667069]'
+                        ? 'bg-danger-soft text-danger'
+                        : 'bg-soft text-muted'
                 }`}
               >
                 {statusLabel(item.status)}
@@ -237,30 +237,30 @@ export default function SchoolVerificationsAdmin() {
             </div>
           </button>
         ))}
-        {!items.length && <p className="py-10 text-center text-sm text-[#667069]">No school accounts yet.</p>}
+        {!items.length && <p className="py-10 text-center text-sm text-muted">No school accounts yet.</p>}
       </section>
 
-      <section className="rounded-2xl border border-[#dfe3da] bg-white p-4 sm:p-6">
-        {detailLoading && <p className="text-sm text-[#667069]">Loading school…</p>}
-        {!detailLoading && !detail && <p className="text-sm text-[#667069]">Choose a school to check.</p>}
+      <section className="glass-light rounded-3xl p-4 sm:p-6">
+        {detailLoading && <p className="text-sm text-muted">Loading school…</p>}
+        {!detailLoading && !detail && <p className="text-sm text-muted">Choose a school to check.</p>}
         {!detailLoading && detail && (
           <div className="space-y-6">
             <div>
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.08em] text-[#54725d]">
+              <p className="font-mono flex items-center gap-2 text-xs font-bold uppercase tracking-[.08em] text-moss">
                 {detail.submission?.ownershipType === 'public' || detail.school.schoolType === 'public'
                   ? <Landmark className="size-4" />
                   : <Building2 className="size-4" />}
                 {ownershipLabel(detail.submission?.ownershipType ?? detail.school.schoolType)}
               </p>
               <h2 className="mt-1 text-xl font-bold leading-tight tracking-tight sm:text-2xl">{detail.school.name}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#667069]">
+              <p className="mt-2 text-sm leading-6 text-muted">
                 {[detail.school.address, detail.school.city, detail.school.state].filter(Boolean).join(', ') || 'Address not added'}
                 <br />
                 {detail.school.contactName || 'Contact not added'} · {detail.school.contactEmail}
                 {detail.school.contactPhone ? (
                   <>
                     {' · '}
-                    <a className="font-bold text-[#31583b]" href={`tel:${detail.school.contactPhone}`}>
+                    <a className="font-bold text-forest-2" href={`tel:${detail.school.contactPhone}`}>
                       <Phone className="mr-1 inline size-3.5" />
                       {detail.school.contactPhone}
                     </a>
@@ -269,7 +269,7 @@ export default function SchoolVerificationsAdmin() {
                 {detail.school.website ? (
                   <>
                     <br />
-                    <a className="font-bold text-[#31583b]" href={detail.school.website} target="_blank" rel="noreferrer">
+                    <a className="font-bold text-forest-2" href={detail.school.website} target="_blank" rel="noreferrer">
                       {detail.school.website.replace(/^https?:\/\//, '')}
                     </a>
                   </>
@@ -277,16 +277,16 @@ export default function SchoolVerificationsAdmin() {
               </p>
               <p className="mt-3 text-sm">
                 Status: <strong className="capitalize">{statusLabel(detail.school.status)}</strong>
-                {detail.school.reviewNote ? <span className="text-[#667069]"> · {detail.school.reviewNote}</span> : null}
+                {detail.school.reviewNote ? <span className="text-muted"> · {detail.school.reviewNote}</span> : null}
               </p>
             </div>
 
             {detail.warnings.length > 0 && (
-              <div className="rounded-2xl border border-[#f0d9b5] bg-[#fff4e8] p-4">
-                <h3 className="flex items-center gap-2 font-bold text-[#7a4a12]">
+              <div className="rounded-3xl border border-white/70 bg-warning-soft/85 backdrop-blur p-4">
+                <h3 className="flex items-center gap-2 font-bold text-warning">
                   <CircleAlert className="size-4" /> Duplicate warnings — check, do not auto-reject
                 </h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#7a4a12]">
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-warning">
                   {detail.warnings.map((warning) => <li key={warning}>{warning}</li>)}
                 </ul>
               </div>
@@ -305,59 +305,59 @@ export default function SchoolVerificationsAdmin() {
                     ['State EMIS / school code', detail.submission.stateSchoolCode],
                     ['NAPPS membership ID', detail.submission.nappsId],
                   ].map(([label, value]) => (
-                    <div key={label} className="rounded-xl bg-[#f7f8f3] p-3">
-                      <span className="text-xs font-bold uppercase tracking-wide text-[#667069]">{label}</span>
+                    <div key={label} className="rounded-2xl bg-soft/70 p-3">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
                       <strong className="mt-1 block break-words">{value || 'Not provided'}</strong>
                     </div>
                   ))}
                 </div>
                 {detail.submission.notes && (
-                  <p className="rounded-xl bg-[#f7f8f3] p-4 text-sm leading-6">
+                  <p className="rounded-2xl bg-soft/70 p-4 text-sm leading-6">
                     <strong>School note:</strong> {detail.submission.notes}
                   </p>
                 )}
                 <div>
                   <h3 className="font-bold">Documents</h3>
-                  <p className="mt-1 text-xs text-[#667069]">
+                  <p className="mt-1 text-xs text-muted">
                     Private documents. Links expire in 10 minutes; reload this page for fresh links.
                   </p>
                   <ul className="mt-3 space-y-2">
                     {detail.submission.documents.map((doc) => (
-                      <li key={doc.slot} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dfe3da] p-3 text-sm">
+                      <li key={doc.slot} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white/60 backdrop-blur p-3 text-sm">
                         <span>
                           <strong>{doc.label}</strong>
-                          <span className="block text-xs text-[#667069]">{doc.name}</span>
+                          <span className="block text-xs text-muted">{doc.name}</span>
                         </span>
                         {doc.url ? (
                           <a
                             href={doc.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#17351f] px-3 font-bold text-[#d8ff63] transition active:scale-[.97]"
+                            className="inline-flex h-10 items-center gap-2 rounded-full bg-forest px-3 font-bold text-lime transition active:scale-[.97]"
                           >
                             View <ExternalLink className="size-4" />
                           </a>
                         ) : (
-                          <span className="text-xs font-semibold text-[#a63c36]">Link unavailable</span>
+                          <span className="text-xs font-semibold text-danger">Link unavailable</span>
                         )}
                       </li>
                     ))}
                     {!detail.submission.documents.length && (
-                      <li className="text-sm text-[#667069]">No documents sent with this record (manual/offline record).</li>
+                      <li className="text-sm text-muted">No documents sent with this record (manual/offline record).</li>
                     )}
                   </ul>
                 </div>
               </>
             ) : (
-              <p className="rounded-2xl bg-[#f7f8f3] p-4 text-sm leading-6 text-[#667069]">
+              <p className="rounded-3xl bg-soft/70 p-4 text-sm leading-6 text-muted">
                 This school has not sent documents yet. If you already checked a known pilot
                 school offline, you can manually approve below and write how it was checked.
               </p>
             )}
 
-            <div className="border-t border-[#edf0e9] pt-5">
+            <div className="border-t border-line pt-5">
               <h3 className="flex items-center gap-2 font-bold">
-                <ShieldCheck className="size-5 text-[#31583b]" /> Review checklist
+                <ShieldCheck className="size-5 text-forest-2" /> Review checklist
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                 {[
@@ -366,10 +366,10 @@ export default function SchoolVerificationsAdmin() {
                   ['authorizationMatch', 'Authorization signer and contact person/email/phone match'],
                   ['callbackDone', 'Callback to the school phone number done'],
                 ].map(([key, label]) => (
-                  <label key={key} className="flex items-start gap-2 rounded-xl bg-[#f7f8f3] p-3">
+                  <label key={key} className="flex items-start gap-2 rounded-2xl bg-soft/70 p-3">
                     <input
                       type="checkbox"
-                      className="mt-0.5 size-4 accent-[#17351f]"
+                      className="mt-0.5 size-4 accent-forest"
                       checked={checklist[key as keyof typeof checklist]}
                       onChange={(event) =>
                         setChecklist((current) => ({ ...current, [key]: event.target.checked }))
@@ -383,7 +383,7 @@ export default function SchoolVerificationsAdmin() {
               <label className="mt-4 flex items-start gap-2 text-sm">
                 <input
                   type="checkbox"
-                  className="mt-0.5 size-4 accent-[#17351f]"
+                  className="mt-0.5 size-4 accent-forest"
                   checked={manual}
                   onChange={(event) => setManual(event.target.checked)}
                 />
@@ -400,7 +400,7 @@ export default function SchoolVerificationsAdmin() {
                   onChange={(event) => setNote(event.target.value)}
                   rows={3}
                   placeholder="Required for reject, request more information, and manual approval. The school sees this message."
-                  className="mt-2 w-full rounded-xl border border-[#dfe3da] p-3 font-normal outline-none focus:border-[#6c8d75]"
+                  className="mt-2 w-full rounded-3xl border border-line bg-white/75 backdrop-blur p-3 font-normal outline-none focus:border-moss focus:ring-4 focus:ring-lime/40"
                 />
               </label>
 
@@ -409,7 +409,7 @@ export default function SchoolVerificationsAdmin() {
                   type="button"
                   disabled={busy}
                   onClick={() => review('approve')}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#17351f] px-4 text-sm font-bold text-[#d8ff63] transition active:scale-[.97] disabled:opacity-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-forest px-4 text-sm font-bold text-lime transition active:scale-[.97] disabled:opacity-50"
                 >
                   <BadgeCheck className="size-4" /> Approve school
                 </button>
@@ -417,7 +417,7 @@ export default function SchoolVerificationsAdmin() {
                   type="button"
                   disabled={busy}
                   onClick={() => review('needs_more_info')}
-                  className="h-11 rounded-xl border border-[#d8b26a] bg-[#fff4e8] px-4 text-sm font-bold text-[#7a4a12] transition active:scale-[.97] disabled:opacity-50"
+                  className="h-11 rounded-full border border-warning bg-warning-soft px-4 text-sm font-bold text-warning transition active:scale-[.97] disabled:opacity-50"
                 >
                   Request more information
                 </button>
@@ -425,22 +425,22 @@ export default function SchoolVerificationsAdmin() {
                   type="button"
                   disabled={busy}
                   onClick={() => review('reject')}
-                  className="h-11 rounded-xl border border-[#e3b3ae] bg-[#fff0ee] px-4 text-sm font-bold text-[#a63c36] transition active:scale-[.97] disabled:opacity-50"
+                  className="h-11 rounded-full border border-danger-soft bg-danger-soft px-4 text-sm font-bold text-danger transition active:scale-[.97] disabled:opacity-50"
                 >
                   Reject
                 </button>
               </div>
-              {message && <p role="status" className="mt-3 text-sm font-medium text-emerald-700">{message}</p>}
-              {error && <p role="alert" className="mt-3 text-sm font-medium text-red-600">{error}</p>}
+              {message && <p role="status" className="mt-3 text-sm font-medium text-forest-2">{message}</p>}
+              {error && <p role="alert" className="mt-3 text-sm font-medium text-danger">{error}</p>}
             </div>
 
             {detail.history.length > 1 && (
-              <div className="border-t border-[#edf0e9] pt-5">
+              <div className="border-t border-line pt-5">
                 <h3 className="font-bold">Review history</h3>
-                <ul className="mt-2 space-y-2 text-sm text-[#667069]">
+                <ul className="mt-2 space-y-2 text-sm text-muted">
                   {detail.history.map((item) => (
                     <li key={item.id}>
-                      <strong className="capitalize text-[#17231b]">{statusLabel(item.status)}</strong>
+                      <strong className="capitalize text-ink">{statusLabel(item.status)}</strong>
                       {' · sent '}{new Date(item.submittedAt).toLocaleDateString()}
                       {item.reviewedAt ? ` · reviewed ${new Date(item.reviewedAt).toLocaleDateString()}` : ''}
                       {item.reviewNote ? ` · ${item.reviewNote}` : ''}

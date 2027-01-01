@@ -2839,3 +2839,88 @@ img, video { max-width: 100%; }
 .up-shell :is(.up-school, .up-school-setup) :is(.adm-button, .school-csv-upload) { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
 .up-shell :is(.up-school, .up-school-setup) :is(.school-form input, .school-form select, .school-single-form input, .school-csv-mapping select, .school-verification-form textarea) { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
 .up-shell .up-school-setup .school-form input[type="date"] { font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* ============================================================
+   Admin screens: minimal UI + glass, matching landing/auth/
+   student/school batches. Scoped to .admin-shell (AdminShell)
+   so student/school screens are untouched. Markup colours are
+   the @theme tokens (forest, forest-2, moss, lime, cream,
+   soft, line, ink, muted, danger, warning); this layer adds
+   the cream glow canvas, glass sidebar/header/cards, Geist
+   type, mono labels/data and pill buttons depressing on tap.
+   Copy and behaviour untouched: admin search still goes to
+   Students, PageHeader stays the one heading, documents are
+   checked (correct / not correct / clearer copy), the school
+   verification queue and news review approval flow keep
+   their steps and wording.
+   ============================================================ */
+.admin-shell { position: relative; font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.admin-shell::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(560px 420px at 88% -6%, rgba(216,255,99,.42), transparent 65%), radial-gradient(640px 520px at 4% 108%, rgba(74,107,83,.30), transparent 65%), radial-gradient(480px 380px at 52% 46%, rgba(216,255,99,.14), transparent 65%); }
+.admin-shell .admin-main { position: relative; z-index: 1; }
+.admin-shell h3 { letter-spacing: -.01em; }
+.admin-shell time { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* Glass header */
+.admin-shell .admin-header { border-bottom: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* Glass sidebar: forest gradient, pill nav, lime active */
+.admin-shell .admin-sidebar { border-right: 1px solid rgba(255,255,255,.16); background: radial-gradient(420px 300px at 110% -60px, rgba(216,255,99,.22), transparent 65%), linear-gradient(165deg, var(--adm-forest-soft), var(--adm-forest) 55%, var(--adm-forest-deep)); box-shadow: inset -1px 0 0 rgba(255,255,255,.08), 18px 0 40px rgba(10,31,19,.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.admin-shell .admin-sidebar nav a { transition: transform .12s ease, background .15s ease, color .15s ease; }
+.admin-shell .admin-sidebar nav a.bg-lime { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 24px rgba(216,255,99,.28); }
+.admin-shell .admin-sidebar nav a:active { transform: scale(.97); }
+
+/* Forest glass cards (overview/help/support callouts, avatars) */
+.admin-glass-forest { border: 1px solid rgba(255,255,255,.16); background: radial-gradient(420px 240px at 92% -40px, rgba(216,255,99,.28), transparent 65%), linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest) 58%, var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 18px 40px rgba(10,31,19,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+a.admin-glass-forest:hover { filter: brightness(1.06); }
+
+/* PageHeader inside admin: mono eyebrow pill, forest headline */
+.admin-shell .admin-page { gap: 18px; }
+.admin-shell .page-intro { padding: 10px 2px 2px; }
+.admin-shell .page-intro .eyebrow-dark { display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px !important; font-weight: 600; letter-spacing: .08em; }
+.admin-shell .page-intro h2 { margin-top: 14px; font-size: clamp(28px, 3.2vw, 38px); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; color: var(--adm-forest); overflow-wrap: anywhere; }
+.admin-shell .page-intro .page-description { max-width: 760px; margin-top: 10px; font-size: 15px; line-height: 1.6; }
+
+/* Legacy adm-card / adm-button inside admin (accredited centres) */
+.admin-shell .adm-card { padding: 26px; border: 1px solid rgba(255,255,255,.8); border-radius: 24px; background: rgba(255,255,255,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px rgba(23,53,31,.10); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.admin-shell .adm-button { min-height: 48px; padding: 0 22px; border-radius: 999px; font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; font-weight: 650; letter-spacing: normal; text-transform: none; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.admin-shell .button-primary { background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px rgba(10,31,19,.28); color: white; }
+.admin-shell .button-primary:hover { background: linear-gradient(150deg, var(--adm-forest), var(--adm-forest-deep)); transform: translateY(-1px); }
+.admin-shell .button-secondary { border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.65); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 24px rgba(23,53,31,.08); color: var(--adm-forest); }
+.admin-shell .button-secondary:hover { background: rgba(239,248,210,.9); transform: translateY(-1px); }
+.admin-shell .adm-button:active { transform: scale(.97); }
+.admin-shell .adm-button:disabled { opacity: .6; transform: none; }
+.admin-shell .centre-danger { color: var(--adm-danger) !important; }
+
+/* Accredited centres manager: glass form, pill fields */
+.admin-shell .centre-admin-alert { border-color: rgba(255,255,255,.85); background: linear-gradient(140deg, rgba(255,244,232,.9), rgba(255,255,255,.6) 72%); }
+.admin-shell .centre-admin-heading > span { border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: linear-gradient(150deg, var(--adm-forest-soft), var(--adm-forest-deep)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 26px rgba(10,31,19,.24); color: var(--adm-lime); }
+.admin-shell .centre-admin-form input { min-height: 52px; padding: 0 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.admin-shell .centre-admin-form textarea { padding: 16px 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.95); }
+.admin-shell .centre-admin-form :is(input, textarea):focus { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.95); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px rgba(216,255,99,.45); }
+.admin-shell .centre-admin-check { border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.admin-shell .centre-admin-row { padding: 18px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* Mono field labels; typed/button/checkbox text stays Geist */
+.admin-shell label { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #4a6b53; }
+.admin-shell label :is(input, select, textarea, button) { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.admin-shell label:has(> input[type="checkbox"]), .admin-shell label:has(> input[type="radio"]) { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--adm-text); }
+.admin-shell :is(input, select, textarea) { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+.admin-shell input[type="date"] { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* Tappable depress across admin main */
+.admin-shell .admin-main :is(button, a) { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.admin-shell .admin-main button:active { transform: scale(.96); }
+.admin-shell .admin-main a:active { transform: scale(.985); }
+.admin-shell .admin-main :is(button, a):disabled:active { transform: none; }
+
+@media (max-width: 640px) {
+  .admin-shell .adm-card { padding: 22px 20px; }
+  .admin-shell .page-intro h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell .admin-main :is(button, a), .admin-shell .admin-sidebar nav a, .admin-shell .adm-button { transition: none; }
+}
+@media print {
+  .admin-shell::before, .admin-shell .admin-sidebar, .admin-shell .admin-header { display: none; }
+  .admin-shell .adm-card { border-color: var(--adm-border); background: white; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
