@@ -8,6 +8,6 @@ export default async function RequirementDetailPage({ params }: { params: Promis
   const user = await requireUser()
   const { id } = await params
   const requirement = await getRequirement(user.id, id)
-  if (!requirement) return <div className="adm-card empty-state"><FileText /><h2>Requirement not found</h2><Link className="adm-button button-primary" href="/dashboard/requirements">Back to requirements</Link></div>
+  if (!requirement) return <div className="adm-card empty-state up-detail-empty"><FileText /><h2>Requirement not found</h2><Link className="adm-button button-primary" href="/dashboard/requirements">Back to requirements</Link></div>
   return <RequirementDetail requirement={requirement} />
 }

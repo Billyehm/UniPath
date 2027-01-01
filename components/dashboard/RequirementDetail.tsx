@@ -80,7 +80,7 @@ export default function RequirementDetail({ requirement, backHref = '/dashboard/
   }
 
   return (
-    <div className="page-stack narrow-page">
+    <div className="page-stack narrow-page up-requirement-detail">
       <Link className="back-link" href={backHref}><ArrowLeft />{backLabel}</Link>
       <section className="adm-card requirement-detail-card">
         <div className="detail-title">
@@ -119,13 +119,13 @@ export default function RequirementDetail({ requirement, backHref = '/dashboard/
               </p>
 
               {textAllowed && (
-                <label className="mt-4 block text-sm font-semibold">
+                <label className="up-response-label mt-4 block text-sm font-semibold">
                   Your response
                   <textarea
                     value={text}
                     onChange={(event) => setText(event.target.value)}
                     onBlur={saveText}
-                    className="mt-2 min-h-32 w-full rounded-xl border border-[#cfd6cc] p-3 text-sm outline-none focus:border-[#64806b]"
+                    className="up-response-textarea mt-2 min-h-32 w-full rounded-xl border border-[#cfd6cc] p-3 text-sm outline-none focus:border-[#64806b]"
                     placeholder="Write your answer here"
                   />
                 </label>

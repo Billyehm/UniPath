@@ -24,7 +24,7 @@ export default async function GuidedJourneyPage() {
   }))
 
   return (
-    <div className="page-stack">
+    <div className="page-stack up-guided">
       <section className="page-intro"><div><p className="eyebrow-dark">Guided journey</p><h2>One stage at a time.</h2></div></section>
       <GuidedJourney initialProgress={initialProgress} proofDocuments={proofDocuments} />
     </div>
