@@ -50,3 +50,9 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Typography voices: display headings, Inter UI, mono data */
+h1, h2, .section-title, .auth-side h1, .auth-side-title { font-family: var(--font-display), Georgia, serif; letter-spacing: -.01em; }
+label, .field-label { letter-spacing: .02em; }
+input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+.font-mono, code, .tabular { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
