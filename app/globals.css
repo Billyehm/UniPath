@@ -156,6 +156,23 @@ input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-
   .menu-morph span, .menu-pop { transition: none; }
 }
 
+/* Locked map stage arrows (LandingHero): the arrow inside each button
+   bounces toward where the button goes, down arrow down and back up,
+   up arrow up and back down. */
+@keyframes hero-arrow-down {
+  0%, 100% { transform: translateY(-1.5px); }
+  50% { transform: translateY(1.5px); }
+}
+@keyframes hero-arrow-up {
+  0%, 100% { transform: translateY(1.5px); }
+  50% { transform: translateY(-1.5px); }
+}
+.hero-arrow-bounce-down { animation: hero-arrow-down 1.5s ease-in-out infinite; }
+.hero-arrow-bounce-up { animation: hero-arrow-up 1.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-arrow-bounce-down, .hero-arrow-bounce-up { animation: none; }
+}
+
 /* Solid minimal system. Glass is kept only for landing hero chips
    (plus the auth side panel, dashboard next-step hero and guided
    summary in styles/unipath.css) and the nav bars, which use the

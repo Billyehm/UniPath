@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { ArrowDown, ArrowRight, ArrowUp, ChevronDown, MousePointerClick } from 'lucide-react'
+import { ArrowRight, ChevronDown, MousePointerClick } from 'lucide-react'
 import LandingMenu from '@/components/LandingMenu'
 import Logo from '@/components/Logo'
 import NigeriaMap from '@/components/NigeriaMap'
@@ -57,16 +57,20 @@ export default function LandingHero() {
     const section = sectionRef.current
     if (!section) return null
     const sticky = section.firstElementChild as HTMLElement | null
-    const sectionTop = window.scrollY + section.getBoundingClientRect().top
+    /* Fractional rect heights, not offsetHeight: the lock point must land
+       exactly where the green stage ends, with no rounded-off pixel of
+       the next section showing under it. */
+    const sectionRect = section.getBoundingClientRect()
+    const sectionTop = window.scrollY + sectionRect.top
     const travel = Math.max(
-      section.offsetHeight - (sticky?.offsetHeight ?? window.innerHeight),
+      sectionRect.height - (sticky?.getBoundingClientRect().height ?? window.innerHeight),
       0,
     )
     if (travel <= 0) return null
     return {
       sectionTop,
       mapY: sectionTop + travel,
-      afterY: sectionTop + section.offsetHeight,
+      afterY: sectionTop + sectionRect.height,
       progressValue: Math.min(Math.max((window.scrollY - sectionTop) / travel, 0), 1),
     }
   }, [])
@@ -199,8 +203,14 @@ export default function LandingHero() {
         return
       }
       const prev = prevScrollYRef.current
+      /* prev may sit a little past mapY without having crossed it: when
+         the phone browser bar comes back, 100dvh shrinks and mapY moves
+         up under a stationary scroll position. Scrolling down from
+         anywhere inside the hero section still locks on the stage
+         instead of slipping past it into the next section. Positions
+         at or below afterY (the content after the hero) stay free. */
       const crossedDown =
-        prev !== null && prev < m.mapY && y >= m.mapY - 2 && y >= prev
+        prev !== null && prev < m.afterY && y >= m.mapY - 2 && y >= prev
       const crossedUp =
         prev !== null && prev > m.mapY && y <= m.mapY + 2 && y <= prev
       if (crossedDown || crossedUp) {
@@ -277,6 +287,10 @@ export default function LandingHero() {
 
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
+    /* The phone browser bar showing or hiding changes 100dvh; some
+       browsers report that on visualViewport only. Re-measure either
+       way so a locked stage re-snaps to exactly fill the viewport. */
+    window.visualViewport?.addEventListener('resize', onResize)
     document.addEventListener('click', onClick, true)
     window.addEventListener('wheel', holdScroll, { passive: false })
     window.addEventListener('touchmove', holdScroll, { passive: false })
@@ -293,6 +307,7 @@ export default function LandingHero() {
       root.style.scrollbarGutter = ''
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.visualViewport?.removeEventListener('resize', onResize)
       document.removeEventListener('click', onClick, true)
       window.removeEventListener('wheel', holdScroll)
       window.removeEventListener('touchmove', holdScroll)
@@ -317,15 +332,26 @@ export default function LandingHero() {
   }
 
   /* Separate glass arrows: up stays up top under the nav, down stays at
-     the bottom. Dark forest glass, lime-green border and glow so they read
-     over any state colour, bulging on hover and tap. */
+     the bottom. Short wide rectangles, mirrored: the down button's top
+     edges are curved and its bottom edges flat square, the up button's
+     top edges flat square and its bottom edges curved. The visible face
+     is 52x22; invisible padding around it keeps the tap target 68x44.
+     Dark forest glass with a dull green border, bulging on hover and
+     tap; the arrow inside bounces toward where the button goes. */
   const arrowBase =
-    'absolute z-10 grid size-12 place-items-center rounded-full border-2 border-lime bg-[#0a2422]/60 text-lime shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_0_0_4px_rgba(216,255,99,.14),0_18px_40px_rgba(10,31,19,.5)] backdrop-blur-md transition duration-300 ease-[cubic-bezier(.22,1.2,.36,1)] hover:scale-105 active:scale-110 sm:size-14'
+    'absolute z-10 grid place-items-center px-2 py-[11px] transition duration-300 ease-[cubic-bezier(.22,1.2,.36,1)] hover:scale-105 active:scale-110'
+  const arrowFace =
+    'grid h-[22px] w-[52px] place-items-center border border-[#5c7a5e] bg-[#0a2422]/70 text-[#7fa184] shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_14px_32px_rgba(10,31,19,.5)] backdrop-blur-md'
   const arrowShown = 'pointer-events-auto translate-y-0 scale-100 opacity-100'
 
   return (
-    <section id="top" ref={sectionRef} className="relative h-[150svh] bg-forest">
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
+    /* dvh, not svh: svh is the viewport with the phone browser bar
+       showing, so once the bar collapses on scroll the visible viewport
+       is taller than a 100svh stage and the next section peeks out
+       under the green. dvh tracks the visible viewport, so the locked
+       stage always fills it exactly and stops where the green stops. */
+    <section id="top" ref={sectionRef} className="relative h-[150dvh] bg-forest">
+      <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden bg-forest">
         <NigeriaMap
           tilt={progress * 50}
           interactive={interactive}
@@ -400,9 +426,25 @@ export default function LandingHero() {
           aria-hidden={!locked}
           tabIndex={locked ? 0 : -1}
           onClick={goUp}
-          className={`${arrowBase} left-[calc(50%-1.5rem)] top-[6.5rem] sm:left-[calc(50%-1.75rem)] sm:top-28 ${locked ? arrowShown : 'pointer-events-none -translate-y-3 scale-90 opacity-0'}`}
+          className={`${arrowBase} left-[calc(50%-2.125rem)] top-[6.5rem] sm:top-28 ${locked ? arrowShown : 'pointer-events-none -translate-y-3 scale-90 opacity-0'}`}
         >
-          <ArrowUp className="size-6 sm:size-7" strokeWidth={2.5} />
+          <span className={`${arrowFace} rounded-b-[11px] rounded-t-none`}>
+            {/* Dull green arrow with a wide head, drawn wider than tall
+                so the head reads big inside the short face. */}
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`h-[18px] w-[24px] ${locked ? 'hero-arrow-bounce-up' : ''}`}
+            >
+              <path d="M12 21V9" />
+              <path d="m2.5 13.5 9.5-8.5 9.5 8.5" />
+            </svg>
+          </span>
         </button>
         <button
           type="button"
@@ -410,9 +452,23 @@ export default function LandingHero() {
           aria-hidden={!locked}
           tabIndex={locked ? 0 : -1}
           onClick={goDown}
-          className={`${arrowBase} bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[calc(50%-1.5rem)] sm:left-[calc(50%-1.75rem)] ${locked ? arrowShown : 'pointer-events-none translate-y-3 scale-90 opacity-0'}`}
+          className={`${arrowBase} bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[calc(50%-2.125rem)] ${locked ? arrowShown : 'pointer-events-none translate-y-3 scale-90 opacity-0'}`}
         >
-          <ArrowDown className="size-6 sm:size-7" strokeWidth={2.5} />
+          <span className={`${arrowFace} rounded-b-none rounded-t-[11px]`}>
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`h-[18px] w-[24px] ${locked ? 'hero-arrow-bounce-down' : ''}`}
+            >
+              <path d="M12 3v12" />
+              <path d="m2.5 10.5 9.5 8.5 9.5-8.5" />
+            </svg>
+          </span>
         </button>
 
         {/* Small helper tucked just above the zone key (right: 28px,
