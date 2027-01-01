@@ -202,4 +202,4 @@ html.dark .logo-on-canvas { content: url('/logo-lime.png'); }
 .nm-zones div { display: flex; align-items: center; gap: 5px; color: #eafff2; font-size: 8px; line-height: 1.5; }
 .nm-zones i { width: 7px; height: 7px; border-radius: 3px; display: inline-block; }
 
-@media (max-width: 640px) { .nm-tilt { width: min(900px, 175vw, 150svh); } }
+@media (max-width: 640px) { .nm-stage { margin-top: 0; place-items: center; } .nm-tilt { width: min(92vw, 78svh); margin-inline: auto; } }
