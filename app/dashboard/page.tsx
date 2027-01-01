@@ -20,15 +20,15 @@ export default async function DashboardPage() {
   const doneCount = guidedStages.filter((stage) => doneStages.has(stage.id)).length
   const completed = requirements.filter((item) => item.status === 'completed').length
   return (
-    <div className="page-stack">
+    <div className="page-stack up-home">
       <section className="page-intro"><div><p className="eyebrow-dark">Your UniPath home</p><h2>Welcome back, {user.displayName.split(' ')[0]}.</h2></div></section>
 
       <section className="adm-card next-step-card">
         <div>
           <span className="card-eyebrow">Your next step</span>
           {nextStage ? <><h2>{nextStage.title}</h2><p className="helper-note">{nextStage.summary}</p></> : <><h2>All Guided Journey stages done</h2><p className="helper-note">Keep checking CAPS and your school page for your admission status.</p></>}
-          <div className="progress-track"><span className="progress-fill" style={{ width: `${Math.round((doneCount / guidedStages.length) * 100)}%` }} /></div>
-          <p className="helper-note">{doneCount} of {guidedStages.length} Guided Journey stages done</p>
+          <div className="progress-track" role="progressbar" aria-label="Guided Journey progress" aria-valuemin={0} aria-valuemax={guidedStages.length} aria-valuenow={doneCount}><span className="progress-fill" style={{ width: `${Math.round((doneCount / guidedStages.length) * 100)}%` }} /></div>
+          <p className="helper-note up-stage-count">{doneCount} of {guidedStages.length} Guided Journey stages done</p>
         </div>
         <Link className="adm-button button-lime" href="/dashboard/guided">{nextStage ? 'Continue your Guided Journey' : 'Open Guided Journey'} <ArrowRight /></Link>
       </section>
@@ -47,7 +47,7 @@ export default async function DashboardPage() {
         </aside>
       </div>
 
-      <section className="adm-card"><div className="section-heading"><div><h2>Recent documents</h2></div></div>{documents.length === 0 ? <p className="helper-note">No documents sent for checking yet.</p> : <div className="activity-list">{documents.slice(0, 5).map((item) => <div className="activity-row" key={item.id}><span className="activity-dot" /><div><strong>{item.document_type}</strong><p>{item.original_name}</p></div><SharedStatusBadge value={item.review_status} /><time>{formatDate(item.updated_at)}</time></div>)}</div>}</section>
+      <section className="adm-card"><div className="section-heading"><div><h2>Recent documents</h2></div></div>{documents.length === 0 ? <p className="helper-note up-empty-note">No documents sent for checking yet.</p> : <div className="activity-list">{documents.slice(0, 5).map((item) => <div className="activity-row" key={item.id}><span className="activity-dot" /><div><strong>{item.document_type}</strong><p>{item.original_name}</p></div><SharedStatusBadge value={item.review_status} /><time>{formatDate(item.updated_at)}</time></div>)}</div>}</section>
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, CircleHelp, GraduationCap, Home, Menu, Newspaper, Route, School, Search, Settings, ShieldCheck, UserRound } from 'lucide-react'
+import { Bell, CircleHelp, GraduationCap, Home, Newspaper, Route, School, Search, Settings, ShieldCheck, UserRound } from 'lucide-react'
 import Logo from '@/components/Logo'
 import { blockedSchoolNav, isNavActive, schoolNav, studentPrimaryNav } from '@/components/dashboard/nav-items'
 
@@ -12,7 +12,7 @@ const titles: Record<string, string> = {
   '/dashboard/notifications': 'Notifications', '/dashboard/referrals': 'Referrals', '/dashboard/school': 'Student Dashboard', '/dashboard/analysis': 'Analysis', '/dashboard/start': 'Start', '/dashboard/profile': 'Profile', '/dashboard/school/setup': 'School Setup', '/dashboard/settings': 'Settings', '/dashboard/support': 'Help & Support', '/dashboard/payment': 'Application Payment', '/dashboard/accredited-centres': 'Accredited Centres',
 }
 
-export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { onMenu: () => void; menuOpen: boolean; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
+export default function Topbar({ onMenu, onNavigate, menuOpen, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { onMenu: () => void; onNavigate?: () => void; menuOpen: boolean; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
   const pathname = usePathname()
   const title = titles[pathname] ?? (pathname.startsWith('/dashboard/documents/') ? 'Document Check' : pathname.startsWith('/dashboard/requirements/') ? 'Document Check' : pathname.startsWith('/dashboard/institutions/') ? 'Institution Details' : 'UniPath')
   const primary = isSchool ? (schoolBlocked ? blockedSchoolNav : schoolNav) : studentPrimaryNav
@@ -41,18 +41,18 @@ export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarU
     <>
       <header className="adm-topbar up-header">
         <div className="up-header-inner">
-          <Link href={isSchool ? (schoolBlocked ? '/dashboard/school/setup' : '/dashboard/school') : '/dashboard'} className="up-brand" aria-label="UniPath home">
+          <Link href={isSchool ? (schoolBlocked ? '/dashboard/school/setup' : '/dashboard/school') : '/dashboard'} className="up-brand" aria-label="UniPath home" onClick={onNavigate}>
             <Logo variant="light" className="h-10 w-auto" />
           </Link>
           <nav className="up-primary-nav" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
             {primary.map(({ href, label }) => (
-              <Link key={href} href={href} className={isNavActive(pathname, href) ? 'active' : ''} aria-current={isNavActive(pathname, href) ? 'page' : undefined}>{label}</Link>
+              <Link key={href} href={href} onClick={onNavigate} className={isNavActive(pathname, href) ? 'active' : ''} aria-current={isNavActive(pathname, href) ? 'page' : undefined}>{label}</Link>
             ))}
           </nav>
           <div className="up-header-actions">
-            {!schoolBlocked && <Link href="/dashboard/institutions" className="up-search-pill"><Search aria-hidden="true" /><span>Search institutions</span></Link>}
-            <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications"><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
-            <Link href="/dashboard/profile" className="up-avatar-link" aria-label={`${name}, ${isSchool ? 'school' : 'student'} profile`}>
+            {!schoolBlocked && <Link href="/dashboard/institutions" className="up-search-pill" onClick={onNavigate}><Search aria-hidden="true" /><span>Search institutions</span></Link>}
+            <Link className="icon-btn notification-button" aria-label={unreadNotifications ? `Notifications, ${unreadNotifications} unread` : 'Notifications'} href="/dashboard/notifications" onClick={onNavigate}><Bell />{unreadNotifications > 0 && <span>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>}</Link>
+            <Link href="/dashboard/profile" className="up-avatar-link" onClick={onNavigate} aria-label={`${name}, ${isSchool ? 'school' : 'student'} profile`}>
               <span className="avatar avatar-small">{avatarUrl ? <img src={avatarUrl} alt="" className="h-full w-full object-cover" /> : initials}</span>
               <span className="up-avatar-name"><strong>{isSchool ? name : name.split(' ')[0]}</strong><small>{isSchool ? (secondaryLabel || 'School profile') : title}</small></span>
             </Link>
@@ -62,7 +62,7 @@ export default function Topbar({ onMenu, menuOpen, name, secondaryLabel, avatarU
       </header>
       <nav className="up-quickbar" aria-label="Quick navigation">
         {quick.map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} className={isNavActive(pathname, href) ? 'active' : ''} aria-current={isNavActive(pathname, href) ? 'page' : undefined}>
+          <Link key={href} href={href} onClick={onNavigate} className={isNavActive(pathname, href) ? 'active' : ''} aria-current={isNavActive(pathname, href) ? 'page' : undefined}>
             <Icon aria-hidden="true" /><span>{label}</span>
             {href === '/dashboard/analysis' && unreadNotifications > 0 ? <i>{unreadNotifications > 99 ? '99+' : unreadNotifications}</i> : null}
           </Link>
