@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist } from 'next/font/google'
 import './globals.css'
 
+// The only typeface on the site. Geist has no naira sign, so that one character falls back to the system font.
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'UniPath | A clearer path to university',
@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-[#f7f8f3]`}>
+    <html lang="en" className={`${geistSans.variable} bg-[#f7f8f3]`}>
       <body className="font-sans antialiased bg-[#f7f8f3]">
         {children}
       </body>

@@ -13,7 +13,7 @@ export default function DashboardShell({ children, name, secondaryLabel, avatarU
         <Topbar onMenu={() => setNavOpen((value) => !value)} onNavigate={closeNav} menuOpen={navOpen} name={name} secondaryLabel={secondaryLabel} avatarUrl={avatarUrl} unreadNotifications={unreadNotifications} isSchool={isSchool} schoolBlocked={schoolBlocked} />
         <main className="adm-content">{children}</main>
       </div>
-      <Sidebar open={navOpen} onClose={closeNav} name={name} secondaryLabel={secondaryLabel} avatarUrl={avatarUrl} unreadNotifications={unreadNotifications} isSchool={isSchool} schoolBlocked={schoolBlocked} />
+      <Sidebar open={navOpen} onClose={closeNav} unreadNotifications={unreadNotifications} isSchool={isSchool} schoolBlocked={schoolBlocked} />
     </div>
   )
 }

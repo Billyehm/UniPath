@@ -16,7 +16,7 @@ export default function RequirementStatusesGuide() {
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-soft text-forest up-guide-icon"><FileWarning className="size-6" /></span>
         <div>
           <p className="eyebrow-dark">Guidance</p>
-          <h2 className="mt-1 text-2xl font-bold up-guide-title">Requirement statuses</h2>
+          <h2 className="mt-1 text-2xl font-semibold up-guide-title">Requirement statuses</h2>
         </div>
       </div>
       <div className="guide-body">

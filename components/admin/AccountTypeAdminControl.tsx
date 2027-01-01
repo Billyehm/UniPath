@@ -44,7 +44,7 @@ export default function AccountTypeAdminControl({
 
   return (
     <div className="card-solid rounded-[20px] p-4">
-      <label className="font-mono text-xs font-bold uppercase tracking-wide text-muted" htmlFor={`account-type-${userId}`}>
+      <label className="text-xs font-medium text-muted" htmlFor={`account-type-${userId}`}>
         Account type
       </label>
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -62,7 +62,7 @@ export default function AccountTypeAdminControl({
           type="button"
           onClick={save}
           disabled={busy || value === saved}
-          className="h-11 rounded-full bg-forest px-4 text-sm font-bold text-lime transition active:scale-[.97] disabled:opacity-50"
+          className="h-11 rounded-full bg-forest px-4 text-sm font-semibold text-lime transition active:scale-[.97] disabled:opacity-50"
         >
           {busy ? 'Saving…' : 'Save account type'}
         </button>

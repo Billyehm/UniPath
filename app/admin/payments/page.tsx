@@ -31,14 +31,14 @@ export default async function AdminPaymentsPage() {
         {payments.map((payment) => (
           <article key={payment.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_104px] sm:px-6">
             <div className="min-w-0">
-              <p className="truncate font-bold">{payment.studentName}</p>
+              <p className="truncate font-semibold">{payment.studentName}</p>
               <p className="truncate text-sm text-muted">{payment.studentEmail}</p>
             </div>
             <div className="text-right">
-              <p className="font-mono font-bold tabular-nums">{formatNaira(payment.amountKobo)}</p>
-              <p className="font-mono text-xs text-muted">{payment.reference}</p>
+              <p className="font-semibold tabular-nums">{formatNaira(payment.amountKobo)}</p>
+              <p className="text-xs text-muted">{payment.reference}</p>
             </div>
-            <span className={`w-fit rounded-full sm:justify-self-end px-2.5 py-1 text-xs font-bold capitalize font-mono ${statusStyle[payment.status]}`}>{payment.status}</span>
+            <span className={`w-fit rounded-full sm:justify-self-end px-2.5 py-1 text-xs font-semibold capitalize ${statusStyle[payment.status]}`}>{payment.status}</span>
           </article>
         ))}
         {!payments.length && <div className="px-6 py-16 text-center text-sm text-muted">No payments yet.</div>}

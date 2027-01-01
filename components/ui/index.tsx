@@ -32,7 +32,7 @@ export function Field({ label, className = '', ...props }: InputHTMLAttributes<H
 
 export function Badge({ tone = 'soft', className = '', children }: { tone?: 'soft' | 'lime' | 'forest' | 'danger' | 'warning' | 'muted'; className?: string; children: ReactNode }) {
   const tones = { soft: 'bg-soft text-forest-2', lime: 'bg-lime text-forest', forest: 'bg-forest text-white', danger: 'bg-danger-soft text-danger', warning: 'bg-warning-soft text-warning', muted: 'bg-soft text-muted' }
-  return <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold ${tones[tone]} ${className}`}>{children}</span>
+  return <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${tones[tone]} ${className}`}>{children}</span>
 }
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
@@ -45,9 +45,9 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-moss">{children}</p>
+  return <p className="text-sm font-semibold uppercase tracking-[.08em] text-moss">{children}</p>
 }
 
 export function Money({ amount }: { amount: number }) {
-  return <span className="font-mono tabular-nums">₦{amount.toLocaleString('en-NG')}</span>
+  return <span className="tabular-nums">₦{amount.toLocaleString('en-NG')}</span>
 }

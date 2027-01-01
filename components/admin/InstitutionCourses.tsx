@@ -40,7 +40,7 @@ export default function AdminInstitutionCourses({ institutionId, total }: { inst
   }, [institutionId, debouncedQuery])
 
   return <section className="card-solid rounded-[20px] p-5 md:p-5">
-    <h2 className="text-lg font-bold">Courses</h2>
+    <h2 className="text-lg font-semibold">Courses</h2>
     
     <label className="mt-4 flex h-12 w-full max-w-xl items-center gap-2 rounded-full border border-line bg-white px-3">
       <Search className="size-4 shrink-0 text-muted" /><span className="sr-only">Search courses</span>
@@ -49,7 +49,7 @@ export default function AdminInstitutionCourses({ institutionId, total }: { inst
     <p className="mt-3 text-sm text-muted">{loading ? 'Searching…' : `${resultTotal} course${resultTotal === 1 ? '' : 's'}`}</p>
     {loaded && !courses.length ? (
       <div className="mt-4 rounded-2xl bg-soft p-10 text-center">
-        <h3 className="font-bold">No courses found</h3>
+        <h3 className="font-semibold">No courses found</h3>
         <p className="mt-1 text-sm text-muted">{query ? 'Try a different search term.' : 'Course data for this institution is not available yet.'}</p>
       </div>
     ) : (
@@ -58,14 +58,14 @@ export default function AdminInstitutionCourses({ institutionId, total }: { inst
           <li key={course.id} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3 py-3 sm:px-4">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-soft text-forest-2"><BookOpen className="size-4" /></span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold">{course.qualification} {course.courseName}</p>
+              <p className="text-sm font-semibold">{course.qualification} {course.courseName}</p>
               <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                 {course.durationYears ? <><Clock className="size-3" /><span className="shrink-0">{course.durationYears} years</span></> : null}
                 {course.durationYears && course.faculty ? <span> · </span> : null}
                 {course.faculty ? <span className="truncate">{course.faculty}</span> : null}
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-soft px-3 py-1 text-xs font-bold text-forest-2 font-mono">{course.qualification}</span>
+            <span className="shrink-0 rounded-full bg-soft px-3 py-1 text-xs font-semibold text-forest-2">{course.qualification}</span>
           </li>
         ))}
       </ul>

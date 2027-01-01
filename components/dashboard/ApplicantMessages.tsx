@@ -68,9 +68,9 @@ export default function ApplicantMessages({ initialTickets, userId }: { initialT
       <header className="up-chat-header border-b border-[#dfe3da] px-4 py-3 sm:px-5">
         {tickets.length > 0 && <button type="button" onClick={() => { setThreadOpen(false); if (creating) { setCreating(false); setSelectedId(tickets[0].id) } }} className="up-chat-back inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#31583b] lg:hidden"><ArrowLeft className="size-4" />All conversations</button>}
         {creating || !selected ? <>
-          <h2 className="text-lg font-bold">Start a conversation</h2>
+          <h2 className="text-lg font-semibold">Start a conversation</h2>
         </> : <>
-          <h2 className="text-lg font-bold">Support chat</h2>
+          <h2 className="text-lg font-semibold">Support chat</h2>
           <p className="text-sm text-[#667069]">Started {formatDateTime(selected.created_at)}</p>
         </>}
       </header>

@@ -40,14 +40,15 @@ export default async function DashboardPage() {
       </div>
 
       <div className="dashboard-content-grid">
-        <section className="adm-card"><div className="section-heading"><div><h2>Your checklist</h2><p className="helper-note">Checklist only: {completed} of {requirements.length} done. Your next step above comes from your Guided Journey.</p></div><Link href="/dashboard/requirements">View all <ArrowRight /></Link></div><RequirementsList items={requirements.slice(0, 4)} compact /></section>
+        <div className="page-stack">
+          <section className="adm-card"><div className="section-heading"><div><h2>Your checklist</h2><p className="helper-note">Checklist only: {completed} of {requirements.length} done. Your next step above comes from your Guided Journey.</p></div><Link href="/dashboard/requirements">View all <ArrowRight /></Link></div><RequirementsList items={requirements.slice(0, 4)} compact /></section>
+          <section className="adm-card"><div className="section-heading"><div><h2>Recent documents</h2></div></div>{documents.length === 0 ? <p className="helper-note up-empty-note">No documents sent for checking yet.</p> : <div className="activity-list">{documents.slice(0, 5).map((item) => <div className="activity-row" key={item.id}><span className="activity-dot" /><div><strong>{item.document_type}</strong><p>{item.original_name}</p></div><SharedStatusBadge value={item.review_status} /><time>{formatDate(item.updated_at)}</time></div>)}</div>}</section>
+        </div>
         <aside className="side-stack">
           <section className="adm-card system-card"><div className="system-heading"><span className="system-pulse" /><div><span className="card-eyebrow">Important notice</span><h2>{systemNotice?.title || 'No active notice'}</h2></div></div><p>{systemNotice?.body || 'Confirm fees and deadlines on the official JAMB or school page before you pay.'}</p></section>
           <section className="adm-card selected-card"><div className="section-heading"><div><h2>Your institutions</h2><p>{universities.filter((u) => u.selected).length} of 3 selected</p><p className="helper-note">Choosing a school here is not an application to that school.</p></div><Link href="/dashboard/my-institutions">Manage</Link></div>{universities.filter((u) => u.selected).map((u) => <Link className="mini-university" href={`/dashboard/institutions/${u.id}`} key={u.id}><span>{u.shortName}</span><div><strong>{u.name}</strong><small>{u.location}</small></div><ArrowRight /></Link>)}</section>
         </aside>
       </div>
-
-      <section className="adm-card"><div className="section-heading"><div><h2>Recent documents</h2></div></div>{documents.length === 0 ? <p className="helper-note up-empty-note">No documents sent for checking yet.</p> : <div className="activity-list">{documents.slice(0, 5).map((item) => <div className="activity-row" key={item.id}><span className="activity-dot" /><div><strong>{item.document_type}</strong><p>{item.original_name}</p></div><SharedStatusBadge value={item.review_status} /><time>{formatDate(item.updated_at)}</time></div>)}</div>}</section>
     </div>
   )
 }

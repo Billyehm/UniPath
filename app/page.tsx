@@ -145,7 +145,7 @@ export default function Page() {
             {steps.map(([number, title, text]) => (
               <article key={number} className="card-solid group rounded-[20px] p-5 transition duration-300 hover:-translate-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[.14em] text-moss">STEP {number}</span>
+                  <span className="text-xs font-semibold uppercase tracking-[.08em] text-moss">STEP {number}</span>
                   <span className="grid size-10 place-items-center rounded-full bg-soft text-forest transition duration-300 group-hover:bg-forest group-hover:text-lime">
                     <ArrowRight className="size-4 -rotate-45" />
                   </span>
@@ -163,7 +163,7 @@ export default function Page() {
         <div className="relative mx-auto max-w-[85rem] overflow-hidden rounded-[20px] bg-forest px-5 py-16 text-white sm:px-10 sm:py-24 lg:px-14">
           <div className="relative grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-lime">Everything in view</p>
+              <p className="text-sm font-semibold uppercase tracking-[.08em] text-lime">Everything in view</p>
               <h2 className="section-title mt-4 text-white">Stay ready for every next step.</h2>
               <p className="mt-6 max-w-lg text-base leading-7 text-white/70 sm:text-lg">
                 UniPath turns the admission journey into clear steps you can follow, with document checking if you send a document.
