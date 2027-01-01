@@ -20,7 +20,7 @@ const tap = 'transition duration-200 active:scale-[.97]'
    prompt chip says, before the page scrolls on. Until the tilt completes
    only the text panel (and nav) take pointer events; after that the map
    does and the panel lets go. */
-const TILT_SHARE = 0.72
+const TILT_SHARE = 1
 
 export default function LandingHero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -56,7 +56,7 @@ export default function LandingHero() {
   const panelFade = progress
 
   return (
-    <section id="top" ref={sectionRef} className="relative h-[220svh] bg-forest">
+    <section id="top" ref={sectionRef} className="relative h-[175svh] bg-forest">
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
         <NigeriaMap
           tilt={progress * 50}
