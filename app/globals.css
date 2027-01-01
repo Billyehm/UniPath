@@ -51,8 +51,8 @@
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* Typography voices: display headings, Inter UI, mono data */
-h1, h2, .section-title, .auth-side h1, .auth-side-title { font-family: var(--font-display), Georgia, serif; letter-spacing: -.01em; }
-label, .field-label { letter-spacing: .02em; }
+/* Typography: Geist Sans primary, Geist Mono data and small labels */
+h1, h2, .section-title { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; font-weight: 650; letter-spacing: -.03em; }
+label, .field-label { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 input, select, textarea { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
 .font-mono, code, .tabular { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }

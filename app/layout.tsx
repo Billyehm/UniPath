@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { Fraunces, IBM_Plex_Mono, Inter } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' })
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
-const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400','500','600'], variable: '--font-mono', display: 'swap' })
+const geistSans = Geist({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'UniPath | A clearer path to university',
@@ -34,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} ${plexMono.variable} bg-[#f7f8f3]`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-[#f7f8f3]`}>
       <body className="font-sans antialiased bg-[#f7f8f3]">
         {children}
       </body>
