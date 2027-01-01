@@ -47,7 +47,7 @@ export default function AccountTypeChooser({ email }: { email: string }) {
     <main className="account-type-shell">
       <div className="account-type-wrap">
         <Link href="/" className="account-type-brand" aria-label="UniPath home">
-          <Logo variant="light" className="h-10 w-auto" />
+          <Link href="/" aria-label="UniPath home"><Logo variant="light" className="h-10 w-auto" /></Link>
         </Link>
         <p className="eyebrow-dark">One quick choice</p>
         <h1>Are you a student or a school?</h1>

@@ -159,7 +159,7 @@ function CheckEmailContent() {
   }
 
   return <div className="auth-form-wrap">
-    <div className="auth-mobile-brand"><Logo variant="light" className="h-10 w-auto" /></div>
+    <Link href="/" className="auth-mobile-brand" aria-label="UniPath home"><Logo variant="light" className="h-10 w-auto" /></Link>
     <div className="auth-mail-icon"><MailCheck /></div>
     <p className="eyebrow-dark mt-6 text-center">Almost there</p>
     <h2 className="text-center">Check your email</h2>
