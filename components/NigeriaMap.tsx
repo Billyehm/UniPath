@@ -9,7 +9,11 @@ import { useEffect, useRef } from 'react'
    the map is touched, zone key bottom right, bounce back to centre when
    panned too far. Do not edit the map behaviour here; the only additions
    are the props below, which let a parent drive the resting tilt and
-   gate interaction (the landing hero's scroll-linked tilt). */
+   gate interaction (the landing hero's scroll-linked tilt), plus the
+   zoom flattening in renderTilt: zooming in (pinch, wheel or state tap)
+   eases the tilt to flat and the perspective away so the zoomed view
+   stays rectangular, and zooming back out to the full map restores the
+   resting tilt. */
 
 type StateShape = {
   name: string
@@ -169,10 +173,32 @@ export default function NigeriaMap({
     const pointers: Record<number, { x: number; y: number }> = {}
     let pinchD: number | null = null
 
-    const applyVB = () => svg.setAttribute('viewBox', vb.join(' '))
+    /* Zoom flattening. The resting full map keeps its tilt under the
+       stage's 1100px perspective, which converges the top edge into a
+       trapezoid. As the viewBox narrows (pinch, wheel or state tap) the
+       shown angle is capped down to flat and the perspective distance
+       grows to none, both fully done once the width is 25% narrower
+       than full, so a zoomed view is rectangular like the flat view.
+       Zooming back out reverses it and the full map rests tilted again.
+       The cap (not a replacement angle) keeps the existing motions:
+       state tap still animates to 0, reset still animates back to the
+       resting tilt, but neither shows convergence while still zoomed. */
+    const stageEl = tiltEl.parentElement
+    const renderTilt = () => {
+      const zoomT = Math.min(1, Math.max(0, (MAP_W - vb[2]) / (MAP_W * 0.25)))
+      const shown = Math.min(curAngle, baseTilt.current * (1 - zoomT))
+      tiltEl.style.transform = `rotateX(${shown}deg) scale(1.18)`
+      if (stageEl) {
+        stageEl.style.perspective = zoomT >= 1 ? 'none' : `${1100 + zoomT * 8900}px`
+      }
+    }
+    const applyVB = () => {
+      svg.setAttribute('viewBox', vb.join(' '))
+      renderTilt()
+    }
     const setA = (v: number) => {
       curAngle = v
-      tiltEl.style.transform = `rotateX(${v}deg) scale(1.18)`
+      renderTilt()
     }
     const animateVB = (to: number[], angle?: number) => {
       targetVB = null

@@ -13,7 +13,8 @@ const tap = 'transition duration-200 active:scale-[.97]'
 /* Scroll-linked hero. The Nigeria map starts flat (rotateX 0, aerial 90)
    as the hero background with the hero copy over it in a glass panel.
    Scrolling drives the tilt progressively to rotateX 50 (aerial 40, the
-   map's resting tilt) while the text panel moves up and fades; reverse
+   map's resting tilt) while the text panel moves up and fades, both from
+   the very first scroll movement (progress 0, no delayed start); reverse
    scroll tilts it back flat. The last stretch of the sticky section is a
    dwell: the map stays pinned at 40 degrees and is interactive, as the
    prompt chip says, before the page scrolls on. Until the tilt completes
@@ -50,7 +51,9 @@ export default function LandingHero() {
   }, [])
 
   const interactive = progress >= 1
-  const panelFade = Math.min(Math.max((progress - 0.45) / 0.55, 0), 1)
+  /* No dead scroll path: the panel starts moving and fading at progress 0,
+     in step with the tilt, instead of waiting partway through the scroll. */
+  const panelFade = progress
 
   return (
     <section id="top" ref={sectionRef} className="relative h-[220svh] bg-forest">
@@ -92,7 +95,7 @@ export default function LandingHero() {
             className="max-w-3xl rounded-[28px] border border-white/15 bg-[#0a2422]/35 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_24px_60px_rgba(10,31,19,.45)] backdrop-blur-md sm:p-10"
             style={{
               opacity: 1 - panelFade,
-              transform: `translateY(${-progress * 140}px) scale(${1 - progress * 0.02})`,
+              transform: `translateY(${-progress * 42}svh) scale(${1 - progress * 0.02})`,
               pointerEvents: interactive ? 'none' : 'auto',
               visibility: interactive ? 'hidden' : 'visible',
             }}
