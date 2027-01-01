@@ -2829,3 +2829,133 @@ a.admin-forest-card:hover { filter: brightness(1.06); }
   .admin-shell::before, .admin-shell .admin-sidebar, .admin-shell .admin-header { display: none; }
   .admin-shell .adm-card { border-color: var(--adm-border); background: white; box-shadow: none; }
 }
+
+/* ============================================================
+   Mobile containment: institutions leak fix (owner screenshot).
+   Filter chips were running off the right edge, the institution
+   card was oversized, and the quick bar's INSTITUTIONS label
+   was clipped by its active pill. Root causes: the <=1180px /
+   <=720px university-grid tracks used bare 1fr (minmax(auto,1fr)),
+   so long card content could force the whole browser card wider
+   than the viewport; chip/filter rows had no max-width/min-width
+   guard inside their card; quick bar grid columns were bare 1fr
+   with a 10px / .06em mono label too wide for its column.
+   Copy and behaviour untouched: chips still filter, the row now
+   scrolls horizontally inside its container instead of leaking.
+   ============================================================ */
+
+/* Chip/filter rows scroll inside their container, never leak. */
+.up-shell .chip-row,
+.up-shell .filter-row {
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.up-shell .chip-row::-webkit-scrollbar,
+.up-shell .filter-row::-webkit-scrollbar { display: none; }
+.up-shell .chip-row > *,
+.up-shell .filter-row > * { flex: 0 0 auto; white-space: nowrap; }
+/* Requirements: filter row shares the toolbar with search, so it
+   takes the leftover width and scrolls within it. */
+.up-shell .list-toolbar .filter-row { flex: 1 1 auto; }
+.up-shell .list-toolbar .search-field { min-width: 0; }
+@media (min-width: 641px) {
+  .up-shell .list-toolbar .search-field { flex: 0 1 300px; }
+}
+/* Belt and braces: nothing inside the browser card paints past it. */
+.up-shell .university-browser { max-width: 100%; min-width: 0; overflow-x: clip; }
+.up-shell .university-toolbar,
+.up-shell .university-toolbar .search-field { min-width: 0; max-width: 100%; }
+.up-shell .university-card { min-width: 0; }
+.up-shell .university-card h3,
+.up-shell .university-card .location { overflow-wrap: break-word; }
+.up-shell .university-card-top { min-width: 0; gap: 10px; }
+.up-shell .university-card .badge { min-width: 0; }
+/* Notification tabs: same pattern, buttons share the row. */
+.up-shell .page-tabs { max-width: 100%; min-width: 0; }
+.up-shell .page-tabs button { min-width: 0; white-space: nowrap; }
+
+/* Grid tracks can shrink below content size at every width. */
+@media (max-width: 1180px) {
+  .up-shell .university-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .up-shell .university-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  /* Quick bar: columns can shrink, label scales with the viewport
+     so INSTITUTIONS fits inside its active pill at 320px up. */
+  .up-quickbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 5px;
+  }
+  .up-quickbar a {
+    min-width: 0;
+    min-height: 52px;
+    padding: 6px 2px;
+    font-size: clamp(8px, 2.5vw, 10px);
+    letter-spacing: .01em;
+  }
+  .up-quickbar a svg { width: 20px; height: 20px; }
+  .up-quickbar a span {
+    max-width: 100%;
+    overflow: hidden;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Smaller institution browser + card on phones. */
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-browser {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .up-shell .up-institutions .chip-row { padding-bottom: 12px; }
+  .up-shell :is(.up-institutions, .up-updates) :is(.chip, .filter-row button),
+  .up-shell .up-requirements .filter-row button {
+    min-height: 40px;
+    padding: 0 13px;
+  }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-grid { gap: 10px; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .up-shell :is(.up-institutions, .up-my-institutions, .up-institution-detail) .university-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card h3 {
+    margin: 10px 0 4px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card .location { font-size: 11px; }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card .badge {
+    padding: 4px 8px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+  .up-shell .up-my-institutions .university-update {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .up-shell :is(.up-institutions, .up-my-institutions) .university-card > a {
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 14px;
+  }
+  .up-shell :is(.up-institutions, .up-my-institutions) .up-pagination { padding-top: 16px; }
+}
