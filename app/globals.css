@@ -181,7 +181,7 @@ html.dark .logo-on-canvas { content: url('/logo-lime.png'); }
    scoped under nm-; only the stage sizing is hero-shaped (the map is
    centred and sized to the viewport instead of a widget card), and the
    reset icon sits below the landing nav. */
-.nm-wrap { position: relative; overflow: hidden; background: linear-gradient(180deg, #0b2e2a, #123f36 55%, #0a2422); }
+.nm-wrap { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #0b2e2a, #123f36 55%, #0a2422); }
 .nm-stage { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; perspective: 1100px; margin-top: -26px; }
 .nm-tilt { transform-origin: 50% 62%; width: min(1150px, 125vw, 140svh); will-change: transform; }
 .nm-tilt svg { width: 100%; height: auto; display: block; cursor: grab; }
