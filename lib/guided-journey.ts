@@ -39,7 +39,7 @@ export const guidedStages: GuidedStage[] = [
     external: true,
     proofLabel: 'JAMB profile-created reply (cover your profile code)',
     partnerTask: 'None',
-    summary: 'Create your own JAMB profile code with your NIN and your own phone number.',
+    summary: 'Create your own JAMB profile code with your NIN and your own phone number. Pre-registration is free on prereg.jamb.gov.ng and jamb.gov.ng. The SMS route costs ₦100.',
     where: 'Your phone, by SMS to JAMB',
     safetyNote: 'Keep your profile code private. Do not give your password or OTP to UniPath, a cyber café or any centre.',
   },
@@ -70,7 +70,7 @@ export const guidedStages: GuidedStage[] = [
     partnerTask: 'Printing only',
     summary: 'Fill in your details and choices on JAMB before you go for biometrics.',
     where: 'Official JAMB pre-registration website',
-    safetyNote: 'You enter your own details and password on JAMB. UniPath only guides you. Check every name, subject and choice before you confirm on JAMB.',
+    safetyNote: 'Pre-registration is free on your own phone at prereg.jamb.gov.ng. Do not pay anyone, a cyber café, a school or any third party to pre-register for you. You enter your own details and password on JAMB. UniPath only guides you. Check every name, subject and choice before you confirm on JAMB.',
     feeLabel: 'Free on JAMB',
   },
   {
