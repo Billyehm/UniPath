@@ -56,7 +56,7 @@ export default function LandingHero() {
   const panelFade = progress
 
   return (
-    <section id="top" ref={sectionRef} className="relative h-[175svh] bg-forest">
+    <section id="top" ref={sectionRef} className="relative h-[150svh] bg-forest">
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
         <NigeriaMap
           tilt={progress * 50}
