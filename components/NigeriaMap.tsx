@@ -110,7 +110,13 @@ const ZONES: [string, string][] = [
   ['South West', '#7fb069'],
 ]
 
-const FULL = [0, 0, 760, 620]
+/* The map itself spans 760x620 units. The viewBox aspect follows the
+   stage box: on desktop that is exactly 620/760, on mobile the stage is
+   taller (see globals.css) so a zoomed view shows more of the map
+   vertically before it cuts, instead of a short horizontal band. The
+   full view keeps the whole 760-wide map centred in that taller box. */
+const MAP_W = 760
+const MAP_H = 620
 
 export default function NigeriaMap({
   tilt = 50,
@@ -146,7 +152,15 @@ export default function NigeriaMap({
 
     let focused: SVGPathElement | null = null
     let curAngle = baseTilt.current
-    let vb = FULL.slice()
+    let aspect = MAP_H / MAP_W
+    const measure = () => {
+      if (svg.clientWidth && svg.clientHeight) {
+        aspect = Math.max(MAP_H / MAP_W, svg.clientHeight / svg.clientWidth)
+      }
+    }
+    const fullVB = () => [0, MAP_H / 2 - (MAP_W * aspect) / 2, MAP_W, MAP_W * aspect]
+    measure()
+    let vb = fullVB()
     let anim = 0
     let targetVB: number[] | null = null
     let smoothId = 0
@@ -198,7 +212,7 @@ export default function NigeriaMap({
     const zoom = (f: number, cx?: number, cy?: number) => {
       const base0 = targetVB || vb
       const w = Math.max(60, Math.min(760, base0[2] * f))
-      const h = (w * 620) / 760
+      const h = w * aspect
       const rx = cx == null ? 0.5 : (cx - base0[0]) / base0[2]
       const ry = cy == null ? 0.5 : (cy - base0[1]) / base0[3]
       const base = targetVB || vb
@@ -251,7 +265,7 @@ export default function NigeriaMap({
         if (d > 0) {
           const base = targetVB || vb
           const w = Math.max(60, Math.min(760, (base[2] * pinchD) / d))
-          const hh = (w * 620) / 760
+          const hh = w * aspect
           smoothTo([base[0] + (base[2] - w) / 2, base[1] + (base[3] - hh) / 2, w, hh])
         }
         pinchD = d
@@ -328,7 +342,7 @@ export default function NigeriaMap({
           focusedRef.current = null
           hidePins()
           p.classList.remove('nm-bulge')
-          animateVB(FULL, baseTilt.current)
+          animateVB(fullVB(), baseTilt.current)
           return
         }
         svg.querySelectorAll('.nm-st.nm-sel, .nm-st.nm-bulge').forEach((x) => {
@@ -340,8 +354,8 @@ export default function NigeriaMap({
         const w = b[2] - b[0]
         const h = b[3] - b[1]
         const pad2 = Math.max(w, h) * 0.28
-        const vw = Math.max(w + pad2 * 2, ((h + pad2 * 2) * 760) / 620)
-        const vh = (vw * 620) / 760
+        const vw = Math.max(w + pad2 * 2, (h + pad2 * 2) / aspect)
+        const vh = vw * aspect
         focused = p
         focusedRef.current = p
         p.classList.remove('nm-bulge')
@@ -362,7 +376,7 @@ export default function NigeriaMap({
       hidePins()
       svg.querySelectorAll('.nm-st.nm-bulge').forEach((x) => x.classList.remove('nm-bulge'))
       svg.querySelectorAll('.nm-st.nm-sel').forEach((x) => x.classList.remove('nm-sel'))
-      animateVB(FULL, baseTilt.current)
+      animateVB(fullVB(), baseTilt.current)
     }, { signal })
 
     /* Parent-driven resting tilt and interaction gating. Resetting the
@@ -380,11 +394,21 @@ export default function NigeriaMap({
         hidePins()
         resetBtn.classList.remove('nm-show')
         svg.querySelectorAll('.nm-st.nm-bulge').forEach((x) => x.classList.remove('nm-bulge'))
-        vb = FULL.slice()
+        vb = fullVB()
         applyVB()
         setA(baseTilt.current)
       },
     }
+
+    window.addEventListener('resize', () => {
+      const before = aspect
+      measure()
+      if (aspect === before) return
+      const cx = vb[0] + vb[2] / 2
+      const cy = vb[1] + vb[3] / 2
+      vb = [cx - vb[2] / 2, cy - (vb[2] * aspect) / 2, vb[2], vb[2] * aspect]
+      applyVB()
+    }, { signal })
 
     setA(baseTilt.current)
     applyVB()

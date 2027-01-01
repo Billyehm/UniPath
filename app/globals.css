@@ -202,4 +202,14 @@ html.dark .logo-on-canvas { content: url('/logo-lime.png'); }
 .nm-zones div { display: flex; align-items: center; gap: 5px; color: #eafff2; font-size: 8px; line-height: 1.5; }
 .nm-zones i { width: 7px; height: 7px; border-radius: 3px; display: inline-block; }
 
-@media (max-width: 640px) { .nm-stage { margin-top: 0; place-items: center; } .nm-tilt { width: min(78vw, 66svh); margin-inline: auto; } }
+/* Mobile: same width as before (78vw, so the whole map still fits the
+   screen width unzoomed, centred), but a much taller stage box. The
+   viewBox aspect follows the box (NigeriaMap.tsx), so zooming uses the
+   vertical space instead of cutting off in a short horizontal band.
+   Rendered flat height is ~75svh (64svh x the 1.18 scale), clear of the
+   nav above and the chips below; origin centred so it stays centred. */
+@media (max-width: 640px) {
+  .nm-stage { margin-top: 0; place-items: center; }
+  .nm-tilt { width: min(78vw, 66svh); height: min(64svh, 150vw); margin-inline: auto; transform-origin: 50% 50%; }
+  .nm-tilt svg { height: 100%; }
+}
