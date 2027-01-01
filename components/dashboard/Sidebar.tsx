@@ -3,7 +3,8 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ChevronRight, CircleHelp, Settings, X } from 'lucide-react'
+import { ChevronRight, CircleHelp, Settings } from 'lucide-react'
+import ThemeToggle from '@/components/shared/ThemeToggle'
 import LogoutButton from '@/components/dashboard/LogoutButton'
 import { blockedSchoolNav, isNavActive, schoolNav, showsUnreadBadge, studentNavGroups } from '@/components/dashboard/nav-items'
 import type { NavItem } from '@/components/dashboard/nav-items'
@@ -24,13 +25,13 @@ function DrawerLink({ item, pathname, unreadNotifications, onClose }: { item: Na
    shell is now a top header, and this panel carries the full navigation. */
 export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl, unreadNotifications, isSchool, schoolBlocked }: { open: boolean; onClose: () => void; name: string; secondaryLabel?: string; avatarUrl?: string | null; unreadNotifications: number; isSchool?: boolean; schoolBlocked?: boolean }) {
   const pathname = usePathname()
-  const closeRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     if (!open) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
+    closeRef.current?.querySelector('button')?.focus()
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose()
@@ -58,7 +59,7 @@ export default function Sidebar({ open, onClose, name, secondaryLabel, avatarUrl
             <span className="profile-info"><strong>{name}</strong><small>{isSchool ? (secondaryLabel || 'School profile') : 'Student profile'}</small></span>
             <ChevronRight aria-hidden="true" />
           </Link>
-          <button ref={closeRef} type="button" className="up-menu-close" aria-label="Close menu" onClick={onClose}><X aria-hidden="true" /></button>
+          <span ref={closeRef} className="up-menu-close"><ThemeToggle /></span>
         </div>
         <nav className="up-menu-nav no-scrollbar" aria-label={isSchool ? 'School navigation' : 'Student navigation'}>
           {isSchool ? (
