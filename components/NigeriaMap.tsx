@@ -3,14 +3,30 @@
 import { useEffect, useRef } from 'react'
 
 /* Nigeria map, ported faithfully from ~/workspace/nigeria-map/widget.html
-   (the final main-chat version). Features adopted as-is: pan, pinch and
-   wheel zoom, tap a state for flat zoom with bulge + black outline,
-   location pins inside the state scaled to it, reset icon hidden until
-   the map is touched, zone key bottom right, bounce back to centre when
-   panned too far. Do not edit the map behaviour here; the only additions
-   are the props below, which let a parent drive the resting tilt and
-   gate interaction (the landing hero's scroll-linked tilt), plus the
-   zoom flattening in renderTilt: zooming in (pinch, wheel or state tap)
+   (the final main-chat version, adopted as-is). Original zone colours,
+   no sway or float: the map stays still. Under the states sits the
+   carved-wood extrusion: 28 stacked copies of the whole map offset
+   54 down to 0 units, coloured dark brown at the base rising to desert
+   sand at the top, each state randomised within its layer from a
+   name-seeded palette so the layers blend like wood. Behind that, a
+   thick outline copy of every state gives Nigeria a heavier outer edge
+   while internal state borders stay normal (the neighbours cover the
+   inner half of the stroke). In applyVB the extrusion offset scales
+   with the zoom as in the widget, and it fades out as the view
+   narrows, reaching display:none exactly where renderTilt goes fully
+   flat (view width 570, 25% narrower than full; the widget's own 380
+   cut-off left the widest state, Borno at 426, with a faint skirt).
+   So a clicked state or any zoomed 2D view has no extrusion at all,
+   and it returns gradually with the tilt as the view zooms back out
+   to the full map. Also adopted as-is: pan, pinch and wheel zoom, tap
+   a state for flat zoom with bulge + black outline, location pins
+   inside the state scaled to it, reset icon hidden until the map is
+   touched, zone key bottom right, bounce back to centre when panned
+   too far. Do not edit the map behaviour here; the only additions are
+   the props below, which let a parent drive the resting tilt and gate
+   interaction (the landing hero's scroll-linked tilt, flat to 40
+   aerial, with its lock stage, arrows and glass panel), plus the zoom
+   flattening in renderTilt: zooming in (pinch, wheel or state tap)
    eases the tilt to flat and the perspective away so the zoomed view
    stays rectangular, and zooming back out to the full map restores the
    resting tilt. */
@@ -122,6 +138,30 @@ const ZONES: [string, string][] = [
 const MAP_W = 760
 const MAP_H = 620
 
+/* Carved wood extrusion, the widget's own recipe: 28 layers, dy from
+   54 down to 0 in steps of 2, base colour mixed from rgb(58,36,18) at
+   the bottom to rgb(232,190,122) at the top, each state taking one of
+   four offsets by a seed hashed from its name. Rendered with <use>
+   against the state shapes in <defs> so the paths exist once. */
+const shapeId = (name: string) => `nm-shape-${name.replace(/[^a-z0-9]+/gi, '-')}`
+const EDGE_LAYERS = Array.from({ length: 28 }, (_, li) => {
+  const dy = 54 - li * 2
+  const t = li / 27
+  const mix = (a: number, b: number) => Math.round(a + (b - a) * t)
+  const base = [mix(58, 232), mix(36, 190), mix(18, 122)]
+  const pal = [0, -9, 7, -16].map(
+    (o) => `rgb(${base[0] + o},${base[1] + Math.round(o * 0.7)},${base[2] + Math.round(o * 0.45)})`,
+  )
+  return {
+    dy,
+    fills: STATES.map((st) => {
+      let seed = 0
+      for (let i = 0; i < st.name.length; i++) seed = (seed * 31 + st.name.charCodeAt(i)) % 997
+      return pal[seed % pal.length]
+    }),
+  }
+})
+
 export default function NigeriaMap({
   tilt = 50,
   interactive = true,
@@ -192,8 +232,20 @@ export default function NigeriaMap({
         stageEl.style.perspective = zoomT >= 1 ? 'none' : `${1100 + zoomT * 8900}px`
       }
     }
+    const edgeLayers = svg.querySelectorAll<SVGGElement>('.nm-edgeLayer')
     const applyVB = () => {
       svg.setAttribute('viewBox', vb.join(' '))
+      /* Extrusion hides completely once the view is fully flat 2D
+         (width 570 or less, which covers every state click) and
+         returns gradually with the tilt as the view widens again. */
+      const f = Math.max(0.06, Math.min(1, vb[2] / 760))
+      const edgeOpacity = Math.max(0, Math.min(1, (vb[2] - 570) / 190))
+      edgeLayers.forEach((g) => {
+        const dy = Number(g.dataset.dy)
+        g.setAttribute('transform', `translate(0 ${dy * f})`)
+        g.style.opacity = String(edgeOpacity)
+        g.style.display = vb[2] <= 570 ? 'none' : ''
+      })
       renderTilt()
     }
     const setA = (v: number) => {
@@ -497,6 +549,36 @@ export default function NigeriaMap({
               touchAction: interactive ? 'none' : 'auto',
             }}
           >
+            <defs>
+              {STATES.map((s) => (
+                <path key={s.name} id={shapeId(s.name)} d={s.d} />
+              ))}
+            </defs>
+            {/* Thick outer outline of Nigeria as a whole, behind the
+                extrusion; only the outer edge shows. */}
+            <g aria-hidden>
+              {STATES.map((s) => (
+                <use key={s.name} href={`#${shapeId(s.name)}`} className="nm-outline" />
+              ))}
+            </g>
+            {EDGE_LAYERS.map((layer) => (
+              <g
+                key={layer.dy}
+                className="nm-edgeLayer"
+                data-dy={layer.dy}
+                transform={`translate(0 ${layer.dy})`}
+                aria-hidden
+              >
+                {STATES.map((s, i) => (
+                  <use
+                    key={s.name}
+                    href={`#${shapeId(s.name)}`}
+                    className="nm-edge"
+                    fill={layer.fills[i]}
+                  />
+                ))}
+              </g>
+            ))}
             {STATES.map((s) => (
               <path
                 key={s.name}

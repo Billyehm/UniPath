@@ -207,6 +207,9 @@ html.dark .logo-on-canvas { content: url('/logo-lime.png'); }
 .nm-st.nm-sel { stroke: #111; stroke-width: 1.6; }
 .nm-st.nm-bulge { animation: nm-bulge .65s ease-out forwards; stroke: #0a0a0a; stroke-width: 2.2; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
 @keyframes nm-bulge { 0% { transform: scale(1); } 55% { transform: scale(1.075); } 100% { transform: scale(1.05); } }
+.nm-edge { stroke: none; pointer-events: none; }
+.nm-outline { fill: none; stroke: #0b2e2a; stroke-width: 6; stroke-linejoin: round; pointer-events: none; }
+.nm-edgeLayer:first-of-type { filter: blur(3px); opacity: .55; }
 .nm-lb { font-size: 11px; font-weight: 600; fill: #10251f; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,.55); stroke-width: 2.5px; }
 .nm-pin { fill: #ffd23f; stroke: #10251f; stroke-width: 1.6; }
 .nm-pinlb { font-size: 12px; font-weight: 800; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #10251f; stroke-width: 3px; }
